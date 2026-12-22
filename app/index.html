@@ -697,6 +697,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 .vdia-acts{grid-area:acts;margin-top:6px}
 .vdia-acts .go{min-height:46px;font-size:.95rem}.vdia-acts .icb{width:46px;height:46px}
 .recientes h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.chips.fila{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips.fila::-webkit-scrollbar{display:none}.chips.fila button{white-space:nowrap;flex:none}
+#inicio .recientes{margin-top:2px}
+.vdia-tx.larga{font-size:clamp(1rem,4vw,1.25rem);line-height:1.3}
 #dlg-libro .inicio-in{padding:18px 16px 24px;gap:18px}
 @media (min-width:761px){
   #inicio{max-width:1040px}
@@ -852,8 +855,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
           <input id="b1-q" type="search" placeholder="Juan 3:16, Salmo 23, misericordia…" aria-label="Buscar un pasaje o una palabra" enterkeyhint="search">
         </form>
         <div class="chips ejemplos" id="b1-ej"></div>
-        <div class="recientes" id="marcadores" hidden><h2>Mis marcadores</h2><div id="mar-b"></div></div>
-        <div class="recientes" id="recientes" hidden><h2>Estudiados hace poco</h2><div class="chips" id="rec-chips"></div></div>
       </div>
       <article class="vdia" id="vdia" hidden aria-labelledby="vdia-l">
         <div class="vdia-top"><span class="label" id="vdia-l">Versículo del día</span><span id="vdia-f"></span></div>
@@ -866,6 +867,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         </div>
       </article>
     </div>
+    <div class="recientes" id="recientes" hidden><h2>Estudiados hace poco</h2><div class="chips fila" id="rec-chips"></div></div>
+    <div class="recientes" id="marcadores" hidden><h2>Mis marcadores</h2><div id="mar-b"></div></div>
     <dialog class="dlg" id="dlg-libro" aria-labelledby="dlgl-t">
       <div class="dlg-h"><div class="dlg-top">
         <button type="button" class="icb" id="dlgl-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -2318,14 +2321,14 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         var util=lista.filter(function(c){ return c.n && c.n<2000; }); if(util.length<3) util=lista;
         lista=util.slice().sort(function(a,b){ return a.n-b.n; }).slice(0,3).sort(function(a,b){ return a.i-b.i; });
         if(!lista.length) return;
-        $("vdia-cl").textContent=he?"Hebreo":"Griego";
+        $("vdia-cl").textContent=he?"Hebreo":"Griego"; $("vdia-tx").classList.toggle("larga", (texto||"").length>150);
         var box=$("vdia-cards"); box.textContent=""; var usadas={};
         lista.forEach(function(c){
           var cod=String(c.t[1]||"").split("/")[0].replace(/[a-z]+$/,""), w=(c.e&&c.e.l)||String(c.t[0]||"").replace(/[׃,.;·:]/g,"");
           var def=SE[cod]||"", g=glosaContexto(c.e, cod, texto, SE, usadas)||((c.e.es||[])[0])||(/es decir,?\s+([a-záéíóúñ]+)/i.exec(def)||[])[1]||def.split(/[,;(]/)[0].trim().split(" ").slice(0,2).join(" "); if(g) usadas[sinTilde(g)]=1;
           var b=el("button","vdia-card"); b.type="button"; b.setAttribute("aria-label",(c.e.x||w)+", "+g+". Ver su ficha");
           var pw=el("span","w",w); pw.lang=he?"he":"grc"; if(he) pw.dir="rtl";
-          b.append(pw, el("span","x",c.e.x||""), el("span","g",g?"«"+g+"»":""), el("span","s",cod));
+          b.append(pw, el("span","x",c.e.x||""), el("span","g",g||""), el("span","s",cod));
           b.addEventListener("click", function(){ estudiar(ref); setTimeout(function(){ var f=document.querySelector('#cuatro .rc[data-k="filologico"]'); if(f) f.click(); }, 900); });
           box.append(b);
         });
