@@ -480,6 +480,7 @@ dialog.dlg::backdrop{background:rgba(10,14,26,.45)}
 .dlg-top .tt span{font-size:.82rem;color:var(--muted)}
 .dlg-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .dlg-tabs::-webkit-scrollbar{display:none}
+@media (max-width:520px){.dlg-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible}.dlg-tabs button{padding:0 4px;justify-content:center;font-size:.76rem;min-height:36px;gap:0}.dlg-tabs button i{display:none}.dlg-tabs button[aria-selected="true"]{box-shadow:0 4px 12px -6px var(--cc)}}
 .dlg-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:.88rem;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
 .dlg-tabs button i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
 .dlg-tabs button[aria-selected="true"]{background:var(--cc);border-color:var(--cc);color:#fff}
@@ -735,6 +736,19 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 @keyframes ini-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .vistas button{position:relative;transition:color .2s}
 @media (max-width:760px){.vistas button[aria-selected="true"]::after{content:"";position:absolute;top:2px;left:50%;width:28px;height:3px;border-radius:3px;background:var(--accent);transform:translateX(-50%)}}
+
+/* Palabras clave coloreadas: tarjeta y palabra del versículo comparten color */
+:root{--kc1:var(--c-filo);--kc2:var(--c-hist);--kc3:var(--c-lit)}
+:root[data-modo="noche"]{--kc1:#e9c37a;--kc2:#8fb3ff;--kc3:#6fd3bd}
+:root[data-modo="claro"]{--kc1:#a8771f;--kc2:#2350b8;--kc3:#1f8a7c}
+:root[data-modo="medio"]{--kc1:#8c6216;--kc2:#2a4f9e;--kc3:#1f7a6c}
+.vdia-tx .kw{color:var(--kc);font-weight:600;border-bottom:2px solid color-mix(in srgb,var(--kc) 55%,transparent);cursor:pointer;transition:background .2s,border-color .2s;border-radius:3px 3px 0 0}
+.vdia-tx .kw.on{background:color-mix(in srgb,var(--kc) 18%,transparent);border-bottom-color:var(--kc)}
+.vdia-card{border-color:color-mix(in srgb,var(--kc) 45%,var(--line));border-top:3px solid var(--kc)}
+.vdia-card .w{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--kc);filter:none}
+:root[data-modo="noche"] .vdia-card .w{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--kc) 45%,transparent))}
+.vdia-card .g{color:var(--kc)}
+.vdia-card.on,.vdia-card:hover{border-color:var(--kc);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--kc) 55%,transparent)}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-papel.css">
@@ -2313,6 +2327,16 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       clavesVdia(r, t);
     });
     // Palabras clave del versículo del día: las 3 menos frecuentes del original, con su número Strong y cómo las traduce este versículo
+    // Pinta en el versículo, con el color de su tarjeta, la palabra que traduce cada término hebreo/griego
+    function pintarClaves(tx, texto, marcas, COL){
+      var partes=[{t:texto}];
+      marcas.forEach(function(m){
+        var re=new RegExp("(^|[^a-záéíóúñü])("+m.g.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-záéíóúñü]*)","i"), hecho=false, out=[];
+        partes.forEach(function(pz){ if(pz.i!=null || hecho){ out.push(pz); return; } var x=re.exec(pz.t); if(!x){ out.push(pz); return; } hecho=true; var a=x.index+x[1].length; out.push({t:pz.t.slice(0,a)}, {t:x[2], i:m.i}, {t:pz.t.slice(a+x[2].length)}); });
+        partes=out;
+      });
+      tx.textContent=""; partes.forEach(function(pz){ if(pz.i==null){ tx.append(pz.t); return; } var sp=el("span","kw",pz.t); sp.dataset.kw=String(pz.i); sp.style.setProperty("--kc", COL[pz.i%3]); tx.append(sp); });
+    }
     function clavesVdia(r, texto){
       var nl=libroNr(r), he=esAT(r);
       Promise.all([libroDe("morfo/"+(he?"he":"sbl"), nl), lexico(he?"H":"G"), estJSON("conteos"), strongEs(he?"H":"G").catch(function(){ return {}; })]).then(function(x){
@@ -2322,16 +2346,17 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         lista=util.slice().sort(function(a,b){ return a.n-b.n; }).slice(0,3).sort(function(a,b){ return a.i-b.i; });
         if(!lista.length) return;
         $("vdia-cl").textContent=he?"Hebreo":"Griego"; $("vdia-tx").classList.toggle("larga", (texto||"").length>150);
-        var box=$("vdia-cards"); box.textContent=""; var usadas={};
-        lista.forEach(function(c){
+        var box=$("vdia-cards"); box.textContent=""; var usadas={}, COL=["var(--kc1)","var(--kc2)","var(--kc3)"], marcas=[];
+        lista.forEach(function(c, ci){
           var cod=String(c.t[1]||"").split("/")[0].replace(/[a-z]+$/,""), w=(c.e&&c.e.l)||String(c.t[0]||"").replace(/[׃,.;·:]/g,"");
           var def=SE[cod]||"", g=glosaContexto(c.e, cod, texto, SE, usadas)||((c.e.es||[])[0])||(/es decir,?\s+([a-záéíóúñ]+)/i.exec(def)||[])[1]||def.split(/[,;(]/)[0].trim().split(" ").slice(0,2).join(" "); if(g) usadas[sinTilde(g)]=1;
-          var b=el("button","vdia-card"); b.type="button"; b.setAttribute("aria-label",(c.e.x||w)+", "+g+". Ver su ficha");
+          var b=el("button","vdia-card"); b.type="button"; b.setAttribute("aria-label",(c.e.x||w)+", "+g+". Ver su ficha"); b.style.setProperty("--kc", COL[ci%3]); b.dataset.kw=String(ci); if(g) marcas.push({g:g, i:ci});
           var pw=el("span","w",w); pw.lang=he?"he":"grc"; if(he) pw.dir="rtl";
           b.append(pw, el("span","x",c.e.x||""), el("span","g",g||""), el("span","s",cod));
           b.addEventListener("click", function(){ estudiar(ref); setTimeout(function(){ var f=document.querySelector('#cuatro .rc[data-k="filologico"]'); if(f) f.click(); }, 900); });
           box.append(b);
         });
+        pintarClaves($("vdia-tx"), texto, marcas, COL);
         $("vdia-claves").hidden=false;
         window.LECTOR_VDIA={ref:ref, texto:texto, clave:(lista[0].e.l||"")+" · "+(lista[0].e.x||"")}; try{ window.dispatchEvent(new Event("lector:vdia")); }catch(e){}
       }).catch(function(){});
@@ -2357,14 +2382,14 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     });
   })();
 
-  // Tarjetas de palabras: inclinación suave al pasar el dedo o el ratón y resaltado de la palabra en el versículo
+  // Tarjetas de palabras: inclinación suave al pasar el dedo o el ratón y resaltado de su palabra en el versículo
   (function(){
-    var box=$("vdia-cards"), tx=$("vdia-tx"); if(!box||!tx) return; var base="";
-    function marcar(g){ if(!base) base=tx.textContent; if(!g){ tx.textContent=base; return; } var re=new RegExp("("+g.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-záéíóúñ]*)","i"); var m=re.exec(base); if(!m){ tx.textContent=base; return; } tx.textContent=""; tx.append(base.slice(0,m.index)); var mk=document.createElement("mark"); mk.textContent=m[1]; tx.append(mk, base.slice(m.index+m[1].length)); }
+    var box=$("vdia-cards"), tx=$("vdia-tx"); if(!box||!tx) return;
+    function activa(i){ tx.querySelectorAll(".kw").forEach(function(k){ k.classList.toggle("on", k.dataset.kw===i); }); box.querySelectorAll(".vdia-card").forEach(function(c){ c.classList.toggle("on", c.dataset.kw===i); }); }
     box.addEventListener("pointermove", function(e){ var c=e.target.closest(".vdia-card"); if(!c) return; var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.setProperty("--ry",(x*14)+"deg"); c.style.setProperty("--rx",(-y*14)+"deg"); });
-    box.addEventListener("pointerover", function(e){ var c=e.target.closest(".vdia-card"); if(c){ var g=c.querySelector(".g"); marcar(g?g.textContent.replace(/[«»]/g,""):""); } });
-    box.addEventListener("pointerout", function(e){ var c=e.target.closest(".vdia-card"); if(c){ c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); marcar(""); } });
-    new MutationObserver(function(){ base=""; }).observe(tx,{childList:true});
+    box.addEventListener("pointerover", function(e){ var c=e.target.closest(".vdia-card"); if(c) activa(c.dataset.kw); });
+    box.addEventListener("pointerout", function(e){ var c=e.target.closest(".vdia-card"); if(c){ c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); activa(null); } });
+    tx.addEventListener("click", function(e){ var k=e.target.closest(".kw"); if(!k) return; var c=box.querySelector('.vdia-card[data-kw="'+k.dataset.kw+'"]'); if(c){ activa(k.dataset.kw); c.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:320}); } });
   })();
   // Accesos rápidos de Inicio
   document.querySelectorAll(".accesos button").forEach(function(b){ b.addEventListener("click", function(){
