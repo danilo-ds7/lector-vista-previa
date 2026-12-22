@@ -749,6 +749,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 :root[data-modo="noche"] .vdia-card .w{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--kc) 45%,transparent))}
 .vdia-card .g{color:var(--kc)}
 .vdia-card.on,.vdia-card:hover{border-color:var(--kc);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--kc) 55%,transparent)}
+
+/* Nº Strong en el texto español del pasaje */
+.es-w{all:unset;cursor:pointer;border-bottom:1px dotted color-mix(in srgb,var(--gold) 60%,transparent);border-radius:3px}
+.es-w:hover{background:var(--hl)}
+.es-s{font:600 .58em/1 var(--sans);color:var(--gold);margin-left:2px;vertical-align:super}
+.seg .seg-strong[aria-pressed="true"]{background:var(--gold);color:#fff}
+.dlg-cuerpo{padding:16px;overflow:auto}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-papel.css">
@@ -883,6 +890,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </div>
     <div class="recientes" id="recientes" hidden><h2>Estudiados hace poco</h2><div class="chips fila" id="rec-chips"></div></div>
     <div class="recientes" id="marcadores" hidden><h2>Mis marcadores</h2><div id="mar-b"></div></div>
+    <dialog class="dlg" id="dlg-strong" aria-labelledby="dlgs-t">
+      <div class="dlg-h"><div class="dlg-top">
+        <button type="button" class="icb" id="dlgs-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="tt"><b id="dlgs-t">Palabra</b><span id="dlgs-s">Diccionarios por número Strong</span></div>
+      </div></div>
+      <div class="lx-dic dlg-cuerpo" id="dlgs-b"></div>
+    </dialog>
     <dialog class="dlg" id="dlg-libro" aria-labelledby="dlgl-t">
       <div class="dlg-h"><div class="dlg-top">
         <button type="button" class="icb" id="dlgl-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -912,6 +926,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     <div class="seg" id="p-seg" role="group" aria-label="Idioma del texto">
       <button type="button" data-v="es" aria-pressed="true">Español</button>
       <button type="button" data-v="or" aria-pressed="false" id="p-seg-or">Original</button>
+      <button type="button" class="seg-strong" id="p-seg-strong" aria-pressed="false" title="Mostrar el número Strong en cada palabra">Nº Strong</button>
     </div>
     <article class="p-texto" id="p-texto" aria-live="polite"></article>
     <div class="cuatro" id="cuatro">
@@ -1920,7 +1935,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   verInicio=function(){ verPantalla("inicio"); document.title="Lector · Conociendo"; pintarRecientes(); pintarMarcadores(); pintarPlan(); };
   $("p-back").addEventListener("click", function(){ history.replaceState(null,"",location.pathname+location.search); verInicio(); });
   window.addEventListener("scroll", function(){ var b=$("p-bar"); if(b) b.classList.toggle("compacta", window.scrollY>120); }, {passive:true});
-  document.querySelectorAll("#p-seg button").forEach(function(b){ b.addEventListener("click", function(){ if(!state.est) return; state.est.vista=b.dataset.v; pintarTexto2(state.est); }); });
+  document.querySelectorAll("#p-seg button[data-v]").forEach(function(b){ b.addEventListener("click", function(){ if(!state.est) return; state.est.vista=b.dataset.v; pintarTexto2(state.est); }); });
+  $("p-seg-strong").setAttribute("aria-pressed", strongOn()?"true":"false");
+  $("p-seg-strong").addEventListener("click", function(){ var on=!strongOn(); try{ localStorage.setItem("sinc-strong", JSON.stringify(on)); }catch(e){} this.setAttribute("aria-pressed", on?"true":"false"); if(state.est) pintarTexto2(state.est); });
 
   function estudiar(ref){
     var r=parseRef(ref);
@@ -2044,9 +2061,31 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   }
 
   // ---------- Pantalla del pasaje ----------
+  // Números Strong en la RV1909 (misma preferencia que en Comparación: localStorage sinc-strong)
+  function abrirStrong(cod){
+    var dl=$("dlg-strong"), box=$("dlgs-b"); if(!dl) return; $("dlgs-s").textContent=cod;
+    entrada(cod).then(function(e){ $("dlgs-t").textContent=(e&&e.l)||cod; }).catch(function(){ $("dlgs-t").textContent=cod; });
+    box.textContent=""; if(window.PLDic){ (function pinta(c){ $("dlgs-s").textContent=c; PLDic.render(box, c, {onStrong:pinta}); })(cod); } else box.append(el("p","nt","Diccionarios no disponibles sin conexión."));
+    if(!dl.open) dl.showModal();
+  }
+  $("dlgs-x").addEventListener("click", function(){ $("dlg-strong").close(); });
+  function strongOn(){ try{ return JSON.parse(localStorage.getItem("sinc-strong")||"false"); }catch(e){ return false; } }
+  var TAGS={};
+  function etiquetarEs(pEl, E){
+    if(!pEl || !E.r) return; var nl=libroNr(E.r), g=GRUPOS.findIndex(function(x){ return nl>=x[0] && nl<=x[1]; })+1;
+    if(!TAGS[g]) TAGS[g]=fetch("strong/valera/g"+g+".json").then(function(x){ return x.ok?x.json():{}; }).catch(function(){ return {}; });
+    TAGS[g].then(function(T){
+      var pares=(((T[String(nl)]||{})[String(E.r.cap)]||{})[String(E.r.ver)])||[], map={}; pares.forEach(function(p){ map[p[0]]=p[1]; });
+      var texto=pEl.textContent, re=/\p{L}+/gu, m, i=0, last=0; pEl.textContent="";
+      while((m=re.exec(texto))){ pEl.append(texto.slice(last,m.index)); var c=map[i++];
+        if(c){ var b=el("button","es-w",m[0]); b.type="button"; b.dataset.s=c; b.append(el("sup","es-s",c)); b.addEventListener("click", function(){ abrirStrong(c); }); pEl.append(b); } else pEl.append(m[0]);
+        last=m.index+m[0].length; }
+      pEl.append(texto.slice(last));
+    });
+  }
   function pintarTexto2(E){
     var box=$("p-texto"); box.textContent="";
-    document.querySelectorAll("#p-seg button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.v===E.vista?"true":"false"); });
+    document.querySelectorAll("#p-seg button[data-v]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.v===E.vista?"true":"false"); });
     var or=E.vista==="or", cls=E.he?"heb":"grc";
     if(!E.cap1){
       if(or){ var o=el("p","or "+cls, E.textoOrig||"Sin texto original para este versículo."); o.lang=E.he?"he":"grc"; box.append(o);
@@ -2061,6 +2100,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
             asd.append(o, el("p","p-nd",[(c.e&&c.e.x)||"", cod, (function(g){ if(g) usadas[sinTilde(g)]=1; return g; })(glosaContexto(c.e, cod, E.texto, E.SE, usadas))].filter(Boolean).join(" · "))); });
           fila.append(tx, asd); box.append(fila);
         } else box.append(el("p","es",E.texto||""));
+        if(strongOn()) etiquetarEs(box.querySelector("p.es"), E);
       }
       box.append(el("p","ver", or ? (E.he?"Códice de Leningrado (Westminster)":"SBL Greek New Testament") : "Reina-Valera 1909"));
       var lk=el("button","lnk","Leer y estudiar todo el capítulo "+E.r.cap); lk.type="button"; lk.onclick=function(){ estudiar(E.r.libro+" "+E.r.cap); }; box.append(lk);

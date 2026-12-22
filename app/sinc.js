@@ -65,7 +65,22 @@
         return { d: d, copy: (j.data || {}).copyright || "" };
       });
     }
+    if (k === "valera" && S.strong) {
+      return Promise.all([json("biblias/valera/g" + grupo(nl) + ".json"), json("strong/valera/g" + grupo(nl) + ".json").catch(function () { return {}; })]).then(function (x) { return { d: ((x[0][nl] || {})[cap]) || {}, tags: ((x[1][nl] || {})[cap]) || {} }; });
+    }
     return json("biblias/" + k + "/g" + grupo(nl) + ".json").then(function (g) { return { d: ((g[nl] || {})[cap]) || {} }; });
+  }
+  // RV1909 con números Strong (etiquetado automático de scripts/etiquetar_rv.py): cada palabra etiquetada es un botón que abre el diccionario
+  function htmlEtiquetado(texto, pares) {
+    var map = {}; (pares || []).forEach(function (p) { map[p[0]] = p[1]; });
+    var i = 0, re = /\p{L}+/gu, out = "", last = 0, m;
+    while ((m = re.exec(texto))) {
+      out += esc(texto.slice(last, m.index));
+      var c = map[i++];
+      out += c ? '<button type="button" class="sn-w sn-es" data-s="' + c + '">' + esc(m[0]) + '<sup class="sn-s">' + esc(c) + "</sup></button>" : esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    return out + esc(texto.slice(last));
   }
   function htmlCap(r, k) {
     var vs = Object.keys(r.d).map(Number).sort(function (a, b) { return a - b; });
@@ -76,6 +91,7 @@
     return cab + vs.map(function (v) {
       var t = r.d[v], cuerpo;
       if (r.orig) cuerpo = t.map(function (w) { var s = String(w[1] || "").replace(/[a-z]+$/, ""); return s ? '<button type="button" class="sn-w" data-s="' + s + '">' + esc(w[0]) + (S.strong ? '<sup class="sn-s">' + esc(s.split("/")[0]) + "</sup>" : "") + "</button>" : esc(w[0]); }).join(" ");
+      else if (r.tags && r.tags[v]) cuerpo = htmlEtiquetado(limpio(t), r.tags[v]);
       else cuerpo = esc(limpio(t));
       var nr = nRefs(par[v]), marca = nr ? ' <button type="button" class="sn-ref-x" data-refs="' + v + '" aria-label="' + nr + ' referencias cruzadas del versículo ' + v + '">⇅' + nr + "</button>" : "";
       return '<p class="sn-v" data-v="' + v + '"' + (r.orig && r.he ? ' dir="rtl" lang="he"' : r.orig ? ' lang="grc"' : extra) + '><button type="button" class="sn-n" data-todas="' + v + '" aria-label="Versículo ' + v + ' en todas las versiones">' + v + "</button> " + cuerpo + marca + "</p>";
