@@ -67,3 +67,10 @@
 .sn-modo .sn-strong{margin-inline-start:auto}
 .sn-w.sn-es{border-bottom:1px dotted color-mix(in srgb,var(--gold) 60%,transparent)}
 .sn-w.sn-es .sn-s{font-size:.58em}
+/* Celular girado (horizontal) y pantallas anchas: las versiones se comparan lado a lado, en columnas */
+@media (orientation:landscape) and (min-width:640px){
+  .sn-cuerpo{flex-direction:row;height:min(78svh,780px)}
+  .sn.con-dic .sn-cuerpo{height:min(52svh,560px)}
+  .sn-panel{border-bottom:0;border-inline-end:1px solid var(--line)}
+  .sn-panel:last-child{border-inline-end:0}
+}
