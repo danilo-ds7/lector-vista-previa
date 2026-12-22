@@ -494,6 +494,10 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .ms .ms-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.88rem;text-decoration:none;width:max-content}
 .ms .ms-go::after{content:"›"}
 .ms .ms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.dlg-web{width:min(760px,100vw)}
+.dlg-web .dlg-h{flex:none}.dlg-web .web-abrir{width:auto;padding:0 12px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:auto}
+.dlg-web iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.dlg-web .web-nota{margin:0;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));font-size:.78rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
 .ms .ms-go.ms-tx{background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
 .ctx .ibtn{margin-top:10px;text-decoration:none}
 details.fuentes{font-size:.85rem;color:var(--muted)}
@@ -1006,6 +1010,15 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </div>
     <div class="dlg-b" id="dlg-b"></div>
   </dialog>
+  <dialog class="dlg dlg-web" id="dlg-web" aria-labelledby="web-t">
+    <div class="dlg-h"><div class="dlg-top">
+      <button type="button" class="icb" id="web-x" aria-label="Volver a la app"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></button>
+      <div class="tt"><b id="web-t"></b><span id="web-u"></span></div>
+      <a class="icb web-abrir" id="web-abrir" href="#" target="_blank" rel="noopener">Abrir en el sitio</a>
+    </div></div>
+    <iframe id="web-f" title="Sitio externo" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    <p class="web-nota">Si la página no aparece aquí, usa «Abrir en el sitio».</p>
+  </dialog>
   <dialog class="dlg" id="dlg-ms" aria-labelledby="ms-t">
     <div class="dlg-h">
       <div class="dlg-top">
@@ -1322,14 +1335,23 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       var c=el("div","ms"); c.append(el("b",null,t.n), el("p",null,t.dm||t.d));
       if(u.nota) c.append(el("p","ms-nota",u.nota));
       var fila=el("div","ms-acts");
-      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(u.url, "_blank", "noopener"); } }); fila.append(a); }
+      if(u.url){ fila.append(enlaceMs(el("a","ms-go",t.lt||"Ver el manuscrito"), u.url, t.n)); }
       if(t.tx){ var bt=el("button","ms-go ms-tx","Leer el texto transcrito"); bt.type="button"; bt.addEventListener("click", function(){ irComparacionCon(t.tx, r); }); fila.append(bt); }
-      else if(t.txUrl){ var at=el("a","ms-go ms-tx","Leer la transcripción"); at.href=t.txUrl; at.target="_blank"; at.rel="noopener"; at.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(t.txUrl, "_blank", "noopener"); } }); fila.append(at); }
+      else if(t.txUrl){ fila.append(enlaceMs(el("a","ms-go ms-tx","Leer la transcripción"), t.txUrl, t.n+" · transcripción")); }
       if(fila.childNodes.length) c.append(fila);
       if(t.txt) c.append(el("p","ms-nota",t.txt));
       cont.append(c);
     });
   }
+  function esNativo(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+  function abrirWeb(url, titulo){
+    var f=$("web-f"), d=$("dlg-web"); if(!f||!d) return false;
+    var src=url.replace(/^https:\/\/archive\.org\/details\//,"https://archive.org/embed/");
+    $("web-t").textContent=titulo||"Sitio externo"; $("web-u").textContent=url.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
+    $("web-abrir").href=url; f.src=src; d.showModal(); return true;
+  }
+  (function(){ var x=$("web-x"); if(x) x.addEventListener("click", function(){ var d=$("dlg-web"); d.close(); $("web-f").src="about:blank"; }); })();
+  function enlaceMs(a, url, titulo){ a.href=url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ if(!esNativo()){ ev.preventDefault(); abrirWeb(url, titulo); } }); return a; }
   function irComparacionCon(k, r){
     var dm=$("dlg-ms"); if(dm && dm.open) dm.close();
     verComparar(); history.replaceState(null,"",location.pathname+location.search+"#comparar");
