@@ -927,7 +927,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="b1-q" type="search" placeholder="Una palabra: misericordia, pacto, luz…" aria-label="Buscar una palabra" enterkeyhint="search">
         </form>
-        <div class="chips ejemplos" id="b1-ej"></div>
       </div>
       <article class="vdia" id="vdia" hidden aria-labelledby="vdia-l">
         <div class="vdia-top"><span class="label" id="vdia-l">Versículo del día</span><span id="vdia-f"></span></div>
@@ -2470,10 +2469,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     // Saludo según la hora y buscador único: una cita abre el pasaje; una palabra o pregunta va a Preguntar
     (function(){
       var h=new Date().getHours(); $("saludo-h").textContent=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
-      var ej=$("b1-ej");
       $("ini-pasaje").addEventListener("click", function(){ var dl=$("dlg-libro"); if(dl){ dl.showModal(); } });
       $("ini-lupa").addEventListener("click", function(){ var f=$("buscar1"), ab=f.hidden; f.hidden=!ab; this.setAttribute("aria-expanded", ab?"true":"false"); if(ab){ $("b1-q").focus(); } });
-      ["Juan 1","Salmo 23","Éx 34:6","Isaías 53"].forEach(function(t){ var b=el("button",null,t); b.type="button"; b.addEventListener("click", function(){ $("b1-q").value=t; ir(t); }); ej.append(b); });
       $("dlgl-x").addEventListener("click", function(){ $("dlg-libro").close(); });
       function ir(t){ t=(t||"").trim(); if(!t) return;
         var r=parseRef(t), m=/^\s*([1-3]?\s*[^\d:]+?)\s*(\d+)(?:\s*[:.,]\s*(\d+))?\s*$/.exec(t), nl=(!r && m && window.YadaLibro) ? window.YadaLibro(m[1]) : 0;
