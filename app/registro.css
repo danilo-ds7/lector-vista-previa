@@ -1,0 +1,25 @@
+/* Registro previo del Lector (nombre, correo, país): aparece después de la apertura, una sola vez por dispositivo */
+#registro{position:fixed;inset:0;z-index:9998;overflow:auto;background:radial-gradient(ellipse at 50% 18%,rgba(233,195,122,.22),rgba(233,195,122,0) 55%),linear-gradient(180deg,#05081a,#0b1024 55%,#141a3a);color:#f1eee6;display:flex;align-items:center;justify-content:center;padding:28px 18px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#registro .rg-caja{width:100%;max-width:420px;animation:rgEntra .6s ease-out both}
+#registro .rg-heb{font-family:var(--heb);font-size:44px;line-height:1.3;color:#fff3d6;text-shadow:0 0 16px rgba(233,195,122,.8);text-align:center;margin:0}
+#registro h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;text-align:center;margin:4px 0 6px;color:#f6efe0}
+#registro .rg-sub{text-align:center;color:#c2c5d6;font-size:14.5px;line-height:1.5;margin:0 0 20px}
+#registro form{background:rgba(21,27,56,.72);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#registro label{display:block;font-size:12.5px;font-weight:600;color:#c2c5d6;margin:12px 0 6px}
+#registro label:first-child{margin-top:0}
+#registro label small{font-weight:400;color:#9298b3}
+#registro input,#registro select{width:100%;box-sizing:border-box;font:500 16px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#f1eee6;background:#0b1024;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 14px;outline:none;appearance:none;-webkit-appearance:none}
+#registro select{background-image:linear-gradient(45deg,transparent 50%,#e9c37a 50%),linear-gradient(135deg,#e9c37a 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+#registro input:focus,#registro select:focus{border-color:#e9c37a;box-shadow:0 0 0 3px rgba(233,195,122,.2)}
+#registro .rg-chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:#c2c5d6;margin-top:14px;line-height:1.45}
+#registro .rg-chk input{width:20px;height:20px;flex:none;padding:0;margin:1px 0 0;border-radius:6px;appearance:auto;-webkit-appearance:checkbox;accent-color:#e9c37a}
+#registro button{width:100%;margin-top:16px;border:0;border-radius:999px;padding:15px;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;color:#1a1406;background:linear-gradient(90deg,#f3d69c,#d7a85a);cursor:pointer;box-shadow:0 8px 26px rgba(233,195,122,.25)}
+#registro button[disabled]{opacity:.6}
+#registro .rg-err{color:#ffb4a6;font-size:13px;min-height:18px;margin:10px 0 0;text-align:center}
+#registro .rg-pie{font-size:12px;color:#9298b3;text-align:center;margin:14px 6px 0;line-height:1.5}
+#registro .rg-pie a{color:#e9c37a}
+#registro .rg-trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#registro.fuera{opacity:0;transform:scale(1.03);transition:opacity .35s,transform .35s;pointer-events:none}
+@keyframes rgEntra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+#registro button.rg-omitir{background:transparent;color:#e9c37a;box-shadow:none;margin-top:6px;padding:10px}

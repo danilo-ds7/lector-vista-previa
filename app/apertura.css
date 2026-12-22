@@ -1,0 +1,34 @@
+/* Apertura: punto de luz que estalla y de la luz emerge יָדַע y la marca (≈3 s, se salta con un toque) */
+#apertura{position:fixed;inset:0;z-index:9999;overflow:hidden;background:linear-gradient(180deg,#05081a,#0b1024 55%,#141a3a);display:grid;place-items:center;cursor:pointer;transition:opacity .42s ease,transform .42s ease}
+#apertura.fuera{opacity:0;transform:scale(1.06);pointer-events:none}
+#apertura .ap-est{position:absolute;inset:0;animation:apEst .9s ease-out both}
+#apertura .ap-est i{position:absolute;border-radius:50%;background:#fff}
+#apertura .ap-c{position:absolute;left:50%;top:50%;width:0;height:0}
+#apertura .ap-c>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+#apertura .ap-sol{width:150vmax;height:150vmax;border-radius:50%;background:radial-gradient(circle,#fffaf0 0,rgba(233,195,122,.9) 9%,rgba(233,195,122,.25) 25%,rgba(233,195,122,0) 50%);animation:apSol 3.1s linear both}
+#apertura .ap-rayos{width:0;height:0;animation:apRayos 3.1s linear both}
+#apertura .ap-rayos b{position:absolute;left:-3px;bottom:0;width:6px;height:50vmax;border-radius:3px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,236,190,.75),rgba(233,195,122,.18) 50%,rgba(233,195,122,0))}
+#apertura .ap-rayos b:nth-child(even){width:3px;left:-1.5px;height:34vmax}
+#apertura .ap-onda{width:90vmin;height:90vmin;border-radius:50%;border:2px solid #f3d69c;animation:apOnda 1.3s .5s cubic-bezier(.2,.7,.3,1) both}
+#apertura .ap-onda.dos{border:1px solid #fff;animation:apOnda2 1.5s .62s cubic-bezier(.2,.7,.3,1) both}
+#apertura .ap-ch{width:0;height:0}
+#apertura .ap-ch i{position:absolute;border-radius:50%;background:#f3d69c;box-shadow:0 0 8px #f3d69c;opacity:0;animation:apCh 1.25s .5s cubic-bezier(.15,.7,.3,1) both}
+#apertura .ap-ch i:nth-child(3n){background:#fff}
+#apertura .ap-sube{animation:apSube 3.1s linear both}
+#apertura .ap-heb{font-family:var(--heb);font-weight:600;font-size:92px;line-height:1.5;color:#fff3d6;text-shadow:0 0 18px #e9c37a,0 0 42px rgba(233,195,122,.8);white-space:nowrap;animation:apHeb 3.1s linear both}
+#apertura .ap-marca{top:74px;text-align:center;white-space:nowrap}
+#apertura .ap-marca span{display:inline-block;font-family:var(--serif);font-size:46px;line-height:54px;color:#f6efe0;opacity:0;animation:apLetra .3s ease-out both}
+#apertura .ap-lema{font:500 13px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;color:#f3d69c;margin-top:8px;opacity:0;animation:apLema .4s 2.05s ease-out both}
+#apertura .ap-flash{position:absolute;inset:0;background:#fff6e0;opacity:0;animation:apFlash .55s .46s ease-out both;pointer-events:none}
+@keyframes apEst{from{opacity:0}to{opacity:1}}
+@keyframes apSol{0%{opacity:0;transform:translate(-50%,-50%) scale(.02)}4%{opacity:1}10%{transform:translate(-50%,-50%) scale(.12)}13%{transform:translate(-50%,-50%) scale(.08)}16%{transform:translate(-50%,-50%) scale(.5)}30%{transform:translate(-50%,-50%) scale(.32)}50%{transform:translate(-50%,-50%) scale(.32)}60%{opacity:.75;transform:translate(-50%,calc(-50% - 26px)) scale(.32)}85%{opacity:.5}100%{opacity:.5;transform:translate(-50%,calc(-50% - 26px)) scale(.32)}}
+@keyframes apRayos{0%,15%{opacity:0;transform:rotate(-12deg) scale(.2)}20%{opacity:.85}30%{transform:rotate(-1deg) scale(1)}55%{opacity:.45}90%{opacity:.25}100%{opacity:.25;transform:rotate(24deg) scale(1)}}
+@keyframes apOnda{0%{opacity:0;transform:translate(-50%,-50%) scale(.05)}15%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+@keyframes apOnda2{0%{opacity:0;transform:translate(-50%,-50%) scale(.05)}15%{opacity:.6}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes apCh{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes apSube{0%,50%{transform:translate(-50%,-50%)}62%,100%{transform:translate(-50%,calc(-50% - 26px))}}
+@keyframes apHeb{0%,26%{opacity:0;transform:scale(1.5)}40%{opacity:1}45%,100%{opacity:1;transform:scale(1)}}
+@keyframes apLetra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes apLema{to{opacity:1}}
+@keyframes apFlash{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#apertura *{animation-duration:.01s!important;animation-delay:0s!important}#apertura .ap-rayos,#apertura .ap-onda,#apertura .ap-ch,#apertura .ap-flash{display:none}}
