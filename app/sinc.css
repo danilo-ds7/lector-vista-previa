@@ -40,6 +40,10 @@
 .sn-lema[lang="he"]{font-family:var(--heb)}
 .sn-dic-box{max-height:min(34svh,360px);overflow-y:auto;padding:4px 12px 12px}
 .sn-copy{font-size:.72rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.sn-fuentes{margin-top:12px}
+.sn-derechos{margin-top:8px;font-size:.8rem;line-height:1.45}
+.sn-derechos>b{display:block;margin-bottom:4px}
+.sn-derechos .der{margin:4px 0}
 /* Estilo MyBible: encabezado del capítulo, número que abre el versículo en todas las versiones y referencias ⇅ */
 .sn-cab{margin:2px 0 6px}
 .sn-libro{margin:0;font:400 1.3rem/1.1 var(--serif);color:#9b3b2a}

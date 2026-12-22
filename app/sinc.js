@@ -82,6 +82,12 @@
     }
     return out + esc(texto.slice(last));
   }
+  var COPY = {};
+  function derechos() {
+    var d = raiz && raiz.querySelector(".sn-derechos"); if (!d) return;
+    var ks = S.paneles.map(function (p) { return p.k; }).filter(function (k, i, a) { return COPY[k] && a.indexOf(k) === i; });
+    d.innerHTML = ks.length ? '<b>Derechos de autor de las versiones con licencia</b>' + ks.map(function (k) { var v = VERS.filter(function (x) { return x.k === k; })[0]; return '<div class="der"><b>' + esc(v ? v.n : k) + ":</b> " + esc(COPY[k].replace(/\s+/g, " ").trim()) + " · API.Bible</div>"; }).join("") : "";
+  }
   function htmlCap(r, k) {
     var vs = Object.keys(r.d).map(Number).sort(function (a, b) { return a - b; });
     if (!vs.length) return '<p class="sn-vacio">Esta versión no trae este capítulo.</p>';
@@ -95,7 +101,7 @@
       else cuerpo = esc(limpio(t));
       var nr = nRefs(par[v]), marca = nr ? ' <button type="button" class="sn-ref-x" data-refs="' + v + '" aria-label="' + nr + ' referencias cruzadas del versículo ' + v + '">⇅' + nr + "</button>" : "";
       return '<p class="sn-v" data-v="' + v + '"' + (r.orig && r.he ? ' dir="rtl" lang="he"' : r.orig ? ' lang="grc"' : extra) + '><button type="button" class="sn-n" data-todas="' + v + '" aria-label="Versículo ' + v + ' en todas las versiones">' + v + "</button> " + cuerpo + marca + "</p>";
-    }).join("") + (r.copy ? '<p class="sn-copy">' + esc(r.copy) + " · API.Bible</p>" : "");
+    }).join("");
   }
 
   // Referencias cruzadas (Treasury of Scripture Knowledge, dominio público): ⇅N junto a cada versículo.
@@ -123,6 +129,7 @@
         var r = x[0]; r.par = x[1]; S.par = x[1];
         var box = cuerpo.querySelector('[data-txt="' + i + '"]'); if (!box) return;
         box.innerHTML = htmlCap(r, p.k);
+        if (r.copy) { COPY[p.k] = r.copy; } derechos();
         box.addEventListener("scroll", function () { alMover(i); }, { passive: true });
         irA(box, S.v, true);
       }).catch(function () { var box = cuerpo.querySelector('[data-txt="' + i + '"]'); if (box) { var vv = VERS.filter(function (x) { return x.k === p.k; })[0]; box.innerHTML = '<p class="sn-vacio">' + (vv && ((vv.nt && S.nl <= 39) || (vv.at && S.nl > 39)) ? "Esta versión solo tiene el " + (vv.nt ? "Nuevo" : "Antiguo") + " Testamento." : "No se pudo cargar (¿sin conexión?).") + "</p>"; } });
@@ -212,6 +219,7 @@
     var sec = $("comparar"); if (!sec) return;
     raiz.hidden = m !== "sinc";
     ["fc", "cmp", "cmp-ms"].forEach(function (id) { var x = $(id); if (x) x.classList.toggle("sn-fuera", m === "sinc"); });
+    sec.querySelectorAll("details.fuentes:not(.sn-fuentes), .cmp-acc").forEach(function (x) { x.classList.toggle("sn-fuera", m === "sinc"); });
     sec.querySelectorAll(".cmp-par").forEach(function (x) { x.classList.toggle("sn-fuera", m === "sinc"); });
     sec.querySelectorAll(".sn-modo button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false"); });
     var p = sec.querySelector(".p-hero p"); if (p) p.textContent = m === "sinc" ? "Hasta tres versiones del capítulo, una sobre otra, que avanzan juntas. Toca una palabra del original para ver su diccionario." : "Elige un versículo y compáralo en el idioma original y en dos versiones. Toca una palabra del original para ver su análisis.";
@@ -227,6 +235,7 @@
     raiz = document.createElement("div"); raiz.id = "sinc"; raiz.className = "sn";
     raiz.innerHTML = '<form class="sn-bar" autocomplete="off"><button type="button" class="sn-nav" data-sn="ant" aria-label="Capítulo anterior">‹</button><label class="sn-oculto" for="sn-ref">Capítulo</label><input id="sn-ref" class="sn-ref" placeholder="Génesis 1"><button type="button" class="sn-nav" data-sn="sig" aria-label="Capítulo siguiente">›</button><button type="button" class="sn-mas" data-sn="mas">+ Versión</button></form>' +
       '<div class="sn-cuerpo"></div>' +
+      '<details class="fuentes sn-fuentes"><summary>Fuentes y derechos de los textos</summary><p class="nt">Textos de dominio público (Reina-Valera 1909, Biblia del Oso, Versión Moderna, King James, Vulgata, originales de Open Scriptures y SBL, CC BY 4.0). Las versiones con licencia se leen en vivo por API.Bible y requieren conexión.</p><div class="sn-derechos"></div></details>' +
       '<section class="sn-dic sn-extra" hidden aria-label="Versículo"><div class="sn-dic-h"><b class="sn-extra-t">Versículo</b><span class="sn-dic-cod"></span><span class="sn-sp"></span><button type="button" class="sn-x" data-sn="cerrar-extra" aria-label="Cerrar">×</button></div><div class="sn-dic-box"></div></section>' +
       '<section class="sn-dic sn-dicc" hidden aria-label="Diccionario"><div class="sn-dic-h"><b>Diccionario</b><span class="sn-dic-cod"></span><span class="sn-sp"></span><button type="button" class="sn-x" data-sn="cerrar" aria-label="Cerrar diccionario">×</button></div><p class="sn-dic-lema"></p><div class="sn-dic-box"></div></section>';
     sw.parentNode.insertBefore(raiz, sw.nextSibling);
