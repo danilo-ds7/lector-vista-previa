@@ -287,7 +287,8 @@ main,.sec,.search,.hero,.lineas,.linea{grid-template-columns:minmax(0,1fr)}
 .cmp-h .sp{flex:1}
 .cmp-h .nav{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:36px;height:36px;font-size:1.2rem;line-height:1;color:var(--ink)}
 .cmp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.ccol{padding:18px 20px 22px;display:grid;gap:12px;align-content:start;min-width:0}
+.ccol{padding:18px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
+.ccol select{width:100%;min-width:0}
 .ccol + .ccol{border-left:1px solid var(--line)}
 .ccol select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:700 .72rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:4px 18px 4px 0;cursor:pointer;max-width:100%;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 2px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .ccol select option{color:var(--ink);background:var(--surface);text-transform:none;letter-spacing:0}
@@ -326,7 +327,7 @@ main,.sec,.search,.hero,.lineas,.linea{grid-template-columns:minmax(0,1fr)}
 .cmp-h .stg{border:1px solid var(--line);background:var(--surface);border-radius:10px;height:36px;padding:0 10px;font:700 .78rem var(--sans);color:var(--muted);cursor:pointer}
 .cmp-h .stg[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .cmp.con-strong .ctx .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.35;margin-bottom:4px}
-.cmp.con-strong .ctx .w::after{content:attr(data-n);font:700 .62rem/1.2 var(--sans);letter-spacing:.02em;color:var(--accent);direction:ltr}
+.cmp.con-strong .ctx .w:not(.il)::after{content:attr(data-n);font:700 .62rem/1.2 var(--sans);letter-spacing:.02em;color:var(--accent);direction:ltr}
 .cmp.con-strong .ctx.he .w::after{font-size:.6rem}
 .cmp-par{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
 .cmp-par h3{margin:0 0 4px;font-size:1.05rem}
@@ -756,6 +757,20 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 .es-s{font:600 .58em/1 var(--sans);color:var(--gold);margin-left:2px;vertical-align:super}
 .seg .seg-strong[aria-pressed="true"]{background:var(--gold);color:#fff}
 .dlg-cuerpo{padding:16px;overflow:auto}
+
+/* Interlineal en Comparación (versículo palabra por palabra) */
+.ctx.inter{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end;line-height:1.15;min-width:0;max-width:100%}
+
+.ctx.inter.he{flex-direction:row;direction:rtl}
+.ctx .w.il{display:inline-flex;flex-direction:column;align-items:center;text-align:center;padding:4px 6px;border-radius:8px;direction:ltr}
+.ctx.he .w.il .il-o{direction:rtl}
+.w.il .il-s{font:600 .68rem/1.3 var(--sans);color:var(--accent)}
+.w.il .il-x{font:400 .74rem/1.3 var(--sans);color:var(--muted);font-style:italic}
+.w.il .il-o{font-size:1.25em;line-height:1.35;padding:1px 0}
+.ctx.he .w.il .il-o{font-size:1.35em}
+.w.il .il-g{font:500 .8rem/1.3 var(--sans);color:var(--gold)}
+.w.il .il-m{font:600 .66rem/1.3 var(--sans);color:var(--muted);letter-spacing:.02em;cursor:help}
+.ctx .il-nota{flex-basis:100%;display:block;font:400 .74rem/1.3 var(--sans);color:var(--muted);direction:ltr;text-align:left;margin-top:6px}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-papel.css">
@@ -2660,9 +2675,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     }
     if(cur<texto.length) box.append(document.createTextNode(texto.slice(cur)));
   }
+  // Interlineal (mismo interruptor «Nº Strong» de Comparación): Strong, transliteración, original, glosa y análisis morfológico bajo cada palabra
+  function interOn(){ try{ return localStorage.getItem("lector-strong")!=="0"; }catch(e){ return true; } }
   function pintarTokens(box, toks, i){
     var cc=state.cmp, texto=box.dataset.texto, rs=(cc.palabra?[]:rangos(texto, patronesCol(i, box.dataset.c))), off=0;
-    box.textContent="";
+    var inter=interOn(), pref=(toks.find(function(t){ return t[1]; })||[])[1], L=null;
+    if(inter && pref){ var ref=cc; lexico(pref[0]).then(function(Lx){ if(state.cmp!==ref || $("ctx-"+i)!==box) return; pintarInter(box, toks, i, Lx); }); box.classList.add("inter"); return; }
+    box.classList.remove("inter"); box.textContent="";
     toks.forEach(function(t,idx){
       var sp=el("span","w",t[0]), a=off, b=off+t[0].length; off=b+(t[3]||idx===toks.length-1?0:1);
       sp.tabIndex=0; sp.setAttribute("role","button"); if(t[1]){ sp.dataset.n=t[1]; sp.title=t[1]; }
@@ -2673,6 +2692,23 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       box.append(sp);
       if(!t[3] && idx<toks.length-1) box.append(document.createTextNode(" "));
     });
+  }
+  function pintarInter(box, toks, i, L){
+    var cc=state.cmp, he=box.classList.contains("he"); box.textContent="";
+    toks.forEach(function(t,idx){
+      var sp=el("span","w il"); sp.tabIndex=0; sp.setAttribute("role","button");
+      var e=t[1] && L[t[1]], m=t[2]||"";
+      if(t[1]){ sp.dataset.n=t[1]; sp.append(el("small","il-s",t[1])); }
+      sp.append(el("small","il-x",(e&&e.x)||""));
+      sp.append(el("span","il-o",t[0]));
+      sp.append(el("small","il-g",(e&&e.es&&e.es[0])||"—"));
+      var mm=el("small","il-m",m); mm.title=(he?morfHe(m):morfGr(m))||m; sp.append(mm);
+      if(cc.palabra && t[1] && t[1]===cc.palabra.s) sp.classList.add("on");
+      sp.onclick=function(){ activarPalabra(i, idx); };
+      sp.onkeydown=function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); activarPalabra(i, idx); } };
+      box.append(sp);
+    });
+    var n=el("small","il-nota","Glosa aproximada del léxico Strong; el análisis gramatical se abre al tocar la palabra."); box.append(n);
   }
   function activarPalabra(col, idx){
     var cc=state.cmp, t=cc.toks[col][idx];
@@ -2985,7 +3021,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   (function(){
     var b=$("cmp-strong"), on=true; try{ on=localStorage.getItem("lector-strong")!=="0"; }catch(e){}
     function aplicar(){ b.setAttribute("aria-pressed", on?"true":"false"); document.querySelector("article.cmp").classList.toggle("con-strong", on); }
-    b.addEventListener("click", function(){ on=!on; try{ localStorage.setItem("lector-strong", on?"1":"0"); }catch(e){} aplicar(); });
+    b.addEventListener("click", function(){ on=!on; try{ localStorage.setItem("lector-strong", on?"1":"0"); }catch(e){} aplicar(); repintar(); });
     aplicar();
   })();
 
