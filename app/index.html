@@ -2471,7 +2471,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     $("inicio").hidden=true; $("pasaje").hidden=true; $("estudio").hidden=true; $("comparar").hidden=false; $("volver").hidden=true;
     document.body.classList.remove("home-view"); document.body.classList.add("cmp-view");
     document.title="Comparación filológica · Lector";
-    if(!state.cmp) comparar($("qc").value);
+    if(!state.cmp) comparar(SELC ? SELC.ref() : $("qc").value);
     window.scrollTo(0,0);
   }
   function salirComparar(){ $("comparar").hidden=true; document.body.classList.remove("cmp-view"); marcarVista("estudio"); }
