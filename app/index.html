@@ -666,6 +666,72 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 #pasaje:not([hidden]) .cuatro .rc{animation:sube .5s cubic-bezier(.2,.8,.2,1) both}
 #pasaje .cuatro .rc:nth-child(2){animation-delay:.06s} #pasaje .cuatro .rc:nth-child(3){animation-delay:.12s} #pasaje .cuatro .rc:nth-child(4){animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){.cielo *,#inicio > *,#pasaje .rc{animation:none!important}}
+
+/* ===== Inicio en una pantalla, apariencia natural (21-12): sin escena ilustrada ni vidrio ===== */
+.cielo{display:none!important}
+:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) :is(.p-texto,.panel,.drop,.cmp,.cmp-par,.ms,.chips button,.icb,.nav2,.seg,.modos,.ibtn,.vdia,.pk-f select,.bloque,details.acc){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-modo="noche"] .buscar1{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .bar{border-bottom-color:var(--line)}
+:root[data-modo="noche"]{--bg:#0f1219;--surface:#181c25;--line:rgba(255,255,255,.1);--bar:rgba(15,18,25,.94);--tile:#11141c;--glass:#181c25}
+:root[data-modo="claro"]{--bar:rgba(255,255,255,.94);--glass:#fff}
+:root[data-modo="medio"]{--bar:rgba(243,239,230,.96);--glass:#f3efe6}
+:root[data-modo="noche"] .p-texto,:root[data-modo="noche"] .vdia,:root[data-modo="claro"] .p-texto,:root[data-modo="claro"] .vdia,:root[data-modo="medio"] .p-texto,:root[data-modo="medio"] .vdia{box-shadow:0 6px 22px rgba(0,0,0,.08)}
+:root[data-modo="noche"] .p-hero h1,:root[data-modo="noche"] .portada-t,:root[data-modo="claro"] .portada-t,:root[data-modo="medio"] .portada-t{text-shadow:none}
+@media (max-width:760px){:root[data-modo="noche"] .vistas-in{background:var(--bar)}}
+:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .appbar{background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ini{display:grid;gap:14px;padding-top:8px}
+.ini-izq{display:grid;gap:12px;align-content:start}
+.portada{justify-items:start;text-align:left;padding-top:0;gap:0}
+.portada-t{font-size:clamp(2.1rem,9vw,2.8rem)}
+.portada-s{margin:0;font-size:.92rem}
+.portada-s .portada-he{font-size:1rem;margin-left:6px}
+.chips.ejemplos{margin-top:-2px}
+.chips.ejemplos button.libros{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+.vdia{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"top top" "tx cl" "ref cl" "acts acts";gap:6px 12px;padding:16px;border-radius:22px}
+.vdia-top{grid-area:top}.vdia-tx{grid-area:tx;font-size:clamp(1.12rem,4.5vw,1.45rem);line-height:1.3}.vdia-ref{grid-area:ref;align-self:start}
+.vdia-claves{grid-area:cl;align-self:start;margin-top:0;gap:4px}
+.vdia-claves .label{text-align:center}
+.vdia-cards{grid-template-columns:1fr;gap:6px;width:112px}
+.vdia-card{padding:7px 4px;border-radius:12px}
+.vdia-card .w{font-size:1.25rem;line-height:1.2}.vdia-card .x{font-size:.74rem}.vdia-card .g{font-size:.76rem;white-space:normal;line-height:1.15;overflow-wrap:anywhere;text-overflow:clip}.vdia-card .s{display:none}
+.vdia-acts{grid-area:acts;margin-top:6px}
+.vdia-acts .go{min-height:46px;font-size:.95rem}.vdia-acts .icb{width:46px;height:46px}
+.recientes h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+#dlg-libro .inicio-in{padding:18px 16px 24px;gap:18px}
+@media (min-width:761px){
+  #inicio{max-width:1040px}
+  .chips.ejemplos{flex-wrap:wrap;overflow:visible}
+  .ini{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start;padding-top:28px}
+  .portada-t{font-size:3.2rem}
+  .vdia-tx{font-size:1.45rem}
+  .vdia-cards{width:120px}
+}
+
+/* ===== Esquema A con relieve e interactividad (21-12) ===== */
+.vdia{position:relative;background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 92%,#fff) 0%,var(--surface) 55%,color-mix(in srgb,var(--surface) 94%,var(--accent)) 100%);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 34px -14px rgba(19,26,44,.28),0 2px 6px rgba(19,26,44,.06)!important;transform-style:preserve-3d}
+:root[data-modo="noche"] .vdia{background:linear-gradient(165deg,#1c2130 0%,#181c25 55%,#1a1f2e 100%);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 18px 40px -16px rgba(0,0,0,.7)!important}
+:root[data-modo="medio"] .vdia{background:linear-gradient(165deg,#f8f4ec 0%,#f3efe6 55%,#efe8da 100%)}
+.vdia::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%)}
+.vdia-card{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 70%,#fff),var(--surface));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 14px -8px rgba(19,26,44,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;transform:perspective(500px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateZ(0);will-change:transform}
+:root[data-modo="noche"] .vdia-card{background:linear-gradient(180deg,#232a3a,#1b2030);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 8px 18px -8px rgba(0,0,0,.8)}
+.vdia-card:hover,.vdia-card:focus-visible{border-color:var(--gold);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 24px -10px color-mix(in srgb,var(--gold) 45%,transparent)}
+.vdia-card:active{transform:perspective(500px) scale(.96)}
+.vdia-card .w{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 70%,#fff),var(--gold) 60%,color-mix(in srgb,var(--gold) 70%,#000));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+:root[data-modo="noche"] .vdia-card .w{filter:drop-shadow(0 0 10px rgba(233,195,122,.35))}
+.vdia-tx mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;border-radius:3px;transition:background .2s}
+.chips.ejemplos button,.buscar1,.go,.icb{transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease}
+.chips.ejemplos button:active,.go:active,.icb:active{transform:scale(.95)}
+.buscar1:focus-within{box-shadow:0 0 0 4px var(--accent-soft),0 8px 20px -10px rgba(19,26,44,.3)}
+.go{box-shadow:0 10px 22px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .ini > *, .ini-izq > *{animation:ini-entra .55s cubic-bezier(.2,.7,.2,1) both}
+  .ini-izq > :nth-child(1){animation-delay:.02s}.ini-izq > :nth-child(2){animation-delay:.08s}.ini-izq > :nth-child(3){animation-delay:.14s}.ini-izq > :nth-child(4){animation-delay:.2s}
+  .ini > .vdia{animation-delay:.26s}
+  .vdia-card{animation:ini-entra .5s cubic-bezier(.2,.7,.2,1) both}.vdia-card:nth-child(2){animation-delay:.1s}.vdia-card:nth-child(3){animation-delay:.2s}
+}
+@keyframes ini-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.vistas button{position:relative;transition:color .2s}
+@media (max-width:760px){.vistas button[aria-selected="true"]::after{content:"";position:absolute;top:2px;left:50%;width:28px;height:3px;border-radius:3px;background:var(--accent);transform:translateX(-50%)}}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-papel.css">
@@ -774,45 +840,49 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 <main>
   <!-- Inicio -->
   <section id="inicio" class="scr">
-    <p class="saludo-h" id="saludo-h"></p>
-    <header class="portada">
-      <h1 class="portada-t">Conociendo</h1>
-      <p class="portada-he" lang="he">יָדַע</p>
-      <p class="portada-s">Conociendo al Dios de la Biblia</p>
-    </header>
-    <form class="buscar1" id="buscar1" autocomplete="off" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="b1-q" type="search" placeholder="Cita o palabra: Juan 3:16, misericordia…" aria-label="Cita o palabra" enterkeyhint="search">
-    </form>
-    <div class="chips ejemplos" id="b1-ej"></div>
-    <article class="vdia" id="vdia" hidden aria-labelledby="vdia-l">
-      <div class="vdia-top"><span class="label" id="vdia-l">Versículo del día</span><span id="vdia-f"></span></div>
-      <p class="vdia-tx" id="vdia-tx"></p>
-      <p class="vdia-ref" id="vdia-ref"></p>
-      <div class="vdia-claves" id="vdia-claves" hidden><p class="label" id="vdia-cl"></p><div class="vdia-cards" id="vdia-cards"></div></div>
-      <div class="vdia-acts">
-        <button type="button" class="go" id="vdia-go">Estudiar este versículo</button>
-        <button type="button" class="icb" id="vdia-sh" aria-label="Compartir el versículo del día"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+    <div class="ini">
+      <div class="ini-izq">
+        <p class="saludo-h" id="saludo-h"></p>
+        <header class="portada">
+          <h1 class="portada-t">Conociendo</h1>
+          <p class="portada-s">Conociendo al Dios de la Biblia <span class="portada-he" lang="he">יָדַע</span></p>
+        </header>
+        <form class="buscar1" id="buscar1" autocomplete="off" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="b1-q" type="search" placeholder="Juan 3:16, Salmo 23, misericordia…" aria-label="Buscar un pasaje o una palabra" enterkeyhint="search">
+        </form>
+        <div class="chips ejemplos" id="b1-ej"></div>
+        <div class="recientes" id="marcadores" hidden><h2>Mis marcadores</h2><div id="mar-b"></div></div>
+        <div class="recientes" id="recientes" hidden><h2>Estudiados hace poco</h2><div class="chips" id="rec-chips"></div></div>
       </div>
-    </article>
-    <form class="inicio-in" id="f" autocomplete="off">
-      <p class="saludo">¿Qué pasaje quieres estudiar?</p>
-      <div class="pk" id="pk"></div>
-      <input type="hidden" id="q">
-      <button class="go" id="go" type="submit">Estudiar</button>
-      <p class="status" id="st" role="status"></p>
-      <div class="miss" id="miss" hidden></div>
-      <div class="recientes" id="marcadores" hidden><h2>Mis marcadores</h2><div id="mar-b"></div></div>
-      <div class="recientes" id="recientes" hidden><h2>Estudiados hace poco</h2><div class="chips" id="rec-chips"></div></div>
-      <div class="tip" id="tip-ios" hidden>
-        <b>Instálala en tu iPhone</b>
-        <span>Toca el botón Compartir de Safari y luego «Agregar a pantalla de inicio».</span>
-      </div>
-    </form>
-    <article class="plan" id="plan" aria-labelledby="plan-l">
-      <div class="vdia-top"><span class="label" id="plan-l">Plan de lectura</span><button type="button" class="plan-cambiar" id="plan-cambiar" hidden>Cambiar</button></div>
-      <div id="plan-b"></div>
-    </article>
+      <article class="vdia" id="vdia" hidden aria-labelledby="vdia-l">
+        <div class="vdia-top"><span class="label" id="vdia-l">Versículo del día</span><span id="vdia-f"></span></div>
+        <p class="vdia-tx" id="vdia-tx"></p>
+        <p class="vdia-ref" id="vdia-ref"></p>
+        <div class="vdia-claves" id="vdia-claves" hidden><p class="label" id="vdia-cl"></p><div class="vdia-cards" id="vdia-cards"></div></div>
+        <div class="vdia-acts">
+          <button type="button" class="go" id="vdia-go">Estudiar este versículo</button>
+          <button type="button" class="icb" id="vdia-sh" aria-label="Compartir el versículo del día"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <dialog class="dlg" id="dlg-libro" aria-labelledby="dlgl-t">
+      <div class="dlg-h"><div class="dlg-top">
+        <button type="button" class="icb" id="dlgl-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="tt"><b id="dlgl-t">Elegir pasaje</b><span>Libro, capítulo y versículo</span></div>
+      </div></div>
+      <form class="inicio-in" id="f" autocomplete="off">
+        <div class="pk" id="pk"></div>
+        <input type="hidden" id="q">
+        <button class="go" id="go" type="submit">Estudiar</button>
+        <p class="status" id="st" role="status"></p>
+        <div class="miss" id="miss" hidden></div>
+        <div class="tip" id="tip-ios" hidden>
+          <b>Instálala en tu iPhone</b>
+          <span>Toca el botón Compartir de Safari y luego «Agregar a pantalla de inicio».</span>
+        </div>
+      </form>
+    </dialog>
   </section>
 
   <section id="pasaje" class="scr" hidden aria-labelledby="p-ref">
@@ -1505,6 +1575,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     ev.preventDefault(); $("miss").hidden=true;
     var ref = SEL ? SEL.ref() : ($("q").value||"").trim();
     if(!ref){ status(false,"Elige un pasaje.",true); return; }
+    var dl=$("dlg-libro"); if(dl && dl.open) dl.close();
     estudiar(ref);
   });
 
@@ -1813,7 +1884,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     ok.onclick=function(){ var s2=planEstado(); s2.hechos=(s2.hechos||[]).concat([d]); guardarPlan(s2); toast("Día "+(d+1)+" leído"); pintarPlan(); };
     acts.append(leer, ok); box.append(acts);
   }
-  $("plan-cambiar").addEventListener("click", function(){ var st=planEstado(); if(st && st.hechos && st.hechos.length && !window.confirm("¿Cambiar de plan? Se pierde el avance del plan actual.")) return; guardarPlan(null); pintarPlan(); });
+  var _pc=$("plan-cambiar"); if(_pc) _pc.addEventListener("click", function(){ var st=planEstado(); if(st && st.hechos && st.hechos.length && !window.confirm("¿Cambiar de plan? Se pierde el avance del plan actual.")) return; guardarPlan(null); pintarPlan(); });
 
   // ---------- Recientes ----------
   function recientes(){ try{ return JSON.parse(localStorage.getItem("lector-recientes")||"[]"); }catch(e){ return []; } }
@@ -2247,7 +2318,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         var util=lista.filter(function(c){ return c.n && c.n<2000; }); if(util.length<3) util=lista;
         lista=util.slice().sort(function(a,b){ return a.n-b.n; }).slice(0,3).sort(function(a,b){ return a.i-b.i; });
         if(!lista.length) return;
-        $("vdia-cl").textContent="Palabras clave en "+(he?"hebreo":"griego");
+        $("vdia-cl").textContent=he?"Hebreo":"Griego";
         var box=$("vdia-cards"); box.textContent=""; var usadas={};
         lista.forEach(function(c){
           var cod=String(c.t[1]||"").split("/")[0].replace(/[a-z]+$/,""), w=(c.e&&c.e.l)||String(c.t[0]||"").replace(/[׃,.;·:]/g,"");
@@ -2266,7 +2337,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     // Saludo según la hora y buscador único: una cita abre el pasaje; una palabra o pregunta va a Preguntar
     (function(){
       var h=new Date().getHours(); $("saludo-h").textContent=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
-      var ej=$("b1-ej"); ["Juan 1","Salmo 23","Éx 34:6","misericordia"].forEach(function(t){ var b=el("button",null,t); b.type="button"; b.addEventListener("click", function(){ $("b1-q").value=t; ir(t); }); ej.append(b); });
+      var ej=$("b1-ej"), bl=el("button","libros","Libros"); bl.type="button"; bl.addEventListener("click", function(){ var dl=$("dlg-libro"); if(dl){ dl.showModal(); } }); ej.append(bl);
+      ["Juan 1","Salmo 23","Éx 34:6","Isaías 53"].forEach(function(t){ var b=el("button",null,t); b.type="button"; b.addEventListener("click", function(){ $("b1-q").value=t; ir(t); }); ej.append(b); });
+      $("dlgl-x").addEventListener("click", function(){ $("dlg-libro").close(); });
       function ir(t){ t=(t||"").trim(); if(!t) return;
         var r=parseRef(t), m=/^\s*([1-3]?\s*[^\d:]+?)\s*(\d+)(?:\s*[:.,]\s*(\d+))?\s*$/.exec(t), nl=(!r && m && window.YadaLibro) ? window.YadaLibro(m[1]) : 0;
         if(!r && nl){ r={libro:ORDEN[nl-1], cap:+m[2], ver:m[3]?+m[3]:0}; }
@@ -2279,6 +2352,16 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       try{ if(navigator.share){ navigator.share({title:ref+" · Conociendo", text:txt, url:url}).catch(function(){}); return; } }catch(e){}
       try{ navigator.clipboard.writeText(txt+" "+url).then(function(){ toast("Versículo copiado"); },function(){ toast(url); }); }catch(e){ toast(url); }
     });
+  })();
+
+  // Tarjetas de palabras: inclinación suave al pasar el dedo o el ratón y resaltado de la palabra en el versículo
+  (function(){
+    var box=$("vdia-cards"), tx=$("vdia-tx"); if(!box||!tx) return; var base="";
+    function marcar(g){ if(!base) base=tx.textContent; if(!g){ tx.textContent=base; return; } var re=new RegExp("("+g.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-záéíóúñ]*)","i"); var m=re.exec(base); if(!m){ tx.textContent=base; return; } tx.textContent=""; tx.append(base.slice(0,m.index)); var mk=document.createElement("mark"); mk.textContent=m[1]; tx.append(mk, base.slice(m.index+m[1].length)); }
+    box.addEventListener("pointermove", function(e){ var c=e.target.closest(".vdia-card"); if(!c) return; var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.setProperty("--ry",(x*14)+"deg"); c.style.setProperty("--rx",(-y*14)+"deg"); });
+    box.addEventListener("pointerover", function(e){ var c=e.target.closest(".vdia-card"); if(c){ var g=c.querySelector(".g"); marcar(g?g.textContent.replace(/[«»]/g,""):""); } });
+    box.addEventListener("pointerout", function(e){ var c=e.target.closest(".vdia-card"); if(c){ c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); marcar(""); } });
+    new MutationObserver(function(){ base=""; }).observe(tx,{childList:true});
   })();
   // Accesos rápidos de Inicio
   document.querySelectorAll(".accesos button").forEach(function(b){ b.addEventListener("click", function(){
