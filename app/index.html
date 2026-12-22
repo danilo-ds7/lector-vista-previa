@@ -493,6 +493,8 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .ms .ms-nota{font-size:.82rem;color:var(--muted);margin:2px 0 0}
 .ms .ms-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.88rem;text-decoration:none;width:max-content}
 .ms .ms-go::after{content:"›"}
+.ms .ms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ms .ms-go.ms-tx{background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
 .ctx .ibtn{margin-top:10px;text-decoration:none}
 details.fuentes{font-size:.85rem;color:var(--muted)}
 details.fuentes summary{cursor:pointer;font-weight:700}
@@ -1008,7 +1010,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     <div class="dlg-h">
       <div class="dlg-top">
         <button type="button" class="icb" id="ms-x" aria-label="Volver al texto"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Texto</span></button>
-        <div class="tt"><b id="ms-t">Manuscritos antiguos</b><span id="ms-ref"></span></div>
+        <div class="tt"><b id="ms-t">Manuscritos y fuentes antiguas</b><span id="ms-ref"></span></div>
       </div>
     </div>
     <div class="dlg-b" id="ms-b"></div>
@@ -1082,8 +1084,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       <footer class="cmp-nota" id="cmp-nota"></footer>
     </article>
     <section class="cmp-par cmp-ms" id="cmp-ms" hidden aria-labelledby="cmp-ms-t">
-      <h3 id="cmp-ms-t">Manuscritos antiguos (imágenes)</h3>
-      <p class="sub">Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en un visor dentro de la app; busca el pasaje dentro del visor.</p>
+      <h3 id="cmp-ms-t">Manuscritos y fuentes antiguas</h3>
+      <p class="sub">Fotografías de los manuscritos y fuentes de la tradición antigua. Se abren en un visor dentro de la app.</p>
       <div class="ms-list" id="cmp-ms-list"></div>
     </section>
     <section class="cmp-par" id="cmp-par" hidden aria-labelledby="cmp-par-t">
@@ -1224,12 +1226,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   var ELEGIDAS = ["valera","sse","kjv"];
   var TESTIGOS_AT = [
     {k:"codex", n:"Códice de Leningrado (texto masorético)", c:"he", d:"Hacia 1008 d.C. Es el manuscrito completo más antiguo de la Biblia hebrea y la base de la Biblia Hebraica Stuttgartensia. Edición digital: Westminster Leningrad Codex."},
-    {k:"aleppo", n:"Códice de Alepo", c:"he", d:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió. Esta edición digital da solo las consonantes.", dm:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió (falta casi todo el Pentateuco): revisa si incluye este pasaje. Copia completa en Internet Archive (593 páginas).", url:"https://archive.org/details/Aleppo_Codex", lt:"Ver el códice"},
+    {k:"aleppo", n:"Códice de Alepo", c:"he", d:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió. Esta edición digital da solo las consonantes.", dm:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió (falta casi todo el Pentateuco): revisa si incluye este pasaje. Copia completa en Internet Archive (593 páginas).", url:"https://archive.org/details/Aleppo_Codex", lt:"Ver el códice", tx:"aleppo", txt:"Texto transcrito en la app (solo consonantes)"},
     {k:"lxx", n:"Septuaginta (griego)", c:"grc", d:"Traducción griega de la Biblia hebrea, hecha entre los siglos III y I a.C. Es el Antiguo Testamento que citan muchas veces los apóstoles."},
-    {n:"Rollos del Mar Muerto (Qumrán)", d:"Siglos III a.C. – I d.C. Fragmentos de casi todos los libros del Antiguo Testamento hallados en Qumrán; son los testigos hebreos más antiguos. Biblioteca Digital Leon Levy, Autoridad de Antigüedades de Israel.", url:"https://www.deadseascrolls.org.il/explore-the-archive/search", lt:"Buscar fragmentos", qumran:true},
-    {n:"Gran Rollo de Isaías (1QIsaᵃ)", libro:"Isaías", d:"Qumrán, siglo II a.C. Es la copia completa de Isaías más antigua que se conoce; el museo la muestra en alta resolución.", url:"https://dss.collections.imj.org.il/isaiah", lt:"Ver el rollo"},
-    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Manuscrito griego de la Biblia: contiene la Septuaginta y el Nuevo Testamento. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito"},
-    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. Manuscrito griego con parte de la Septuaginta y el Nuevo Testamento completo. Revisa en el visor si incluye este libro.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito"}
+    {n:"Rollos del Mar Muerto (Qumrán)", d:"Siglos III a.C. – I d.C. Fragmentos de casi todos los libros del Antiguo Testamento hallados en Qumrán; son los testigos hebreos más antiguos. Biblioteca Digital Leon Levy, Autoridad de Antigüedades de Israel.", url:"https://www.deadseascrolls.org.il/explore-the-archive/search", lt:"Buscar fragmentos", qumran:true, txt:"Sin transcripción libre completa: se consultan las fotografías."},
+    {n:"Tradición judía (Sefaria)", d:"Misná, Talmud, Midrash y Targumim. Muestra dónde la tradición rabínica cita este versículo, en hebreo y arameo con traducción al inglés.", url:"https://www.sefaria.org/", lt:"Ver conexiones", sefaria:true},
+    {n:"Gran Rollo de Isaías (1QIsaᵃ)", libro:"Isaías", d:"Qumrán, siglo II a.C. Es la copia completa de Isaías más antigua que se conoce; el museo la muestra en alta resolución.", url:"https://dss.collections.imj.org.il/isaiah", lt:"Ver el rollo", txt:"El visor del museo trae traducción al inglés por versículo."},
+    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Manuscrito griego de la Biblia: contiene la Septuaginta y el Nuevo Testamento. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito", tx:"lxx", txt:"Texto transcrito: la Septuaginta de la app se basa sobre todo en este códice"},
+    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. Manuscrito griego con parte de la Septuaginta y el Nuevo Testamento completo. Revisa en el visor si incluye este libro.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito", txUrl:"https://codexsinaiticus.org/en/manuscript.aspx", txt:"Transcripción junto a la fotografía, en el sitio oficial"}
   ];
   var TESTIGOS_NT = [
     {k:"sbl", n:"SBL Greek New Testament (2010)", c:"grc", d:"Texto crítico griego con acentos y puntuación, editado por Michael W. Holmes para la Society of Biblical Literature (licencia CC BY 4.0)."},
@@ -1238,8 +1241,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     {k:"byzantine", n:"Texto bizantino (Robinson-Pierpont, 2013)", c:"grc", d:"Texto griego según la mayoría de los manuscritos bizantinos, editado por Maurice Robinson y William Pierpont."},
     {k:"textusreceptus", n:"Textus Receptus (1550 / 1894)", c:"grc", d:"Texto griego impreso desde Erasmo (1516); ediciones de Stephanus (1550) y Scrivener (1894). Es la base de la King James y de la Reina-Valera."},
     {k:"peshitta", n:"Peshitta (siríaco)", c:"syr", d:"Traducción al siríaco, lengua aramea de las iglesias de Oriente, de los primeros siglos."},
-    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Uno de los manuscritos más antiguos del Nuevo Testamento en griego. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito"},
-    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. El manuscrito más antiguo con el Nuevo Testamento completo.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito"}
+    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Uno de los manuscritos más antiguos del Nuevo Testamento en griego. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito", tx:"westcotthort", txt:"Texto transcrito: Westcott-Hort sigue principalmente este códice"},
+    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. El manuscrito más antiguo con el Nuevo Testamento completo.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito", txUrl:"https://codexsinaiticus.org/en/manuscript.aspx", txt:"Transcripción junto a la fotografía, en el sitio oficial"}
   ];
   var CLS={he:"vt he",grc:"vt grc",syr:"vt syr"};
   function pintarTexto(box, clave, r, c){
@@ -1304,7 +1307,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   var VAT_PAG={1:"0005",2:"0051",3:"0103",4:"0142",5:"0195",6:"0242",7:"0275",8:"0308",9:"0313",10:"0358",11:"0399",12:"0446",13:"0488",14:"0526",15:"0598",16:"0598",17:"0897",18:"0773",19:"0629",20:"0718",21:"0754",22:"0767",23:"1006",24:"1068",25:"1137",26:"1147",27:"1210",28:"0949",29:"0972",30:"0958",31:"0976",32:"0977",33:"0966",34:"0980",35:"0982",36:"0985",37:"0988",38:"0991",39:"1003",40:"1239",41:"1281",42:"1308",43:"1353",44:"1386",45:"1449",46:"1465",47:"1481",48:"1492",49:"1497",50:"1503",51:"1506",52:"1510",53:"1514",58:"1516",59:"1430",60:"1434",61:"1438",62:"1441",63:"1446",64:"1446",65:"1447",66:"1527"};
   function urlMs(t, r){
     var nl=r ? libroNr(r) : 0;
-    if(t.qumran){ var q=(r && (r.sef||r.libro)||"")+" "+(r?r.cap:""); return {url:t.url+"#q="+encodeURIComponent(q.trim()), nota:"Busca «"+q.trim()+"» en la biblioteca: lista los fragmentos que conservan este capítulo, con fotografías y su referencia bíblica."}; }
+    if(t.sefaria && r){ return {url:"https://www.sefaria.org/"+(r.sef||"")+"."+r.cap+"."+r.ver+"?lang=bi&with=all&lang2=en", nota:"Abre "+r.libro+" "+r.cap+":"+r.ver+" con la lista de pasajes del Talmud, el Midrash y los Targumim que lo citan."}; }
+    if(t.qumran){ var q=(r && ((r.sef||r.libro).replace(/_/g," "))||"")+" "+(r?r.cap:""); return {url:t.url+"#q="+encodeURIComponent(q.trim()), nota:"Busca «"+q.trim()+"» en la biblioteca: lista los fragmentos que conservan este capítulo, con fotografías y su referencia bíblica."}; }
     if(/digi\.vatlib\.it/.test(t.url)){
       if(nl>=54 && nl<=57) return {url:null, nota:"El Códice Vaticano no conserva este libro (faltan las cartas pastorales y Filemón)."};
       if(nl===66) return {url:t.url+"/1527", nota:"El Apocalipsis del Vaticano es un suplemento posterior (siglo XV)."};
@@ -1317,14 +1321,27 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       var u=urlMs(t, r);
       var c=el("div","ms"); c.append(el("b",null,t.n), el("p",null,t.dm||t.d));
       if(u.nota) c.append(el("p","ms-nota",u.nota));
-      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(u.url, "_blank", "noopener"); } }); c.append(a); }
+      var fila=el("div","ms-acts");
+      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(u.url, "_blank", "noopener"); } }); fila.append(a); }
+      if(t.tx){ var bt=el("button","ms-go ms-tx","Leer el texto transcrito"); bt.type="button"; bt.addEventListener("click", function(){ irComparacionCon(t.tx, r); }); fila.append(bt); }
+      else if(t.txUrl){ var at=el("a","ms-go ms-tx","Leer la transcripción"); at.href=t.txUrl; at.target="_blank"; at.rel="noopener"; at.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(t.txUrl, "_blank", "noopener"); } }); fila.append(at); }
+      if(fila.childNodes.length) c.append(fila);
+      if(t.txt) c.append(el("p","ms-nota",t.txt));
       cont.append(c);
     });
+  }
+  function irComparacionCon(k, r){
+    var dm=$("dlg-ms"); if(dm && dm.open) dm.close();
+    verComparar(); history.replaceState(null,"",location.pathname+location.search+"#comparar");
+    var m=document.querySelector('.sn-modo [data-m="vers"]'); if(m && m.getAttribute("aria-pressed")!=="true") m.click();
+    comparar(r.libro+" "+r.cap+":"+r.ver);
+    if(state.cmp && state.cmp.cols[0]!==k){ state.cmp.cols[0]=k; pintarColumnas(); repintar(); }
+    window.scrollTo(0,0);
   }
   function verManuscritos(r, ref){
     var b=$("ms-b"); b.textContent=""; b.scrollTop=0;
     $("ms-ref").textContent=ref||"";
-    b.append(el("p","ms-int","Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en un visor dentro de la app y necesitan conexión; busca el pasaje dentro del visor."));
+    b.append(el("p","ms-int","Fotografías de los manuscritos y fuentes de la tradición antigua, en los sitios de cada biblioteca o museo. Se abren en un visor dentro de la app y necesitan conexión."));
     var l=el("div","ms-list"); tarjetasMs(r, l); b.append(l);
     $("dlg-ms").showModal();
   }
@@ -2200,7 +2217,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     $("p-prev").disabled = E.cap1 ? (E.r.cap<=1) : (E.r.ver<=1 && E.r.cap<=1);
     $("p-next").disabled = E.cap1 ? (E.r.cap>=ncap) : (E.r.ver>=vs && E.r.cap>=ncap);
 
-    if(manuscritos(E.r).length){ var ms=el("button","icb","Manuscritos (imágenes)"); ms.type="button"; ms.onclick=function(){ verManuscritos(E.r, refPasaje(E)); }; acts.append(ms); }
+    if(manuscritos(E.r).length){ var ms=el("button","icb","Manuscritos y fuentes"); ms.type="button"; ms.onclick=function(){ verManuscritos(E.r, refPasaje(E)); }; acts.append(ms); }
     acts.append(botonMarcador(refPasaje(E), acts));
     var sh=el("button","icb","Compartir"); sh.type="button"; sh.onclick=compartir; acts.append(sh);
 
