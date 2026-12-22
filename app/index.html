@@ -383,6 +383,20 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .inicio-in{display:grid;gap:22px;padding-top:min(8vh,64px)}
 .saludo{margin:0;color:var(--muted);font-size:1.05rem;font-weight:600}
 .saludo-h{margin:0;padding:4px 2px 0;color:var(--muted);font-size:.9rem;font-weight:600}
+.ini-busca{display:flex;gap:10px;align-items:stretch}
+.ini-pasaje{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:62px;border-radius:999px;background:var(--surface);border:1px solid var(--line);padding:0 14px 0 8px;text-align:left;color:var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease}
+.ini-pasaje:hover{border-color:var(--accent)}.ini-pasaje:active{transform:scale(.98)}
+.ini-pasaje .ti{--cc:var(--accent);width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center}
+.ini-pasaje .ti::before{border-radius:50% 50% 40% 40%}
+.ini-pasaje .ti svg{width:24px;height:24px}
+.ini-pasaje .tx{flex:1;min-width:0;display:grid;gap:1px}
+.ini-pasaje .tx b{font-size:1.02rem;font-weight:800;letter-spacing:-.01em}
+.ini-pasaje .tx small{font-size:.78rem;color:var(--muted);font-weight:500}
+.ini-pasaje .chev{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ini-lupa{width:62px;height:62px;border-radius:50%;flex:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease}
+.ini-lupa svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ini-lupa:active{transform:scale(.95)}
+.ini-lupa[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .buscar1{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:54px}
 .buscar1 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;color:var(--muted);flex:none}
 .buscar1 input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 1rem var(--sans);outline:none;height:52px}
@@ -902,9 +916,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
           <h1 class="portada-t">Conociendo</h1>
           <p class="portada-s">Conociendo al Dios de la Biblia <span class="portada-he" lang="he">יָדַע</span></p>
         </header>
-        <form class="buscar1" id="buscar1" autocomplete="off" role="search">
+        <div class="ini-busca">
+          <button type="button" class="ini-pasaje" id="ini-pasaje" aria-haspopup="dialog"><span class="ti i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 5.5c2.6-.9 5.3-.8 8 .6v13.4c-2.7-1.4-5.4-1.5-8-.6zM21 5.5c-2.6-.9-5.3-.8-8 .6v13.4c2.7-1.4 5.4-1.5 8-.6z"/><path class="r" d="M5.3 9c1.3-.2 2.6 0 3.9.5M5.3 12c1.3-.2 2.6 0 3.9.5M14.8 9.5c1.3-.5 2.6-.7 3.9-.5M14.8 12.5c1.3-.5 2.6-.7 3.9-.5"/></svg></span><span class="tx"><b>Elegir pasaje</b><small>Libro · capítulo · versículo</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="ini-lupa" id="ini-lupa" aria-label="Buscar una palabra" aria-expanded="false" aria-controls="buscar1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+        </div>
+        <form class="buscar1" id="buscar1" autocomplete="off" role="search" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="b1-q" type="search" placeholder="Juan 3:16, Salmo 23, misericordia…" aria-label="Buscar un pasaje o una palabra" enterkeyhint="search">
+          <input id="b1-q" type="search" placeholder="Una palabra: misericordia, pacto, luz…" aria-label="Buscar una palabra" enterkeyhint="search">
         </form>
         <div class="chips ejemplos" id="b1-ej"></div>
       </div>
@@ -2436,7 +2454,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     // Saludo según la hora y buscador único: una cita abre el pasaje; una palabra o pregunta va a Preguntar
     (function(){
       var h=new Date().getHours(); $("saludo-h").textContent=h<12?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
-      var ej=$("b1-ej"), bl=el("button","libros","Libros"); bl.type="button"; bl.addEventListener("click", function(){ var dl=$("dlg-libro"); if(dl){ dl.showModal(); } }); ej.append(bl);
+      var ej=$("b1-ej");
+      $("ini-pasaje").addEventListener("click", function(){ var dl=$("dlg-libro"); if(dl){ dl.showModal(); } });
+      $("ini-lupa").addEventListener("click", function(){ var f=$("buscar1"), ab=f.hidden; f.hidden=!ab; this.setAttribute("aria-expanded", ab?"true":"false"); if(ab){ $("b1-q").focus(); } });
       ["Juan 1","Salmo 23","Éx 34:6","Isaías 53"].forEach(function(t){ var b=el("button",null,t); b.type="button"; b.addEventListener("click", function(){ $("b1-q").value=t; ir(t); }); ej.append(b); });
       $("dlgl-x").addEventListener("click", function(){ $("dlg-libro").close(); });
       function ir(t){ t=(t||"").trim(); if(!t) return;
