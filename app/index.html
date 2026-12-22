@@ -2714,7 +2714,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       if(t[1]){ sp.dataset.n=t[1]; sp.append(el("small","il-s",t[1])); }
       sp.append(el("small","il-x",(e&&e.x)||""));
       sp.append(el("span","il-o",t[0]));
-      sp.append(el("small","il-g",(e&&e.es&&e.es[0])||"—"));
+      sp.append(el("small","il-g", t[1]==="H3068"||t[1]==="H3069" ? "YHWH" : ((e&&e.es&&e.es[0])||"—")));
       var mm=el("small","il-m",m); mm.title=(he?morfHe(m):morfGr(m))||m; sp.append(mm);
       if(cc.palabra && t[1] && t[1]===cc.palabra.s) sp.classList.add("on");
       sp.onclick=function(){ activarPalabra(i, idx); };
