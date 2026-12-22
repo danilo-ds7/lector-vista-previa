@@ -49,7 +49,7 @@
   function guardado(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
 
-  var S = { nl: 43, cap: 1, v: 1, paneles: guardado("sinc-paneles", [{ k: "valera", sinc: true }, { k: "orig", sinc: true }, { k: "vm", sinc: true }]), dic: null, modo: guardado("sinc-modo", "sinc") };
+  var S = { strong: guardado("sinc-strong", false), nl: 43, cap: 1, v: 1, paneles: guardado("sinc-paneles", [{ k: "valera", sinc: true }, { k: "orig", sinc: true }, { k: "vm", sinc: true }]), dic: null, modo: guardado("sinc-modo", "sinc") };
   var raiz, cuerpo, bloqueo = false;
 
   function capitulo(k, nl, cap) {
@@ -75,7 +75,7 @@
     var cab = '<header class="sn-cab"><p class="sn-libro">' + esc(ORDEN[S.nl - 1]) + '</p><p class="sn-capn">Capítulo ' + S.cap + "</p></header>";
     return cab + vs.map(function (v) {
       var t = r.d[v], cuerpo;
-      if (r.orig) cuerpo = t.map(function (w) { var s = String(w[1] || "").replace(/[a-z]+$/, ""); return s ? '<button type="button" class="sn-w" data-s="' + s + '">' + esc(w[0]) + "</button>" : esc(w[0]); }).join(" ");
+      if (r.orig) cuerpo = t.map(function (w) { var s = String(w[1] || "").replace(/[a-z]+$/, ""); return s ? '<button type="button" class="sn-w" data-s="' + s + '">' + esc(w[0]) + (S.strong ? '<sup class="sn-s">' + esc(s.split("/")[0]) + "</sup>" : "") + "</button>" : esc(w[0]); }).join(" ");
       else cuerpo = esc(limpio(t));
       var nr = nRefs(par[v]), marca = nr ? ' <button type="button" class="sn-ref-x" data-refs="' + v + '" aria-label="' + nr + ' referencias cruzadas del versículo ' + v + '">⇅' + nr + "</button>" : "";
       return '<p class="sn-v" data-v="' + v + '"' + (r.orig && r.he ? ' dir="rtl" lang="he"' : r.orig ? ' lang="grc"' : extra) + '><button type="button" class="sn-n" data-todas="' + v + '" aria-label="Versículo ' + v + ' en todas las versiones">' + v + "</button> " + cuerpo + marca + "</p>";
@@ -205,7 +205,8 @@
   function init() {
     var sec = $("comparar"); if (!sec || $("sinc")) return;
     var sw = document.createElement("div"); sw.className = "sn-modo"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Tipo de comparación");
-    sw.innerHTML = '<button type="button" data-m="sinc" aria-pressed="true">Capítulo sincronizado</button><button type="button" data-m="vers" aria-pressed="false">Versículo palabra por palabra</button>';
+    sw.innerHTML = '<button type="button" data-m="sinc" aria-pressed="true">Capítulo sincronizado</button><button type="button" data-m="vers" aria-pressed="false">Versículo palabra por palabra</button><button type="button" class="sn-strong" data-m="strong" aria-pressed="' + (S.strong ? "true" : "false") + '" title="Mostrar el número Strong junto a cada palabra del original">Nº Strong</button>';
+    sw.querySelector(".sn-strong").addEventListener("click", function () { S.strong = !S.strong; guardar("sinc-strong", S.strong); this.setAttribute("aria-pressed", S.strong ? "true" : "false"); if (S.modo === "sinc") pintar(); });
     var hero = sec.querySelector(".p-hero"); hero.parentNode.insertBefore(sw, hero.nextSibling);
     raiz = document.createElement("div"); raiz.id = "sinc"; raiz.className = "sn";
     raiz.innerHTML = '<form class="sn-bar" autocomplete="off"><button type="button" class="sn-nav" data-sn="ant" aria-label="Capítulo anterior">‹</button><label class="sn-oculto" for="sn-ref">Capítulo</label><input id="sn-ref" class="sn-ref" placeholder="Génesis 1"><button type="button" class="sn-nav" data-sn="sig" aria-label="Capítulo siguiente">›</button><button type="button" class="sn-mas" data-sn="mas">+ Versión</button></form>' +
@@ -214,7 +215,7 @@
       '<section class="sn-dic sn-dicc" hidden aria-label="Diccionario"><div class="sn-dic-h"><b>Diccionario</b><span class="sn-dic-cod"></span><span class="sn-sp"></span><button type="button" class="sn-x" data-sn="cerrar" aria-label="Cerrar diccionario">×</button></div><p class="sn-dic-lema"></p><div class="sn-dic-box"></div></section>';
     sw.parentNode.insertBefore(raiz, sw.nextSibling);
     cuerpo = raiz.querySelector(".sn-cuerpo");
-    sw.addEventListener("click", function (e) { var b = e.target.closest("button[data-m]"); if (b) modo(b.dataset.m); });
+    sw.addEventListener("click", function (e) { var b = e.target.closest("button[data-m]"); if (b && b.dataset.m !== "strong") modo(b.dataset.m); });
     raiz.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var r = leer(raiz.querySelector(".sn-ref").value); if (r) ir(r.nl, r.cap, r.v); });
     raiz.addEventListener("change", function (e) { var s = e.target.closest("select[data-ver]"); if (s) { S.paneles[+s.dataset.ver].k = s.value; pintar(); } });
     raiz.addEventListener("click", function (e) {
