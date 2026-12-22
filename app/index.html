@@ -1163,26 +1163,14 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     var b=LIBROS.filter(function(x){ return norm(x[0])===nb; })[0]; if(!b) return null;
     return { libro:b[0], bp:b[1], sef:b[2], cap:+m[2], ver:m[3]?+m[3]:1 };
   }
-  // Número de libro (1-66) para la API de getbible.net
+  // Número de libro (1-66)
   var ORDEN = ["Génesis","Éxodo","Levítico","Números","Deuteronomio","Josué","Jueces","Rut","1 Samuel","2 Samuel","1 Reyes","2 Reyes","1 Crónicas","2 Crónicas","Esdras","Nehemías","Ester","Job","Salmos","Proverbios","Eclesiastés","Cantares","Isaías","Jeremías","Lamentaciones","Ezequiel","Daniel","Oseas","Joel","Amós","Abdías","Jonás","Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías","Mateo","Marcos","Lucas","Juan","Hechos","Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"];
   function libroNr(r){ var n=ORDEN.indexOf(r.libro==="Salmo"?"Salmos":r.libro); return n+1; }
   function esAT(r){ return libroNr(r)<=39; }
 
-  // Textos de dominio público. Orden de búsqueda:
-  // 1) los guardados dentro del estudio preparado; 2) la carpeta biblias/ de la propia app
-  // (funciona sin conexión); 3) getbible.net, para las que no están incluidas.
+  // Textos de dominio público: 1) los guardados dentro del estudio preparado; 2) la carpeta biblias/ de la propia app (sin conexión).
   var LOCALES={sse:1,rv1862:1,vm:1,valera:1,kjv:1,asv:1,vulgate:1,douayrheims:1,codex:1,textusreceptus:1,byzantine:1,peshitta:1,rv1858:1,lxx:1,aleppo:1,westcotthort:1,tischendorf:1,web:1,ylt:1,akjv:1,wb:1,basicenglish:1,weymouth:1,tyndale:1,wycliffe:1,almeida:1};
-  var GB="https://api.getbible.net/v2/", gbCache={};
   function limpio(s){ var t=document.createElement("div"); t.innerHTML=s; return (t.textContent||"").trim(); }
-  function deGetBible(clave, r){
-    var url=GB+clave+"/"+libroNr(r)+"/"+r.cap+".json";
-    if(!gbCache[url]) gbCache[url]=fetch(url).then(function(x){ if(!x.ok) throw new Error(x.status); return x.json(); });
-    return gbCache[url].then(function(j){
-      var v=(j.verses||[]).filter(function(x){ return +x.verse===r.ver; })[0];
-      if(!v) throw new Error("sin versículo");
-      return limpio(v.text);
-    });
-  }
   // Los textos vienen en paquetes por grupo de libros (ver tools/empaquetar.py).
   var GRUPOS=[[1,5],[6,12],[13,17],[18,22],[23,27],[28,39],[40,44],[45,66]], paqCache={};
   function libroDe(dir, nl){
@@ -1213,8 +1201,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     if(clave.indexOf("ab:")===0) return deApiBible(clave, r);
     var d=state.data, dr=d && parseRef(d.referencia);
     if(d && d.textos && d.textos[clave] && dr && dr.libro===r.libro && dr.cap===r.cap && dr.ver===r.ver){ return Promise.resolve(d.textos[clave]); }
-    if(MORFO[clave]){ return tokensDe(clave, r).then(function(t){ return t ? textoTokens(t) : deGetBible(clave, r); }); }
-    return LOCALES[clave] ? deLaApp(clave, r).catch(function(){ return deGetBible(clave, r); }) : deGetBible(clave, r);
+    if(MORFO[clave]){ return tokensDe(clave, r).then(function(t){ return t ? textoTokens(t) : deLaApp(clave, r); }); }
+    return deLaApp(clave, r);
   }
   var VERSIONES = [
     {k:"valera", n:"Reina-Valera 1909", c:"es"},
@@ -1372,7 +1360,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     b.onclick=function(){ verManuscritos(r, ref); }; return b;
   }
 
-  function linkBP(r){ return "https://bibliaparalela.com/"+r.bp+"/"+r.cap+"-"+r.ver+".htm"; }
   function linkSef(r){ return r.sef ? "https://www.sefaria.org/"+r.sef+"."+r.cap+"."+r.ver+"?lang=he" : ""; }
 
   function renderVerse(d){
@@ -2613,8 +2600,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     });
   }
   function notaCopy(box, k){ if(k.indexOf("ab:")===0){ abUsadas[k]=true; if(abCopy[k]) pintarDerechos(); } }
-  var NOTAS=null;
-  function notas(){ if(!NOTAS) NOTAS=fetch("comparaciones/notas.json").then(function(x){ return x.ok?x.json():{}; }).catch(function(){ return {}; }); return NOTAS; }
 
   // Normaliza para comparar: sin tildes, sin puntos vocálicos ni acentos hebreos, en minúscula.
   function normCar(ch){
@@ -2839,7 +2824,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     if(cc.palabra){ nota.append(notaPalabra(cc.palabra)); return; }
     var p=pares[cc.activo];
     if(p){ if(p.confiable){ nota.innerHTML=p.nota; } else { nota.textContent=p.nota||""; } }
-    else if(!cc.toks.some(Boolean)){ nota.textContent = cc.sinNotas ? "Aún no hay notas preparadas para este versículo." : ""; }
+    else if(!cc.toks.some(Boolean)){ nota.textContent = ""; }
   }
   // Origen de la palabra según Strong, en español
   var REL={prim:"Raíz primitiva", igual:"De la misma raíz que", de:"Deriva de", ref:"Forma reforzada de", afin:"Emparentada con", aram:"Arameo; corresponde a", heb:"De origen hebreo", ext:"De origen extranjero", nousada:"De una raíz que no aparece en la Biblia"};
@@ -3107,14 +3092,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     $("qc").value=r.libro+" "+r.cap+":"+r.ver; if(SELC) SELC.poner(libroNr(r), r.cap, r.ver);
     pintarColumnas();
     var cc=state.cmp;
-    notas().then(function(N){
-      if(state.cmp!==cc) return;
-      var lista=N[libroNr(r)+":"+r.cap+":"+r.ver]||[];
-      cc.pares=lista.map(function(p){ var q=Object.assign({},p); q.confiable=true; return q; });
-      cc.sinNotas=!lista.length; cc.activo=0;
-      $("cmp-guia").hidden = !(sample && cc.sinNotas);
-      repintar(); pintarParalelos();
-    });
+    cc.pares=[]; cc.sinNotas=true; cc.activo=0;
+    $("cmp-guia").hidden = !sample;
+    repintar(); pintarParalelos();
     $("cmp-fuente").textContent="Textos de dominio público. Hebreo con números Strong y morfología: Open Scriptures Hebrew Bible (Códice de Leningrado de Westminster, CC BY 4.0). Griego: SBL Greek New Testament (Society of Biblical Literature, CC BY 4.0; Strong y morfología alineados desde Westcott-Hort), texto bizantino de Robinson-Pierpont y Westcott-Hort, con Strong y códigos de Robinson. Biblia del Oso (1569), Reina-Valera 1862 y Versión Moderna (1929): dominio público. Lemas y transliteración: diccionarios de Strong (1890, 1894; Open Scriptures). Equivalencias: palabras que usa Reina-Valera para cada número Strong. Paralelos: Treasury of Scripture Knowledge (dominio público). Las notas preparadas siguen el método filológico del sitio; verifica las citas antes de publicarlas.";
   }
   $("fc").addEventListener("submit", function(ev){ ev.preventDefault(); comparar($("qc").value); });

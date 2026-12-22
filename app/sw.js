@@ -1,9 +1,9 @@
 // Service worker del Lector: guarda la app y los estudios para usarlos sin conexión.
 // Al agregar o cambiar estudios, sube el número de VERSION para que los celulares descarguen lo nuevo.
-const VERSION = "lector-v72";
+const VERSION = "lector-v73";
 const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mineria.css", "asistente.js", "asistente.css", "palabras.js", "tema-papel.css", "sinc.js", "sinc.css", "apertura.js", "apertura.css", "registro.js", "registro.css", "config.js",
   "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png",
-  "iconos/apple-touch-icon.png", "iconos/favicon-32.png", "comparaciones/notas.json",
+  "iconos/apple-touch-icon.png", "iconos/favicon-32.png",
   "estudio/indice.json", "estudio/libros.json", "estudio/atributos.json", "estudio/pericopas.json", "estudio/conteos.json"];
 
 self.addEventListener("install", (e) => {
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const fuentes = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" || url.hostname === "api.getbible.net" || url.hostname === "www.sefaria.org";
+  const fuentes = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" || url.hostname === "www.sefaria.org";
   if (url.origin !== location.origin && !fuentes) return;
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
