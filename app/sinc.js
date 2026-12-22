@@ -17,7 +17,6 @@
     { k: "kjv", n: "King James 1769", c: "en" },
     { k: "asv", n: "American Standard 1901", c: "en" },
     { k: "vulgate", n: "Vulgata Clementina", c: "la" },
-    { k: "douayrheims", n: "Douay-Rheims (Challoner)", c: "en" },
     { k: "textusreceptus", n: "Textus Receptus 1550/1894", c: "grc", nt: true },
     { k: "byzantine", n: "Texto bizantino 2013", c: "grc", nt: true },
     { k: "peshitta", n: "Peshitta (siríaco)", c: "syc", nt: true },
@@ -26,17 +25,11 @@
     { k: "aleppo", n: "Códice de Alepo (hebreo, AT)", c: "he", at: true },
     { k: "westcotthort", n: "Westcott y Hort 1881", c: "grc", nt: true },
     { k: "tischendorf", n: "Tischendorf 8.ª ed.", c: "grc", nt: true },
-    { k: "web", n: "World English Bible", c: "en" },
     { k: "ylt", n: "Young's Literal Translation", c: "en" },
-    { k: "akjv", n: "American King James", c: "en" },
-    { k: "wb", n: "Webster 1833", c: "en" },
-    { k: "basicenglish", n: "Bible in Basic English", c: "en" },
-    { k: "weymouth", n: "Weymouth NT 1903", c: "en", nt: true },
     { k: "tyndale", n: "Tyndale 1525/1530", c: "en" },
-    { k: "wycliffe", n: "Wycliffe c. 1395", c: "en" },
     { k: "almeida", n: "Almeida Atualizada (portugués)", c: "pt" }
   ];
-  var CORTO = { orig: "Original", valera: "RV1909", vm: "VM 1929", rv1862: "RV1862", sse: "Oso 1569", kjv: "KJV", asv: "ASV", vulgate: "Vulgata", douayrheims: "Douay", textusreceptus: "TR", byzantine: "Bizantino", peshitta: "Peshitta", rv1858: "RV1858", lxx: "LXX", aleppo: "Alepo", westcotthort: "WH", tischendorf: "Tisch.", web: "WEB", ylt: "YLT", akjv: "AKJV", wb: "Webster", basicenglish: "BBE", weymouth: "Weymouth", tyndale: "Tyndale", wycliffe: "Wycliffe", almeida: "Almeida" };
+  var CORTO = { orig: "Original", valera: "RV1909", vm: "VM 1929", rv1862: "RV1862", sse: "Oso 1569", kjv: "KJV", asv: "ASV", vulgate: "Vulgata", textusreceptus: "TR", byzantine: "Bizantino", peshitta: "Peshitta", rv1858: "RV1858", lxx: "LXX", aleppo: "Alepo", westcotthort: "WH", tischendorf: "Tisch.", web: "WEB", ylt: "YLT", akjv: "AKJV", wb: "Webster", basicenglish: "BBE", weymouth: "Weymouth", tyndale: "Tyndale", wycliffe: "Wycliffe", almeida: "Almeida" };
   var LANG = {}; VERS.forEach(function (x) { LANG[x.k] = x.c; });
   // Versiones con derechos (NVI, NTV, NBLA…) por API.Bible, a través del intermediario de config.js
   var AB = ((window.LECTOR_CONFIG || {}).apibible) || {};

@@ -563,13 +563,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 .forma{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--bg)}
 .forma b{font-size:.92rem}
 .forma span{font-size:.92rem;color:var(--muted)}
-.com-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.com-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:700;color:var(--muted);min-height:36px}
-.com-tabs button[aria-pressed="true"]{border-color:var(--cc);color:var(--ink);background:color-mix(in srgb,var(--cc) 10%,var(--surface))}
-.com-tx{font-size:.98rem;line-height:1.7;color:var(--ink);white-space:pre-line}
-.privado{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:.9rem;color:var(--muted)}
-.privado .row{display:flex;gap:8px;flex-wrap:wrap}
-.privado input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)}
 .nt2{margin:0;font-size:.82rem;color:var(--muted)}
 #fc.search{background:transparent;border:0;padding:0}
 #pk-c .pk-f select{font-size:clamp(1.4rem,5vw,2rem)}
@@ -1169,7 +1162,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function esAT(r){ return libroNr(r)<=39; }
 
   // Textos de dominio público: 1) los guardados dentro del estudio preparado; 2) la carpeta biblias/ de la propia app (sin conexión).
-  var LOCALES={sse:1,rv1862:1,vm:1,valera:1,kjv:1,asv:1,vulgate:1,douayrheims:1,codex:1,textusreceptus:1,byzantine:1,peshitta:1,rv1858:1,lxx:1,aleppo:1,westcotthort:1,tischendorf:1,web:1,ylt:1,akjv:1,wb:1,basicenglish:1,weymouth:1,tyndale:1,wycliffe:1,almeida:1};
+  var LOCALES={sse:1,rv1862:1,vm:1,valera:1,kjv:1,asv:1,vulgate:1,codex:1,textusreceptus:1,byzantine:1,peshitta:1,rv1858:1,lxx:1,aleppo:1,westcotthort:1,tischendorf:1,ylt:1,tyndale:1,almeida:1};
   function limpio(s){ var t=document.createElement("div"); t.innerHTML=s; return (t.textContent||"").trim(); }
   // Los textos vienen en paquetes por grupo de libros (ver tools/empaquetar.py).
   var GRUPOS=[[1,5],[6,12],[13,17],[18,22],[23,27],[28,39],[40,44],[45,66]], paqCache={};
@@ -1211,17 +1204,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     {k:"vm", n:"Versión Moderna (Pratt, 1929)", c:"es"},
     {k:"kjv", n:"King James Version (1769)", c:"en"},
     {k:"asv", n:"American Standard Version (1901)", c:"en"},
-    {k:"douayrheims", n:"Douay-Rheims (desde la Vulgata)", c:"en"},
     {k:"vulgate", n:"Vulgata Clementina (latín)", c:"la"},
     {k:"rv1858", n:"Reina-Valera 1858 (Nuevo Testamento)", c:"es", nt:true},
-    {k:"web", n:"World English Bible", c:"en"},
     {k:"ylt", n:"Young's Literal Translation (1898)", c:"en"},
-    {k:"akjv", n:"American King James Version", c:"en"},
-    {k:"wb", n:"Webster's Bible (1833)", c:"en"},
-    {k:"basicenglish", n:"Bible in Basic English (1949)", c:"en"},
-    {k:"weymouth", n:"Weymouth New Testament (1903)", c:"en", nt:true},
     {k:"tyndale", n:"Tyndale (1525/1530)", c:"en"},
-    {k:"wycliffe", n:"Wycliffe (c. 1395)", c:"en"},
     {k:"almeida", n:"Almeida Atualizada (portugués)", c:"pt"}
   ];
   var ELEGIDAS = ["valera","sse","kjv"];
@@ -2289,8 +2275,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       if(E.parr) a.inn.append(el("p",null,"Párrafo masorético: "+rango(E.r,E.parr.ini,E.parr.fin)));
       b.append(a);
     }
-    var ac=acc("Comentarios", false, "español e inglés"); b.append(ac);
-    var cargado=false; ac.addEventListener("toggle", function(){ if(ac.open && !cargado){ cargado=true; comentarios(ac.inn, E); } });
     b.append(el("p","nt2","Introducción redactada a partir de: "+E.L.fuentes.join(" · ")));
   }
   function verFilologico(b, E){
@@ -2360,76 +2344,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     b.append(est);
     var cat=acc("Catálogo de formas literarias", false, "37 formas"); renderFormas(cat.inn, L.formas); b.append(cat);
   }
-
-  // ---------- Comentarios ----------
-  var HAO="https://bible.helloao.org/api/c/", haoCache={};
-  var LIBRES_COM=[["keil-delitzsch","Keil y Delitzsch",true],["jamieson-fausset-brown","Jamieson, Fausset y Brown"],["matthew-henry","Matthew Henry"],["john-gill","John Gill"],["john-calvin","Juan Calvino"],["adam-clarke","Adam Clarke"],["tyndale","Tyndale Open Study Notes"]];
-  var PROPIOS=[["salamanca","Biblia Comentada (Salamanca)"],["jfb","Jamieson, Fausset y Brown"],["henry","Matthew Henry"],["macarthur","MacArthur"]];
-  function comentarios(b, E){
-    var tabs=el("div","com-tabs"), tx=el("div","com-tx"), fuente=el("p","nt2");
-    b.append(tabs, tx, fuente);
-    var token=leerToken(), lista=[];
-    if(token) PROPIOS.forEach(function(p){ lista.push({tipo:"propio", id:p[0], n:p[1]}); });
-    LIBRES_COM.forEach(function(c){ if(!(c[2] && !E.he)) lista.push({tipo:"libre", id:c[0], n:c[1]}); });
-    function elegir(it, btn){
-      tabs.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); }); btn.setAttribute("aria-pressed","true");
-      tx.textContent="Cargando…"; tx.removeAttribute("lang"); fuente.textContent="";
-      (it.tipo==="libre" ? comLibre(it, E) : comPropio(it, E, token)).then(function(o){ tx.textContent=o.texto||"Este comentario no trata este pasaje."; if(o.lang) tx.lang=o.lang; fuente.textContent=o.fuente||""; })
-        .catch(function(){ tx.textContent = it.tipo==="libre" ? "Los comentarios en inglés se leen en vivo y necesitan conexión a internet." : "No se pudo leer tu comentario privado. Revisa tu clave."; });
-    }
-    lista.forEach(function(it,i){ var bt=el("button",null,it.n+(it.tipo==="libre"?" · inglés":" · español")); bt.type="button"; bt.onclick=function(){ elegir(it, bt); }; tabs.append(bt); if(i===0) elegir(it, bt); });
-    b.append(cajaPrivada());
-  }
-  function comLibre(it, E){
-    var url=HAO+it.id+"/"+USFM[E.nl-1]+"/"+E.r.cap+".json";
-    if(!haoCache[url]) haoCache[url]=fetch(url).then(function(x){ if(!x.ok) throw new Error(x.status); return x.json(); }).catch(function(e){ delete haoCache[url]; throw e; });
-    return haoCache[url].then(function(j){
-      var ch=j.chapter||{}, items=(ch.content||[]).filter(function(c){ return c.type==="verse"; }), t="", desde="";
-      if(E.cap1){
-        t=[ch.introduction||""].concat(items.map(function(c){ return "v. "+c.number+". "+plano(c.content); })).filter(Boolean).join("\n\n");
-      } else {
-        var elegido=null; items.forEach(function(c){ if(c.number<=E.r.ver) elegido=c; });
-        t=elegido ? plano(elegido.content) : ""; if(!t && ch.introduction && E.r.ver===1) t=ch.introduction;
-        desde=elegido && elegido.number!==E.r.ver ? " (comienza en el v. "+elegido.number+")" : "";
-      }
-      return {texto:t, lang:"en", fuente:(j.commentary&&j.commentary.name||it.n)+desde+" · Free Use Bible API · "+(it.id==="tyndale"?"CC BY-SA 4.0":"dominio público")};
-    });
-  }
-  var REPO_PRIV="danilo-ds7/primera-linea-biblioteca", privCache={};
-  function leerToken(){ try{ return localStorage.getItem("lector-gh")||""; }catch(e){ return ""; } }
-  function cajaPrivada(){
-    var box=el("div","privado"), tk=leerToken();
-    box.append(el("b",null,"Mis comentarios en español (modo privado)"));
-    box.append(el("span",null, tk ? "Activos en este dispositivo." : "Guarda tu clave personal de GitHub (solo lectura del repositorio privado). Queda guardada solo en este dispositivo."));
-    var row=el("div","row"), inp=el("input"); inp.type="password"; inp.placeholder="Clave de GitHub (github_pat_…)"; inp.autocomplete="off";
-    var g=el("button","icb", tk ? "Quitar clave" : "Guardar"); g.type="button";
-    g.onclick=function(){ try{ if(tk) localStorage.removeItem("lector-gh"); else if(inp.value.trim()) localStorage.setItem("lector-gh", inp.value.trim()); }catch(e){} privCache={}; abrirLectura("historico"); };
-    if(!tk) row.append(inp); row.append(g); box.append(row);
-    return box;
-  }
-  function comPropio(it, E, token){
-    var path="app-privado/comentarios/"+it.id+"/g"+grupoDe(E.nl)+".json";
-    if(!privCache[path]) privCache[path]=fetch("https://api.github.com/repos/"+REPO_PRIV+"/contents/"+encodeURI(path)+"?ref=app-privado", {headers:{"Authorization":"Bearer "+token, "Accept":"application/vnd.github.raw+json"}})
-      .then(function(x){ if(!x.ok) throw new Error(x.status); return x.json(); }).catch(function(e){ delete privCache[path]; throw e; });
-    return privCache[path].then(function(j){
-      var lista=(j[String(E.nl)]||[]), c=E.r.cap, v=E.r.ver, hits;
-      if(E.cap1) hits=lista.filter(function(x){ return x[0]<=c && x[2]>=c; });
-      else { hits=lista.filter(function(x){ return x[1]>0 && !antes([c,v],[x[0],x[1]]) && !antes([x[2],x[3]],[c,v]); }); if(!hits.length) hits=lista.filter(function(x){ return x[0]===c && x[1]===0; }); }
-      return {texto:hits.map(function(x){ return x[4]; }).join("\n\n"), lang:"es", fuente:it.n+" · uso privado"};
-    });
-  }
-
-  // ---------- Modo de lectura: claro, medio u oscuro ----------
-  var COLOR_BARRA={papel:"#1b2f57",claro:"#6faee8",medio:"#c97f5a",oscuro:"#0f1422",noche:"#0b1024"};
-  function aplicarModo(m, guardar){
-    var root=document.documentElement;
-    if(m){ root.setAttribute("data-modo",m); } else { root.removeAttribute("data-modo"); }
-    document.querySelectorAll(".modos button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.modo===m ? "true":"false"); });
-    if(m){ document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){ x.setAttribute("content", COLOR_BARRA[m]); }); }
-    if(guardar){ try{ localStorage.setItem("lector-modo", m); }catch(e){} }
-  }
-  document.querySelectorAll(".modos button").forEach(function(b){ b.addEventListener("click", function(){ aplicarModo(b.dataset.modo, true); }); });
-  (function(){ var m=null; try{ m=localStorage.getItem("lector-modo"); }catch(e){} var v2=null; try{ v2=localStorage.getItem("lector-modo-v2"); }catch(e){} if(!v2){ m="papel"; try{ localStorage.setItem("lector-modo-v2","1"); localStorage.setItem("lector-modo","papel"); }catch(e){} } aplicarModo(m==="noche" ? "noche" : m==="medio" ? "medio" : "claro", false); /* desde el 21-12-2026: tres modos, Noche · Día (claro) · Mediodía (medio); abre de día */ })();
 
   // Cielo del modo noche: estrellas y montes con pinos (siempre iguales, sin azar real)
   (function(){
@@ -2579,7 +2493,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     {k:"vm", n:"Versión Moderna 1929", c:"es"},
     {k:"kjv", n:"King James", c:"en"},
     {k:"asv", n:"American Standard", c:"en"},
-    {k:"douayrheims", n:"Douay-Rheims", c:"en"},
     {k:"vulgate", n:"Vulgata Clementina", c:"la"}
   ];
   var CLAVE_PAR={he:"orig",grc:"orig",syr:"syr",es:"es",en:"en",la:"la"};
