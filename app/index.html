@@ -1315,7 +1315,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       var u=urlMs(t, r);
       var c=el("div","ms"); c.append(el("b",null,t.n), el("p",null,t.dm||t.d));
       if(u.nota) c.append(el("p","ms-nota",u.nota));
-      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; c.append(a); }
+      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ var nat=window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(); if(!nat){ ev.preventDefault(); window.open(u.url, "_blank", "noopener"); } }); c.append(a); }
       cont.append(c);
     });
   }
