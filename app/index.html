@@ -273,8 +273,14 @@ main,.sec,.search,.hero,.lineas,.linea{grid-template-columns:minmax(0,1fr)}
 
 /* Pestañas principales: Estudio / Comparación */
 .vistas-in{max-width:760px;margin-inline:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-.vistas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:520px}
-.vistas button{border:0;background:transparent;border-radius:10px;min-height:38px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.vistas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:690px}
+.vistas button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:700;font-size:.88rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px;min-width:0}
+.vistas .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vistas .ti{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;filter:saturate(.25) opacity(.75);transition:filter .15s}
+.vistas .ti::before{border-radius:8px 8px 40% 40%}
+.vistas .ti svg{width:17px;height:17px}
+.vistas .ti .d{stroke:color-mix(in srgb,var(--cc) 60%,#000);stroke-width:1.3;fill:none;stroke-linecap:round}
+.vistas button[aria-selected="true"] .ti{filter:none}
 .vistas button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (min-width:1100px){.vistas-in{max-width:760px}}
 
@@ -367,7 +373,7 @@ main,.sec,.search,.hero,.lineas,.linea{grid-template-columns:minmax(0,1fr)}
   .ccol + .ccol{border-left:0;border-top:1px solid var(--line)}
   .ctx{font-size:1.22rem}
 }
-@media (max-width:699px){.vistas .lg{display:none}}
+@media (max-width:899px){.vistas .lg{display:none}}
 body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 
 /* ===== App: pantallas, selector de pasaje, botones de lectura y hoja ===== */
@@ -448,8 +454,14 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .rc:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--cc) 18%,transparent)}
 .rc:active{transform:scale(.97)}
 .rc:focus-visible{outline:2px solid var(--cc);outline-offset:3px}
-.rc .ico{width:40px;height:40px;border-radius:12px;background:var(--cc);display:grid;place-items:center;margin-bottom:6px}
-.rc .ico svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px}
+.i3d{background:linear-gradient(150deg,color-mix(in srgb,var(--cc) 55%,#fff) 0%,var(--cc) 48%,color-mix(in srgb,var(--cc) 72%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.2),0 7px 14px -4px color-mix(in srgb,var(--cc) 55%,transparent),0 1px 2px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.i3d::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));border-radius:14px 14px 40% 40%}
+.i3d svg{width:28px;height:28px;position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.i3d .f{fill:#fff;stroke:none}
+.i3d .d{fill:color-mix(in srgb,var(--cc) 60%,#000);stroke:none;opacity:.9}
+.i3d .r{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;opacity:.85}
+.i3d .t{fill:#fff;font-family:"Frank Ruhl Libre","SBL Hebrew","Ezra SIL","Times New Roman",serif;font-weight:700;font-size:17px}
 .rc b{font-size:1rem;color:var(--ink)}
 .rc span.s{font-size:.86rem;color:var(--muted);line-height:1.35;align-self:start}
 .rc[data-k="historico"]{--cc:var(--c-hist)} .rc[data-k="filologico"]{--cc:var(--c-filo)} .rc[data-k="teologico"]{--cc:var(--c-teo)} .rc[data-k="literario"]{--cc:var(--c-lit)}
@@ -542,13 +554,14 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 @media (max-width:760px){
   .vistas-in{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;z-index:30;padding:6px max(12px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .vistas{max-width:none;background:transparent;border:0;padding:0}
-  .vistas button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem}
-  .vistas button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .vistas button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.72rem}
+  .vistas .ti{width:28px;height:28px}
+  .vistas .ti svg{width:18px;height:18px}
   .vistas button[aria-selected="true"]{background:transparent;box-shadow:none;color:var(--accent)}
   main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
   .vistas .lg{display:inline}
 }
-@media (min-width:761px){ .vistas button svg{display:none} }
+
 
 /* ===== Modo noche (por defecto): cielo estrellado, luna dorada y montes en la bruma ===== */
 :root[data-modo="noche"]{
@@ -581,7 +594,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 :root[data-modo="noche"] .ibtn.acc{background:var(--accent)}
 :root[data-modo="noche"] .p-texto,:root[data-modo="noche"] .vdia{box-shadow:0 18px 40px rgba(0,0,0,.35)}
 :root[data-modo="noche"] .rc{background:color-mix(in srgb,var(--cc) 16%,rgba(21,27,56,.6));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-:root[data-modo="noche"] .rc .ico svg{stroke:#0b1024}
+:root[data-modo="noche"] .i3d .f,:root[data-modo="noche"] .i3d .t,:root[data-modo="noche"] .i3d .r{fill:#0b1024;stroke:#0b1024} :root[data-modo="noche"] .i3d .r{fill:none} :root[data-modo="noche"] .i3d .d{fill:rgba(255,255,255,.75)}
 :root[data-modo="noche"] .rc:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--cc) 30%,transparent)}
 :root[data-modo="noche"] :is(.go,.btn.primary){background:linear-gradient(140deg,#f3d69c,#d7a85a);border-color:#e0b468;color:#1a1406;box-shadow:0 10px 26px rgba(233,195,122,.28)}
 :root[data-modo="noche"] .p-hero h1,:root[data-modo="noche"] .portada-t{text-shadow:0 4px 30px rgba(0,0,0,.45)}
@@ -873,9 +886,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 </header>
 <div class="vistas-in">
   <div class="vistas" role="tablist" aria-label="Secciones">
-    <button type="button" role="tab" id="v-estudio" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Estudio</span></button>
-    <button type="button" role="tab" id="v-comparar" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg><span>Comparación<span class="lg"> filológica</span></span></button>
-    <button type="button" role="tab" id="v-asistente" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Preguntar</span></button>
+    <button type="button" role="tab" id="v-estudio" aria-selected="true" style="--cc:var(--c-hist)"><span class="ti i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 3.5h11a2 2 0 0 1 2 2V19H8a2 2 0 0 0-2 2z"/><path class="d" d="M9 8h6M9 11.5h4.5"/></svg></span><span class="tx">Estudio</span></button>
+    <button type="button" role="tab" id="v-comparar" aria-selected="false" style="--cc:var(--c-filo)"><span class="ti i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="4" width="7.5" height="16" rx="2"/><rect class="f" x="13.5" y="4" width="7.5" height="16" rx="2"/><path class="d" d="M5 8h3.5M5 11h3.5M5 14h3.5M15.5 8H19M15.5 11H19M15.5 14H19"/></svg></span><span class="tx">Comparación<span class="lg"> filológica</span></span></button>
+    <button type="button" role="tab" id="v-asistente" aria-selected="false" style="--cc:var(--c-teo)"><span class="ti i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l1.9 5.4 5.6 1.9-5.6 1.9L12 17.1l-1.9-5.4-5.6-1.9 5.6-1.9z"/><path class="f" d="M18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span><span class="tx">Preguntar</span></button>
   </div>
 </div>
 
@@ -948,10 +961,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </div>
     <article class="p-texto" id="p-texto" aria-live="polite"></article>
     <div class="cuatro" id="cuatro">
-      <button type="button" class="rc" data-k="historico"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Histórico</b><span class="s"></span></button>
-      <button type="button" class="rc" data-k="filologico"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 19L10 5l5 14M7 14h6"/><path d="M17 9h3M18.5 7.5v9"/></svg></span><b>Filológico</b><span class="s"></span></button>
-      <button type="button" class="rc" data-k="teologico"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8h12"/></svg></span><b>Teológico</b><span class="s"></span></button>
-      <button type="button" class="rc" data-k="literario"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h10M5 14h14M5 18h8"/></svg></span><b>Literario</b><span class="s"></span></button>
+      <button type="button" class="rc" data-k="historico"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 3h10v2.2c0 2.4-1.6 4.4-3.6 5.6a1.4 1.4 0 0 0 0 2.4c2 1.2 3.6 3.2 3.6 5.6V21H7v-2.2c0-2.4 1.6-4.4 3.6-5.6a1.4 1.4 0 0 0 0-2.4C8.6 9.6 7 7.6 7 5.2z"/><path class="d" d="M9.2 18.8c.5-1.6 1.5-2.6 2.8-3.3 1.3.7 2.3 1.7 2.8 3.3z"/><path class="d" d="M9.6 5.5h4.8c-.3 1.3-1.2 2.3-2.4 3-1.2-.7-2.1-1.7-2.4-3z"/></svg></span><b>Histórico</b><span class="s"></span></button>
+      <button type="button" class="rc" data-k="filologico"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="t" x="12" y="17.2" text-anchor="middle" lang="he">א</text></svg></span><b>Filológico</b><span class="s"></span></button>
+      <button type="button" class="rc" data-k="teologico"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l1.9 5.6 5.9.2-4.7 3.6 1.7 5.7L12 14.3l-4.8 3.3 1.7-5.7L4.2 8.3l5.9-.2z"/><circle class="d" cx="12" cy="10.6" r="2.1"/><path class="r" d="M12 19.2v2.3M6.2 18.4l-1.3 1.3M17.8 18.4l1.3 1.3"/></svg></span><b>Teológico</b><span class="s"></span></button>
+      <button type="button" class="rc" data-k="literario"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 5.5c2.6-.9 5.3-.8 8 .6v13.4c-2.7-1.4-5.4-1.5-8-.6zM21 5.5c-2.6-.9-5.3-.8-8 .6v13.4c2.7-1.4 5.4-1.5 8-.6z"/><path class="r" d="M5.3 9c1.3-.2 2.6 0 3.9.5M5.3 12c1.3-.2 2.6 0 3.9.5M14.8 9.5c1.3-.5 2.6-.7 3.9-.5M14.8 12.5c1.3-.5 2.6-.7 3.9-.5"/></svg></span><b>Literario</b><span class="s"></span></button>
     </div>
     <div class="p-acts" id="p-acts"></div>
     <details class="fuentes"><summary>Fuentes y derechos de este estudio</summary><p id="r-fuente"></p><div class="derechos" id="r-derechos" hidden></div></details>
