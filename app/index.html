@@ -494,6 +494,26 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .ms .ms-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.88rem;text-decoration:none;width:max-content}
 .ms .ms-go::after{content:"›"}
 .ms .ms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ms .vt{margin:2px 0 4px;font-size:1.05rem}.ms .vt.he{font-size:1.3rem}
+.ms .q-t{font-weight:700;color:var(--ink);font-size:.95rem;margin-top:6px}
+.ms .q-n{color:var(--ink);font-size:.9rem;line-height:1.55}
+.ms .q-m{font-size:.8rem;color:var(--muted)}
+.ms .ms-go.sec{background:transparent;color:var(--accent);border:1px solid var(--line);cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;font-weight:700;color:var(--accent);cursor:pointer}
+.qt-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px}
+.qt-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer}
+.qt-tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--ink);background:var(--surface)}
+.qt h4{margin:14px 0 4px;font-size:1rem}.qt h4:first-child{margin-top:0}
+.qt .q-d{margin:0 0 6px;font-size:.9rem;color:var(--muted)}
+.qt .q-item{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+.qt .q-item b{font-size:.95rem}.qt .q-item .q-s{font-size:.8rem;color:var(--muted)}
+.qt .q-item p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.5}
+.qt .q-item button.q-link{justify-self:start;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-align:left}
+.qt .q-doc p{margin:6px 0;font-size:.95rem;line-height:1.6}
+.qt .q-doc .q-m{font-size:.82rem;color:var(--muted)}
+.qt .q-doc h5{margin:14px 0 6px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qt .q-back{background:none;border:0;padding:0 0 8px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
 .dlg-web{width:min(760px,100vw)}
 .dlg-web .dlg-h{flex:none}.dlg-web .web-abrir{width:auto;padding:0 12px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:auto}
 .dlg-web iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
@@ -1022,6 +1042,22 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     <div class="dlg-b" id="ms-b"></div>
   </dialog>
 
+  <dialog class="dlg" id="dlg-qt" aria-labelledby="qt-t">
+    <div class="dlg-h">
+      <div class="dlg-top">
+        <button type="button" class="icb" id="qt-x" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></button>
+        <div class="tt"><b id="qt-t">Rollos del Mar Muerto</b><span id="qt-s">Fichas propias de Conociendo</span></div>
+      </div>
+      <div class="qt-tabs" role="tablist" id="qt-tabs">
+        <button type="button" role="tab" data-t="temas">Por temas</button>
+        <button type="button" role="tab" data-t="docs">Documentos</button>
+        <button type="button" role="tab" data-t="cat">Catálogo</button>
+        <button type="button" role="tab" data-t="bib">Por libro bíblico</button>
+      </div>
+    </div>
+    <div class="dlg-b" id="qt-b"></div>
+  </dialog>
+
   <!-- Estudio -->
   <section id="estudio" class="sec duo" hidden>
     <div class="col-l">
@@ -1228,6 +1264,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     {k:"byzantine", n:"Texto bizantino (Robinson-Pierpont, 2013)", c:"grc", d:"Texto griego según la mayoría de los manuscritos bizantinos, editado por Maurice Robinson y William Pierpont."},
     {k:"textusreceptus", n:"Textus Receptus (1550 / 1894)", c:"grc", d:"Texto griego impreso desde Erasmo (1516); ediciones de Stephanus (1550) y Scrivener (1894). Es la base de la King James y de la Reina-Valera."},
     {k:"peshitta", n:"Peshitta (siríaco)", c:"syr", d:"Traducción al siríaco, lengua aramea de las iglesias de Oriente, de los primeros siglos."},
+    {n:"Rollos del Mar Muerto (Qumrán)", qumran:true, d:"Siglos III a.C. – I d.C. En Qumrán no hay libros del Nuevo Testamento, pero varios de sus escritos iluminan pasajes del Evangelio y de las cartas: títulos mesiánicos, «obras de la Ley», Melquisedec, las señales del Mesías."},
     {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Uno de los manuscritos más antiguos del Nuevo Testamento en griego. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito", tx:"westcotthort", txt:"Texto transcrito: Westcott-Hort sigue principalmente este códice"},
     {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. El manuscrito más antiguo con el Nuevo Testamento completo.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito", txUrl:"https://codexsinaiticus.org/en/manuscript.aspx", txt:"Transcripción junto a la fotografía, en el sitio oficial"}
   ];
@@ -1288,7 +1325,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 
   // Manuscritos con imágenes en visores oficiales (Qumrán, Vaticano, Sinaítico, Alepo)
   function manuscritos(r){
-    return (esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return t.url && (!t.libro || t.libro===r.libro); });
+    return (esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return (t.k || t.url || t.qumran) && (!t.libro || t.libro===r.libro); });
   }
   // Páginas del Códice Vaticano (digi.vatlib.it) donde empieza cada libro (índice de la Biblioteca Vaticana)
   var VAT_PAG={1:"0005",2:"0051",3:"0103",4:"0142",5:"0195",6:"0242",7:"0275",8:"0308",9:"0313",10:"0358",11:"0399",12:"0446",13:"0488",14:"0526",15:"0598",16:"0598",17:"0897",18:"0773",19:"0629",20:"0718",21:"0754",22:"0767",23:"1006",24:"1068",25:"1137",26:"1147",27:"1210",28:"0949",29:"0972",30:"0958",31:"0976",32:"0977",33:"0966",34:"0980",35:"0982",36:"0985",37:"0988",38:"0991",39:"1003",40:"1239",41:"1281",42:"1308",43:"1353",44:"1386",45:"1449",46:"1465",47:"1481",48:"1492",49:"1497",50:"1503",51:"1506",52:"1510",53:"1514",58:"1516",59:"1430",60:"1434",61:"1438",62:"1441",63:"1446",64:"1446",65:"1447",66:"1527"};
@@ -1303,20 +1340,127 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     }
     return {url:t.url, nota:null};
   }
+  function fuentesCortas(Q, ids){ return (ids||[]).map(function(k){ var f=Q.fuentes[k]||k, m=/^(.*?)(?:,| \()/.exec(f), y=/\((\d{4})\)/.exec(f); return (m?m[1]:f)+(y?", "+y[1]:""); }).join("; "); }
+  function notasQumran(Q, r){
+    var nl=libroNr(r), c=r.cap, v=r.ver||1;
+    return (Q.pasajes||[]).filter(function(p){ return (p.donde||[]).some(function(d){ return d[0]===nl && (c>d[1] || (c===d[1] && v>=d[2])) && (c<d[3] || (c===d[3] && v<=d[4])); }); });
+  }
+  function tarjetaQumran(t, r, c){
+    var u=urlMs(t, r);
+    c.append(el("b",null,t.n));
+    var cuerpo=el("div"); cuerpo.append(el("p","q-m","Buscando las fichas de Qumrán…")); c.append(cuerpo);
+    var fila=el("div","ms-acts"); c.append(fila);
+    function boton(txt, tab){ var b=el("button","ms-go sec",txt); b.type="button"; b.addEventListener("click", function(){ verQumran(tab, r); }); return b; }
+    fila.append(boton("Por temas","temas"), boton("Documentos","docs"), boton("Catálogo","cat"));
+    if(u.url) fila.append(enlaceMs(el("a","ms-go sec",t.lt||"Fotografías"), u.url, t.n));
+    estJSON("qumran").then(function(Q){
+      cuerpo.textContent="";
+      var notas=notasQumran(Q, r);
+      if(!notas.length){ cuerpo.append(el("p",null,t.d)); if(u.nota) cuerpo.append(el("p","ms-nota","Todavía no hay ficha propia para este pasaje. "+u.nota)); return; }
+      notas.forEach(function(p){
+        cuerpo.append(el("p","q-t",p.t), el("p","q-n",p.nota));
+        cuerpo.append(el("p","q-m","Rollos: "+p.rollos+" · "+p.fecha+(p.ref!==r.libro+" "+r.cap+":"+r.ver ? " · Ficha de "+p.ref : "")));
+        if(p.doc && p.doc.length){ var ch=el("div","chips"); p.doc.forEach(function(id){ var d=(Q.documentos||[]).filter(function(x){ return x.id===id; })[0]; if(!d) return; var b=el("button","chip",d.n); b.type="button"; b.addEventListener("click", function(){ verQumran("docs", r, id); }); ch.append(b); }); cuerpo.append(ch); }
+        cuerpo.append(el("p","q-m","Fuentes: "+fuentesCortas(Q, p.fuente)+"."));
+      });
+    }).catch(function(){ cuerpo.textContent=""; cuerpo.append(el("p",null,t.d)); });
+  }
   function tarjetasMs(r, cont){
-    manuscritos(r).forEach(function(t){
+    var ts=manuscritos(r), locales=ts.filter(function(t){ return t.k; }), qum=ts.filter(function(t){ return t.qumran; }), resto=ts.filter(function(t){ return !t.k && !t.qumran; });
+    locales.concat(qum, resto).forEach(function(t){
+      var c=el("div","ms");
+      if(t.qumran){ tarjetaQumran(t, r, c); cont.append(c); return; }
       var u=urlMs(t, r);
-      var c=el("div","ms"); c.append(el("b",null,t.n), el("p",null,t.dm||t.d));
+      c.append(el("b",null,t.n));
+      var k=t.k||t.tx;
+      if(k){ var box=el("div","vt wait"); c.append(box); pintarTexto(box, k, r, t.c||(esAT(r)?(k==="lxx"?"grc":"he"):"grc")); }
+      c.append(el("p",null,t.dm||t.d));
       if(u.nota) c.append(el("p","ms-nota",u.nota));
       var fila=el("div","ms-acts");
-      if(u.url){ fila.append(enlaceMs(el("a","ms-go",t.lt||"Ver el manuscrito"), u.url, t.n)); }
-      if(t.tx){ var bt=el("button","ms-go ms-tx","Leer el texto transcrito"); bt.type="button"; bt.addEventListener("click", function(){ irComparacionCon(t.tx, r); }); fila.append(bt); }
+      if(k){ var bt=el("button","ms-go ms-tx","Comparar con otras versiones"); bt.type="button"; bt.addEventListener("click", function(){ irComparacionCon(k, r); }); fila.append(bt); }
       else if(t.txUrl){ fila.append(enlaceMs(el("a","ms-go ms-tx","Leer la transcripción"), t.txUrl, t.n+" · transcripción")); }
+      if(u.url){ fila.append(enlaceMs(el("a","ms-go"+(k?" sec":""), k ? "Ver la fotografía" : (t.lt||"Ver el manuscrito")), u.url, t.n)); }
       if(fila.childNodes.length) c.append(fila);
       if(t.txt) c.append(el("p","ms-nota",t.txt));
       cont.append(c);
     });
   }
+  // ---------- Rollos del Mar Muerto: temas, documentos, catálogo, por libro ----------
+  var qtEstado={tab:"temas", r:null};
+  function abrirPasajeQumran(ref){
+    ["dlg-qt","dlg-ms","dlg"].forEach(function(id){ var d=$(id); if(d && d.open) d.close(); });
+    estudiar(ref); var r=parseRef(ref);
+    setTimeout(function(){ if(r) verManuscritos(r, ref); }, 700);
+  }
+  function verQumran(tab, r, docId){
+    qtEstado.tab=tab||"temas"; qtEstado.r=r||qtEstado.r;
+    var d=$("dlg-qt"), b=$("qt-b"); b.textContent=""; b.scrollTop=0; b.className="dlg-b qt";
+    $("qt-tabs").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-selected", x.dataset.t===qtEstado.tab?"true":"false"); });
+    if(!d.open) d.showModal();
+    estJSON("qumran").then(function(Q){
+      b.textContent="";
+      if(qtEstado.tab==="temas") pintarTemasQ(Q, b);
+      else if(qtEstado.tab==="docs"){ if(docId) pintarDocQ(Q, b, docId); else pintarDocsQ(Q, b); }
+      else if(qtEstado.tab==="cat") pintarCatQ(Q, b);
+      else pintarBibQ(Q, b);
+    }).catch(function(){ b.append(el("p","nt2","No se pudieron cargar las fichas de Qumrán.")); });
+  }
+  function refBoton(p){ var bt=el("button","q-link",p.ref+" · "+p.t); bt.type="button"; bt.addEventListener("click", function(){ abrirPasajeQumran(p.ref); }); return bt; }
+  function pintarTemasQ(Q, b){
+    b.append(el("p","q-d","Lo que dicen los rollos del desierto de Judea sobre pasajes de la Escritura, ordenado por tema. Toca un pasaje para abrirlo con su ficha."));
+    (Q.temas||[]).forEach(function(t){
+      b.append(el("h4",null,t.n), el("p","q-d",t.d));
+      var lista=el("div");
+      (Q.pasajes||[]).filter(function(p){ return (p.tema||[]).indexOf(t.id)>=0; }).forEach(function(p){ var it=el("div","q-item"); it.append(refBoton(p), el("span","q-s",p.rollos)); lista.append(it); });
+      b.append(lista);
+    });
+  }
+  function pintarDocsQ(Q, b){
+    b.append(el("p","q-d","Los escritos principales de Qumrán, resumidos con nuestras palabras a partir de las ediciones críticas. Toca uno para leer su ficha."));
+    (Q.documentos||[]).forEach(function(d){
+      var it=el("div","q-item"), bt=el("button","q-link",d.n); bt.type="button"; bt.addEventListener("click", function(){ pintarDocQ(Q, b, d.id); });
+      it.append(bt, el("span","q-s",d.sigla+" · "+d.fecha+" · "+d.lugar), el("p",null,d.d)); b.append(it);
+    });
+  }
+  function pintarDocQ(Q, b, id){
+    var d=(Q.documentos||[]).filter(function(x){ return x.id===id; })[0]; if(!d) return pintarDocsQ(Q, b);
+    b.textContent=""; b.scrollTop=0;
+    var back=el("button","q-back","‹ Todos los documentos"); back.type="button"; back.addEventListener("click", function(){ b.textContent=""; pintarDocsQ(Q, b); }); b.append(back);
+    var box=el("div","q-doc"); box.append(el("h4",null,d.n), el("p","q-m",d.sigla+" · "+d.fecha+" · "+d.lugar), el("p",null,d.d));
+    box.append(el("h5",null,"Contenido")); (d.contenido||[]).forEach(function(t){ box.append(el("p",null,t)); });
+    if(d.cita && d.cita.length){ box.append(el("h5",null,"Pasajes bíblicos que cita o comenta")); var ch=el("div","chips"); d.cita.forEach(function(ref){ var c=el("button","chip",ref); c.type="button"; c.addEventListener("click", function(){ abrirPasajeQumran(ref); }); ch.append(c); }); box.append(ch); }
+    var rel=(Q.pasajes||[]).filter(function(p){ return (p.doc||[]).indexOf(d.id)>=0; });
+    if(rel.length){ box.append(el("h5",null,"Fichas por pasaje")); rel.forEach(function(p){ var it=el("div","q-item"); it.append(refBoton(p)); box.append(it); }); }
+    if(d.url){ box.append(el("h5",null,"Fotografías y transcripción")); var fila=el("div","ms-acts"); fila.append(enlaceMs(el("a","ms-go sec","Ver en el Museo de Israel"), d.url, d.n)); box.append(fila); }
+    box.append(el("h5",null,"Fuentes")); (d.fuente||[]).forEach(function(k){ box.append(el("p","q-m",Q.fuentes[k]||k)); });
+    b.append(box);
+  }
+  function pintarCatQ(Q, b){
+    b.append(el("p","q-d","Catálogo de las obras no bíblicas halladas en las once cuevas de Qumrán y en otros sitios del desierto de Judea, por género. Unos 930 manuscritos; aquí las obras identificadas, con su sigla."));
+    (Q.generos||[]).forEach(function(g){
+      var items=(Q.catalogo||[]).filter(function(x){ return x.g===g.id; }); if(!items.length) return;
+      b.append(el("h4",null,g.n));
+      items.forEach(function(x){
+        var it=el("div","q-item");
+        if(x.doc){ var bt=el("button","q-link",x.n); bt.type="button"; bt.addEventListener("click", function(){ qtEstado.tab="docs"; $("qt-tabs").querySelectorAll("button").forEach(function(y){ y.setAttribute("aria-selected", y.dataset.t==="docs"?"true":"false"); }); pintarDocQ(Q, b, x.doc); }); it.append(bt); }
+        else it.append(el("b",null,x.n));
+        it.append(el("span","q-s",x.s), el("p",null,x.d)); b.append(it);
+      });
+    });
+    b.append(el("p","q-m","Fuentes: "+[Q.fuentes.gm1992, Q.fuentes.vermes2011, Q.fuentes.tov2012].join(" · ")));
+  }
+  function pintarBibQ(Q, b){
+    b.append(el("p","q-d",Q.biblicos_nota||""));
+    Object.keys(Q.biblicos||{}).map(Number).sort(function(a,c){ return a-c; }).forEach(function(n){
+      var x=Q.biblicos[String(n)], it=el("div","q-item"), bt=el("button","q-link",x.n+" · "+x.copias+" copias"); bt.type="button";
+      bt.addEventListener("click", function(){ abrirPasajeQumran(x.n+" 1:1"); });
+      it.append(bt); if(x.nota) it.append(el("p",null,x.nota)); b.append(it);
+    });
+  }
+  (function(){
+    var x=$("qt-x"); if(x) x.addEventListener("click", function(){ $("dlg-qt").close(); });
+    var tabs=$("qt-tabs"); if(tabs) tabs.addEventListener("click", function(ev){ var bt=ev.target.closest("button[data-t]"); if(bt) verQumran(bt.dataset.t, qtEstado.r); });
+  })();
   function esNativo(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
   function abrirWeb(url, titulo){
     var f=$("web-f"), d=$("dlg-web"); if(!f||!d) return false;
@@ -1337,7 +1481,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function verManuscritos(r, ref){
     var b=$("ms-b"); b.textContent=""; b.scrollTop=0;
     $("ms-ref").textContent=ref||"";
-    b.append(el("p","ms-int","Fotografías de los manuscritos y fuentes de la tradición antigua, en los sitios de cada biblioteca o museo. Se abren en un visor dentro de la app y necesitan conexión."));
+    b.append(el("p","ms-int","Primero el texto de cada testigo tal como lo conservamos; la fotografía del manuscrito es el segundo paso. Las fichas de Qumrán son nuestras, con su fuente."));
     var l=el("div","ms-list"); tarjetasMs(r, l); b.append(l);
     $("dlg-ms").showModal();
   }

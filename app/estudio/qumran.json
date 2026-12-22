@@ -1,0 +1,2085 @@
+{
+ "nota": "Fichas propias de Conociendo sobre lo que dicen los rollos del desierto de Judea en cada pasaje. Texto nuestro; se cita la edición crítica, no se copia ninguna traducción con derechos.",
+ "fuentes": {
+  "ulrich2010": "Ulrich, E. (2010). The Biblical Qumran Scrolls: Transcriptions and Textual Variants. Brill.",
+  "tov2012": "Tov, E. (2012). Textual Criticism of the Hebrew Bible (3.ª ed.). Fortress Press.",
+  "gm1992": "García Martínez, F. (1992). Textos de Qumrán. Trotta.",
+  "collins2010": "Collins, J. J. (2010). The Scepter and the Star: Messianism in Light of the Dead Sea Scrolls (2.ª ed.). Eerdmans.",
+  "vdk2002": "VanderKam, J., & Flint, P. (2002). The Meaning of the Dead Sea Scrolls. HarperSanFrancisco.",
+  "flint1997": "Flint, P. W. (1997). The Dead Sea Psalms Scrolls and the Book of Psalms. Brill.",
+  "djd32": "Ulrich, E., & Flint, P. W. (2010). Qumran Cave 1.II: The Isaiah Scrolls (DJD XXXII). Clarendon.",
+  "djd17": "Cross, F. M., Parry, D. W., Saley, R. J., & Ulrich, E. (2005). Qumran Cave 4.XII: 1–2 Samuel (DJD XVII). Clarendon.",
+  "djd4": "Sanders, J. A. (1965). The Psalms Scroll of Qumrân Cave 11 (11QPsᵃ) (DJD IV). Clarendon.",
+  "djd38": "Charlesworth, J. H., et al. (2000). Miscellaneous Texts from the Judaean Desert (DJD XXXVIII). Clarendon.",
+  "djd10": "Qimron, E., & Strugnell, J. (1994). Qumran Cave 4.V: Miqṣat Maʿaśe ha-Torah (DJD X). Clarendon.",
+  "djd22": "Puech, É. (1996). Qumran Cave 4.XVII: Parabiblical Texts, Part 3 (DJD XXII). Clarendon.",
+  "djd16": "Ulrich, E., et al. (2000). Qumran Cave 4.XI: Psalms to Chronicles (DJD XVI). Clarendon.",
+  "djd15": "Ulrich, E., et al. (1997). Qumran Cave 4.X: The Prophets (DJD XV). Clarendon.",
+  "djd30": "Dimant, D. (2001). Qumran Cave 4.XXI: Parabiblical Texts, Part 4: Pseudo-Prophetic Texts (DJD XXX). Clarendon.",
+  "yadin1983": "Yadin, Y. (1983). The Temple Scroll (3 vols.). Israel Exploration Society.",
+  "vdk1998": "VanderKam, J. C. (1998). Calendars in the Dead Sea Scrolls: Measuring Time. Routledge.",
+  "sanderson1986": "Sanderson, J. E. (1986). An Exodus Scroll from Qumran: 4QpaleoExodᵐ and the Samaritan Tradition. Scholars Press.",
+  "fitzmyer2004": "Fitzmyer, J. A. (2004). The Genesis Apocryphon of Qumran Cave 1 (1Q20): A Commentary (3.ª ed.). Pontificio Istituto Biblico.",
+  "dunn1997": "Dunn, J. D. G. (1997). 4QMMT and Galatians. New Testament Studies, 43(1), 147–153.",
+  "yadin1969": "Yadin, Y. (1969). Tefillin from Qumran (XQ Phyl 1–4). Israel Exploration Society.",
+  "collins1993": "Collins, J. J. (1993). Daniel: A Commentary on the Book of Daniel (Hermeneia). Fortress Press.",
+  "hengel2004": "Hengel, M. (2004). The effective history of Isaiah 53 in the pre-Christian period. En B. Janowski & P. Stuhlmacher (Eds.), The Suffering Servant (pp. 75–146). Eerdmans.",
+  "vermes1992": "Vermes, G. (1992). The Oxford Forum for Qumran Research: Seminar on the Rule of War from Cave 4 (4Q285). Journal of Jewish Studies, 43(1), 85–90.",
+  "vermes2011": "Vermes, G. (2011). The Complete Dead Sea Scrolls in English (ed. revisada). Penguin.",
+  "newsom1985": "Newsom, C. (1985). Songs of the Sabbath Sacrifice: A Critical Edition. Scholars Press.",
+  "schuller2012": "Schuller, E. M., & Newsom, C. A. (2012). The Hodayot (Thanksgiving Psalms): A Study Edition of 1QHᵃ. SBL."
+ },
+ "temas": [
+  {
+   "id": "texto",
+   "n": "El texto hebreo antes de los masoretas",
+   "d": "Dónde los rollos (mil años más antiguos que el Códice de Leningrado) leen distinto del texto masorético, y qué versión antigua los acompaña."
+  },
+  {
+   "id": "mesias",
+   "n": "El Mesías esperado",
+   "d": "Pasajes que la comunidad de Qumrán leía como promesas del Ungido: rey, sacerdote y profeta."
+  },
+  {
+   "id": "melquisedec",
+   "n": "Melquisedec",
+   "d": "El rey de Salem de Génesis 14 convertido en figura celestial del jubileo final (11Q13)."
+  },
+  {
+   "id": "ley",
+   "n": "Ley, calendario y fiestas",
+   "d": "Shemá, Decálogo, fiestas de Levítico 23 y «obras de la Ley» en los escritos del desierto."
+  },
+  {
+   "id": "historia",
+   "n": "La comunidad y su tiempo",
+   "d": "Cómo los rollos leyeron la Escritura sobre su propia historia: el Maestro de Justicia, el desierto, los imperios."
+  },
+  {
+   "id": "israel",
+   "n": "Israel y su restauración",
+   "d": "Huesos secos, cabaña de David caída y el retorno: la esperanza de Israel en Qumrán."
+  }
+ ],
+ "pasajes": [
+  {
+   "ref": "Génesis 1:1",
+   "donde": [
+    [
+     1,
+     1,
+     1,
+     1,
+     5
+    ]
+   ],
+   "rollos": "4QGenᵇ, 4QGenᵍ y otros (≈20 copias de Génesis)",
+   "fecha": "s. II a.C. – I d.C.",
+   "tema": [
+    "texto"
+   ],
+   "t": "Un texto muy estable",
+   "nota": "Las copias de Génesis halladas en Qumrán coinciden casi palabra por palabra con el texto masorético; las diferencias son sobre todo de ortografía. El relato de la creación llegó a nosotros prácticamente igual que hace dos mil años. Además, el Génesis Apócrifo (1QapGen) y 4Q422 lo vuelven a contar en arameo y hebreo.",
+   "fuente": [
+    "ulrich2010",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Génesis 14:18",
+   "donde": [
+    [
+     1,
+     14,
+     18,
+     14,
+     20
+    ]
+   ],
+   "rollos": "11Q13 (11QMelquisedec), 1QapGen XXII",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "melquisedec",
+    "mesias"
+   ],
+   "t": "Melquisedec, rey de Salem y figura celestial",
+   "nota": "El Génesis Apócrifo (1QapGen XXII, 14-17) reescribe en arameo esta escena: Melquisedec, rey de Salem, saca pan y vino, bendice a Abram y recibe el diezmo. En 11Q13 Melquisedec aparece como figura celestial que proclama la liberación del jubileo (Levítico 25; Isaías 61:1-2) y ejecuta el juicio de Dios con las palabras del Salmo 82:1. Hebreos 7 recorre el mismo camino: un Melquisedec mayor que un rey local.",
+   "fuente": [
+    "gm1992",
+    "collins2010",
+    "fitzmyer2004"
+   ],
+   "doc": [
+    "11q13",
+    "1qapgen",
+    "1qm"
+   ]
+  },
+  {
+   "ref": "Éxodo 20:1",
+   "donde": [
+    [
+     2,
+     20,
+     1,
+     20,
+     21
+    ]
+   ],
+   "rollos": "4QpaleoExodᵐ",
+   "fecha": "s. II – I a.C.",
+   "tema": [
+    "texto",
+    "ley"
+   ],
+   "t": "Un Éxodo «expandido», pariente del Pentateuco samaritano",
+   "nota": "Este rollo, escrito en letra paleohebrea, trae el texto ampliado que conocemos por el Pentateuco samaritano (repite en el relato las órdenes ya cumplidas, añade frases de Deuteronomio), pero sin el mandamiento samaritano sobre el monte Gerizim. Muestra que en el siglo II a.C. circulaban varias ediciones del Pentateuco, y que la del Gerizim es un añadido posterior.",
+   "fuente": [
+    "sanderson1986",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Levítico 23:1",
+   "donde": [
+    [
+     3,
+     23,
+     1,
+     23,
+     44
+    ]
+   ],
+   "rollos": "Rollo del Templo (11Q19, cols. XIII–XXIX), 4QMMT, 4QCalendario",
+   "fecha": "s. II – I a.C.",
+   "tema": [
+    "ley"
+   ],
+   "t": "Las fiestas en un calendario de 364 días",
+   "nota": "La comunidad seguía un calendario solar de 364 días (52 semanas exactas), de modo que cada fiesta caía siempre el mismo día de la semana. El Rollo del Templo añade a las fiestas de Levítico 23 una fiesta del vino nuevo y otra del aceite nuevo, cada una cincuenta días después de la anterior, y una ofrenda de la leña. Esta diferencia de calendario con el Templo de Jerusalén fue uno de los motivos de la separación del grupo.",
+   "fuente": [
+    "yadin1983",
+    "vdk1998",
+    "gm1992"
+   ],
+   "doc": [
+    "11q19",
+    "4qmmt"
+   ]
+  },
+  {
+   "ref": "Números 24:17",
+   "donde": [
+    [
+     4,
+     24,
+     15,
+     24,
+     17
+    ]
+   ],
+   "rollos": "4QTestimonia (4Q175), Documento de Damasco (CD VII, 18-21), Regla de la Guerra (1QM XI, 6-7)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "La estrella de Jacob, leída como promesa mesiánica",
+   "nota": "«Saldrá estrella de Jacob y se levantará cetro de Israel» es uno de los textos más citados en Qumrán. En el Documento de Damasco la estrella es el Intérprete de la Ley y el cetro el Príncipe de toda la congregación; en 4QTestimonia el pasaje va junto al profeta como Moisés (Deuteronomio 18) y la bendición de Leví (Deuteronomio 33): tres figuras esperadas, profeta, rey y sacerdote.",
+   "fuente": [
+    "collins2010",
+    "gm1992"
+   ],
+   "doc": [
+    "1qm",
+    "4q174",
+    "cd"
+   ]
+  },
+  {
+   "ref": "Deuteronomio 6:4",
+   "donde": [
+    [
+     5,
+     6,
+     4,
+     6,
+     9
+    ]
+   ],
+   "rollos": "Tefilín y mezuzot de Qumrán (4QPhyl, 4QMez), 4QDeut; Papiro Nash (Egipto)",
+   "fecha": "s. II a.C. – I d.C.",
+   "tema": [
+    "ley"
+   ],
+   "t": "El Shemá en las filacterias más antiguas",
+   "nota": "Las filacterias halladas en Qumrán contienen el Shemá, y varias traen también los Diez Mandamientos, costumbre que la tradición rabínica después abandonó. El Papiro Nash (Egipto, s. II a.C.), el texto hebreo bíblico más antiguo conocido antes de Qumrán, también junta el Decálogo y el Shemá. Confirma que «Oye, Israel: YHWH nuestro Dios, YHWH uno es» se recitaba a diario ya en tiempos de Jesús.",
+   "fuente": [
+    "yadin1969",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Deuteronomio 18:18",
+   "donde": [
+    [
+     5,
+     18,
+     15,
+     18,
+     19
+    ]
+   ],
+   "rollos": "4QTestimonia (4Q175), 1QS IX, 11",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "El profeta como Moisés",
+   "nota": "4QTestimonia abre con la promesa del profeta como Moisés (unida a Deuteronomio 5:28-29, como en el Pentateuco samaritano) y sigue con la estrella de Jacob y la bendición de Leví. La Regla de la Comunidad espera «la venida del profeta y de los mesías de Aarón e Israel». Es el trasfondo de la pregunta a Juan el Bautista: «¿Eres tú el profeta?» (Juan 1:21).",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "1qs",
+    "4q174"
+   ]
+  },
+  {
+   "ref": "Deuteronomio 32:8",
+   "donde": [
+    [
+     5,
+     32,
+     8,
+     32,
+     8
+    ]
+   ],
+   "rollos": "4QDeutʲ",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "texto"
+   ],
+   "t": "«Hijos de Dios», no «hijos de Israel»",
+   "nota": "El rollo lee «fijó los límites de los pueblos según el número de los hijos de Dios» (bené Elohim); el texto masorético trae «hijos de Israel» y la Septuaginta «ángeles de Dios». La mayoría de los editores considera original la lectura de Qumrán: las naciones repartidas entre los seres celestiales, e Israel reservado para YHWH (v. 9). El cambio masorético evitaba una lectura politeísta.",
+   "fuente": [
+    "ulrich2010",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Deuteronomio 32:43",
+   "donde": [
+    [
+     5,
+     32,
+     43,
+     32,
+     43
+    ]
+   ],
+   "rollos": "4QDeutᵠ",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "texto",
+    "mesias"
+   ],
+   "t": "El texto que cita Hebreos 1:6",
+   "nota": "4QDeutᵠ conserva un verso más largo que el masorético: «Regocijaos, cielos, con él, y adórenle todos los dioses», en línea con la Septuaginta. Hebreos 1:6 («adórenle todos los ángeles de Dios») cita esta forma del texto, que hoy sabemos que existía en hebreo.",
+   "fuente": [
+    "ulrich2010",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "1 Samuel 10:27",
+   "donde": [
+    [
+     9,
+     10,
+     27,
+     11,
+     1
+    ]
+   ],
+   "rollos": "4QSamᵃ",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "texto",
+    "historia"
+   ],
+   "t": "Un párrafo perdido sobre Nahas amonita",
+   "nota": "Entre 10:27 y 11:1 el rollo conserva un párrafo ausente del texto masorético: Nahas, rey de los amonitas, oprimía a Gad y Rubén y sacaba el ojo derecho a todos; siete mil hombres huyeron a Jabes de Galaad. Josefo lo conocía (Antigüedades 6.68-71). Explica por qué Nahas exige precisamente el ojo derecho en 11:2. Algunas ediciones modernas (p. ej. NRSV) ya lo incluyen.",
+   "fuente": [
+    "djd17",
+    "ulrich2010"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "2 Samuel 7:14",
+   "donde": [
+    [
+     10,
+     7,
+     10,
+     7,
+     14
+    ]
+   ],
+   "rollos": "4QFlorilegio (4Q174)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "«Yo le seré por padre», aplicado al renuevo de David",
+   "nota": "El Florilegio comenta la promesa a David y la aplica al «renuevo de David que se levantará con el Intérprete de la Ley en los últimos días», junto a Amós 9:11 («levantaré la cabaña de David caída»). Es la misma lectura mesiánica de 2 Samuel 7 que hace Hebreos 1:5.",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "4q174"
+   ]
+  },
+  {
+   "ref": "Salmos 22:16",
+   "donde": [
+    [
+     19,
+     22,
+     16,
+     22,
+     17
+    ]
+   ],
+   "rollos": "5/6ḤevPs (Naḥal Ḥever, desierto de Judea)",
+   "fecha": "s. I d.C.",
+   "tema": [
+    "mesias",
+    "texto"
+   ],
+   "t": "«Horadaron mis manos y mis pies»",
+   "nota": "El rollo de Salmos de Naḥal Ḥever (no es de Qumrán, pero sí del desierto de Judea) lee כארו, «horadaron» o «cavaron», donde el texto masorético trae כארי, «como un león». Coincide con la Septuaginta («horadaron mis manos y mis pies»). La diferencia es una letra (waw o yod), y la lectura sigue discutida, pero el rollo muestra que «horadaron» es una lectura hebrea antigua y no un invento cristiano.",
+   "fuente": [
+    "djd38",
+    "flint1997",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Salmos 110:4",
+   "donde": [
+    [
+     19,
+     110,
+     1,
+     110,
+     7
+    ]
+   ],
+   "rollos": "11Q13 (11QMelquisedec)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "melquisedec"
+   ],
+   "t": "Melquisedec como juez celestial",
+   "nota": "Los fragmentos conservados de 11Q13 no citan el Salmo 110, pero presentan a Melquisedec como figura celestial que juzga «en medio de los dioses» (Salmo 82:1) y proclama el jubileo final. Que un texto judío anterior a Jesús viera así a Melquisedec ilumina la lectura de Hebreos 5–7, donde el Mesías es «sacerdote para siempre según el orden de Melquisedec».",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "11q13",
+    "1qm"
+   ]
+  },
+  {
+   "ref": "Salmos 145:13",
+   "donde": [
+    [
+     19,
+     145,
+     13,
+     145,
+     13
+    ]
+   ],
+   "rollos": "11QPsᵃ (Gran Rollo de los Salmos)",
+   "fecha": "s. I d.C.",
+   "tema": [
+    "texto"
+   ],
+   "t": "El verso de la letra nun que falta en el masorético",
+   "nota": "El Salmo 145 es un acróstico, pero al texto masorético le falta la letra nun. El Gran Rollo de los Salmos conserva el verso: «Fiel es Dios en sus palabras y piadoso en todas sus obras», que ya conocíamos por la Septuaginta y la Peshitta. En el rollo, además, cada verso lleva el estribillo «Bendito sea YHWH y bendito su nombre por siempre jamás».",
+   "fuente": [
+    "djd4",
+    "flint1997"
+   ],
+   "doc": [
+    "11qpsa"
+   ]
+  },
+  {
+   "ref": "Salmos 150:1",
+   "donde": [
+    [
+     19,
+     150,
+     1,
+     150,
+     6
+    ]
+   ],
+   "rollos": "11QPsᵃ",
+   "fecha": "s. I d.C.",
+   "tema": [
+    "texto"
+   ],
+   "t": "Después del Salmo 150: el Salmo 151 en hebreo",
+   "nota": "El Gran Rollo de los Salmos ordena los salmos 101-150 de otra manera y añade composiciones que no están en la Biblia hebrea: el Salmo 151 (David, el menor de sus hermanos, ungido por Samuel), que solo se conocía por la Septuaginta, la Plegaria por la liberación y el Apóstrofe a Sion. Muestra que la forma final del Salterio aún se discutía en el siglo I.",
+   "fuente": [
+    "djd4",
+    "flint1997"
+   ],
+   "doc": [
+    "11qpsa"
+   ]
+  },
+  {
+   "ref": "Isaías 7:14",
+   "donde": [
+    [
+     23,
+     7,
+     14,
+     7,
+     14
+    ]
+   ],
+   "rollos": "1QIsaᵃ",
+   "fecha": "s. II a.C.",
+   "tema": [
+    "mesias",
+    "texto"
+   ],
+   "t": "«La joven concebirá»: el rollo y el masorético coinciden",
+   "nota": "El Gran Rollo de Isaías lee «la ʿalmá (la joven) concebirá y dará a luz un hijo» igual que el texto masorético; la Septuaginta tradujo parthénos, «virgen», que es la forma que cita Mateo 1:23. La única diferencia está en el verbo: el rollo trae «y llamará» (él), el masorético «y llamarás» o «llamará ella», la Septuaginta «llamarás».",
+   "fuente": [
+    "djd32",
+    "tov2012"
+   ],
+   "doc": [
+    "1qisaa"
+   ]
+  },
+  {
+   "ref": "Isaías 11:1",
+   "donde": [
+    [
+     23,
+     10,
+     34,
+     11,
+     5
+    ]
+   ],
+   "rollos": "4QpIsaᵃ (4Q161), 4Q285 (Regla de la Guerra)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "El renuevo de David en los últimos días",
+   "nota": "El Pésher de Isaías comenta la vara del tronco de Isaí como «el renuevo de David que se levantará al final de los días», a quien Dios sostendrá con espíritu de fuerza y que juzgará a las naciones. 4Q285 cita Isaías 10:34–11:1 y dice que «lo hará morir el Príncipe de la congregación, el retoño de David»: el Mesías que ejecuta al enemigo, no un «Mesías muerto», como se leyó mal al principio.",
+   "fuente": [
+    "gm1992",
+    "collins2010",
+    "vermes1992"
+   ],
+   "doc": [
+    "1qm"
+   ]
+  },
+  {
+   "ref": "Isaías 40:3",
+   "donde": [
+    [
+     23,
+     40,
+     3,
+     40,
+     3
+    ]
+   ],
+   "rollos": "Regla de la Comunidad (1QS VIII, 13-16; IX, 19-20)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "historia",
+    "mesias"
+   ],
+   "t": "«Preparad en el desierto el camino»",
+   "nota": "La Regla de la Comunidad cita este verso para explicar por qué el grupo se retiró al desierto: «preparar el camino de ****» (escriben cuatro puntos en lugar del Nombre) es «el estudio de la Ley». Los cuatro evangelios aplican el mismo texto a Juan el Bautista, que también predicó en el desierto de Judea, muy cerca de Qumrán.",
+   "fuente": [
+    "gm1992",
+    "vdk2002"
+   ],
+   "doc": [
+    "1qs"
+   ]
+  },
+  {
+   "ref": "Isaías 52:14",
+   "donde": [
+    [
+     23,
+     52,
+     13,
+     52,
+     15
+    ]
+   ],
+   "rollos": "1QIsaᵃ",
+   "fecha": "s. II a.C.",
+   "tema": [
+    "mesias",
+    "texto"
+   ],
+   "t": "¿«Desfigurado» o «ungí»? Una lectura discutida",
+   "nota": "Donde el texto masorético dice «tan desfigurado (mishjat) estaba su aspecto», el Gran Rollo de Isaías escribe mshjty, que algunos leen «ungí» (el Siervo ungido) y otros como simple variante de la misma palabra. La lectura sigue abierta; la mencionamos porque aparece en la discusión sobre el Siervo sufriente.",
+   "fuente": [
+    "djd32",
+    "hengel2004"
+   ],
+   "doc": [
+    "1qisaa"
+   ]
+  },
+  {
+   "ref": "Isaías 53:11",
+   "donde": [
+    [
+     23,
+     53,
+     10,
+     53,
+     12
+    ]
+   ],
+   "rollos": "1QIsaᵃ, 1QIsaᵇ, 4QIsaᵈ",
+   "fecha": "s. II – I a.C.",
+   "tema": [
+    "mesias",
+    "texto"
+   ],
+   "t": "«Verá luz»",
+   "nota": "Tres rollos de Isaías leen «después de la aflicción de su alma verá luz y se saciará»; el texto masorético solo trae «verá». La Septuaginta también tiene «luz». Es la lectura que adoptan hoy varias versiones (NVI, NRSV). La «luz» tras la muerte del Siervo apunta a su vida más allá del sufrimiento.",
+   "fuente": [
+    "ulrich2010",
+    "tov2012",
+    "djd32"
+   ],
+   "doc": [
+    "1qisaa"
+   ]
+  },
+  {
+   "ref": "Isaías 61:1",
+   "donde": [
+    [
+     23,
+     61,
+     1,
+     61,
+     3
+    ]
+   ],
+   "rollos": "11Q13 (11QMelquisedec), 4Q521 (Apocalipsis mesiánico)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias",
+    "melquisedec"
+   ],
+   "t": "El año de gracia y las señales del Ungido",
+   "nota": "11Q13 lee el «año de la buena voluntad de YHWH» como el jubileo final, anunciado por un «mensajero ungido por el espíritu» (Isaías 52:7). 4Q521 junta este pasaje con el Salmo 146 y dice que en los días del Mesías Dios «sanará a los heridos, dará vida a los muertos y anunciará buenas nuevas a los pobres», lista casi igual a la respuesta de Jesús a Juan (Mateo 11:5; Lucas 7:22) y a su lectura en Nazaret (Lucas 4:18-19).",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "11q13",
+    "1qm",
+    "4q521"
+   ]
+  },
+  {
+   "ref": "Jeremías 10:1",
+   "donde": [
+    [
+     24,
+     10,
+     1,
+     10,
+     16
+    ]
+   ],
+   "rollos": "4QJerᵇ (edición corta), 4QJerᵃ y 4QJerᶜ (edición larga)",
+   "fecha": "s. II – I a.C.",
+   "tema": [
+    "texto"
+   ],
+   "t": "Dos ediciones de Jeremías, una al lado de la otra",
+   "nota": "4QJerᵇ no tiene los versículos 6-8 y 10 de este capítulo y los ordena como la Septuaginta, que es un octavo más corta que el texto masorético y coloca los oráculos contra las naciones en otro lugar. Otros rollos de la misma cueva (4QJerᵃ, 4QJerᶜ) siguen la edición larga. Las dos ediciones circulaban juntas en Qumrán.",
+   "fuente": [
+    "djd15",
+    "tov2012"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Ezequiel 37:1",
+   "donde": [
+    [
+     26,
+     37,
+     1,
+     37,
+     14
+    ]
+   ],
+   "rollos": "Pseudo-Ezequiel (4Q385–4Q388)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "israel"
+   ],
+   "t": "Los huesos secos, leídos como resurrección",
+   "nota": "Pseudo-Ezequiel vuelve a contar la visión de los huesos secos y la lee como promesa de resurrección individual para los justos de Israel que guardaron la alianza, no solo como imagen del retorno del exilio. Es uno de los testimonios más antiguos de esa lectura, anterior al Nuevo Testamento.",
+   "fuente": [
+    "djd30",
+    "gm1992"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Daniel 2:4",
+   "donde": [
+    [
+     27,
+     2,
+     4,
+     2,
+     4
+    ]
+   ],
+   "rollos": "4QDanᵃ, 4QDanᵇ, 4QDanᶜ",
+   "fecha": "4QDanᶜ hacia 125 a.C.",
+   "tema": [
+    "texto",
+    "historia"
+   ],
+   "t": "La copia más antigua de Daniel",
+   "nota": "Los ocho manuscritos de Daniel hallados en Qumrán confirman el cambio del hebreo al arameo exactamente aquí, en 2:4b, y el regreso al hebreo en 8:1. 4QDanᶜ se fecha hacia el 125 a.C., apenas medio siglo después de la fecha que muchos dan a la redacción final del libro; el Florilegio (4Q174) ya lo cita como «el profeta Daniel».",
+   "fuente": [
+    "djd16",
+    "collins1993"
+   ],
+   "doc": []
+  },
+  {
+   "ref": "Amós 9:11",
+   "donde": [
+    [
+     30,
+     9,
+     11,
+     9,
+     11
+    ]
+   ],
+   "rollos": "4QFlorilegio (4Q174), Documento de Damasco (CD VII, 16)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "israel",
+    "mesias"
+   ],
+   "t": "La cabaña de David caída",
+   "nota": "El Florilegio une este verso a 2 Samuel 7: la cabaña de David que Dios levantará es el renuevo de David «que se levantará para salvar a Israel». En Hechos 15:16 Santiago cita el mismo texto en el concilio de Jerusalén.",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "4q174",
+    "cd"
+   ]
+  },
+  {
+   "ref": "Habacuc 2:4",
+   "donde": [
+    [
+     35,
+     2,
+     1,
+     2,
+     4
+    ]
+   ],
+   "rollos": "Pésher de Habacuc (1QpHab, cols. VII–VIII)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "historia"
+   ],
+   "t": "«El justo por su fe vivirá», en el comentario más antiguo",
+   "nota": "El Pésher de Habacuc, el comentario bíblico completo más antiguo que existe, aplica este verso a «todos los que cumplen la Ley en la casa de Judá, a quienes Dios librará del juicio por su esfuerzo y su fidelidad al Maestro de Justicia». Describe también al Sacerdote Impío que persiguió al Maestro y a los kittim (los romanos). Pablo citará el mismo verso con otro sentido en Romanos 1:17 y Gálatas 3:11.",
+   "fuente": [
+    "gm1992",
+    "vdk2002"
+   ],
+   "doc": [
+    "1qphab"
+   ]
+  },
+  {
+   "ref": "Mateo 11:5",
+   "donde": [
+    [
+     40,
+     11,
+     2,
+     11,
+     6
+    ],
+    [
+     42,
+     7,
+     22,
+     7,
+     22
+    ]
+   ],
+   "rollos": "4Q521 (Apocalipsis mesiánico)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "Las señales del Mesías, un siglo antes",
+   "nota": "4Q521 describe lo que ocurrirá cuando venga el Mesías: Dios «sanará a los heridos, dará vida a los muertos, anunciará buenas nuevas a los pobres» (de Isaías 61:1 y Salmo 146:7-8). La respuesta de Jesús a los enviados de Juan sigue casi la misma lista, incluida la resurrección de muertos, que no está en Isaías 61. Ver la ficha de Isaías 61:1.",
+   "fuente": [
+    "collins2010",
+    "gm1992"
+   ],
+   "doc": [
+    "4q521"
+   ]
+  },
+  {
+   "ref": "Lucas 1:32",
+   "donde": [
+    [
+     42,
+     1,
+     32,
+     1,
+     35
+    ]
+   ],
+   "rollos": "4Q246 (Apócrifo de Daniel, arameo)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "mesias"
+   ],
+   "t": "«Hijo de Dios» e «Hijo del Altísimo» en arameo",
+   "nota": "4Q246 dice de una figura futura: «Hijo de Dios será llamado e Hijo del Altísimo lo llamarán… su reino será un reino eterno». Las frases coinciden casi palabra por palabra con el anuncio del ángel a María. Los estudiosos discuten si el texto habla de un rey mesiánico o de un usurpador; en cualquier caso, muestra que esos títulos existían en el judaísmo arameo antes de Jesús.",
+   "fuente": [
+    "djd22",
+    "collins2010"
+   ],
+   "doc": [
+    "4q246"
+   ]
+  },
+  {
+   "ref": "Gálatas 2:16",
+   "donde": [
+    [
+     48,
+     2,
+     16,
+     2,
+     16
+    ],
+    [
+     48,
+     3,
+     10,
+     3,
+     11
+    ],
+    [
+     45,
+     3,
+     20,
+     3,
+     28
+    ]
+   ],
+   "rollos": "4QMMT (4Q394–4Q399, «Algunas de las obras de la Ley»)",
+   "fecha": "s. II – I a.C.",
+   "tema": [
+    "ley"
+   ],
+   "t": "«Obras de la Ley» fuera de Pablo",
+   "nota": "4QMMT es el único texto judío antiguo, fuera de las cartas de Pablo, donde aparece la expresión «obras de la Ley» (maʿasé ha-Torá). Es una carta sobre pureza, sacrificios y calendario que termina: «te será contado por justicia cuando hagas lo recto delante de él» (cf. Génesis 15:6; Salmo 106:31). Ayuda a entender contra qué discute Pablo: no la Ley en general, sino prácticas que distinguían a un grupo.",
+   "fuente": [
+    "djd10",
+    "dunn1997"
+   ],
+   "doc": [
+    "4qmmt"
+   ]
+  },
+  {
+   "ref": "Hebreos 7:1",
+   "donde": [
+    [
+     58,
+     5,
+     6,
+     7,
+     28
+    ]
+   ],
+   "rollos": "11Q13 (11QMelquisedec), 1QapGen XXII",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "melquisedec"
+   ],
+   "t": "Melquisedec antes de Hebreos",
+   "nota": "Hebreos no fue el primero en ver en Melquisedec algo más que un rey de Salem: 11Q13 ya lo presentaba como figura celestial que proclama el jubileo y juzga en nombre de Dios. Ver las fichas de Génesis 14:18 y Salmo 110:4.",
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ],
+   "doc": [
+    "11q13",
+    "1qapgen",
+    "1qm"
+   ]
+  },
+  {
+   "ref": "Hebreos 1:6",
+   "donde": [
+    [
+     58,
+     1,
+     5,
+     1,
+     6
+    ]
+   ],
+   "rollos": "4QDeutᵠ, 4QFlorilegio (4Q174)",
+   "fecha": "s. I a.C.",
+   "tema": [
+    "texto",
+    "mesias"
+   ],
+   "t": "Las citas de Hebreos 1 tienen respaldo hebreo",
+   "nota": "«Yo le seré por padre» (2 Samuel 7:14) se aplicaba al renuevo de David en el Florilegio, y «adórenle todos los ángeles de Dios» (Deuteronomio 32:43) está en hebreo en 4QDeutᵠ, aunque falta en el texto masorético. Ver las fichas de 2 Samuel 7:14 y Deuteronomio 32:43.",
+   "fuente": [
+    "ulrich2010",
+    "gm1992"
+   ],
+   "doc": [
+    "4q174"
+   ]
+  }
+ ],
+ "documentos": [
+  {
+   "id": "11q13",
+   "sigla": "11Q13",
+   "n": "11QMelquisedec",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 11",
+   "d": "Comentario escatológico de 13 fragmentos (una columna legible) sobre el jubileo final.",
+   "contenido": [
+    "Lee el año del jubileo (Levítico 25:13; Deuteronomio 15:2) como la liberación definitiva: al final del décimo jubileo Melquisedec devolverá la libertad a los cautivos y hará expiación por «los hijos de la luz».",
+    "Melquisedec es una figura celestial: juzga «en medio de los dioses» (Salmo 82:1) y ejecuta la venganza de Dios contra Belial y los espíritus de su lote (Salmo 7:8-9).",
+    "El «mensajero que anuncia la paz» de Isaías 52:7 es «el ungido del espíritu» del que habla Daniel 9:25; consuela a los afligidos (Isaías 61:2-3) y les enseña todas las edades del mundo."
+   ],
+   "cita": [
+    "Levítico 25:13",
+    "Deuteronomio 15:2",
+    "Isaías 52:7",
+    "Isaías 61:1",
+    "Salmos 82:1",
+    "Salmos 7:8",
+    "Daniel 9:25"
+   ],
+   "fuente": [
+    "gm1992",
+    "collins2010",
+    "vermes2011"
+   ]
+  },
+  {
+   "id": "1qs",
+   "sigla": "1QS",
+   "n": "Regla de la Comunidad (Serej ha-Yájad)",
+   "fecha": "copia de c. 100–75 a.C.",
+   "lugar": "Cueva 1 (con copias en la cueva 4)",
+   "d": "El reglamento de la comunidad: once columnas casi completas.",
+   "contenido": [
+    "Cols. I–III: entrada en la alianza, bendiciones y maldiciones, renovación anual.",
+    "Cols. III–IV: el tratado de los dos espíritus: Dios puso en el hombre el espíritu de la verdad y el de la iniquidad hasta el tiempo de la visitación.",
+    "Cols. V–IX: organización (sacerdotes, consejo de doce y tres), ingreso por etapas, comidas comunes, castigos, la comunidad como templo que expía por la tierra; el retiro al desierto para «preparar el camino» (Isaías 40:3) entendido como estudio de la Ley; espera del profeta y de «los mesías de Aarón e Israel».",
+    "Cols. X–XI: himno del Maestro: calendario de alabanza y confesión de que la justicia del hombre viene solo de Dios."
+   ],
+   "cita": [
+    "Isaías 40:3",
+    "Deuteronomio 18:18",
+    "Números 24:17"
+   ],
+   "url": "https://dss.collections.imj.org.il/community",
+   "fuente": [
+    "gm1992",
+    "vdk2002",
+    "vermes2011"
+   ]
+  },
+  {
+   "id": "1qphab",
+   "sigla": "1QpHab",
+   "n": "Pésher de Habacuc",
+   "fecha": "segunda mitad del s. I a.C.",
+   "lugar": "Cueva 1",
+   "d": "Comentario verso a verso de Habacuc 1–2, en trece columnas. El comentario bíblico completo más antiguo que se conserva.",
+   "contenido": [
+    "Método: cita el verso, luego «su interpretación (pishró) se refiere a…» y lo aplica a la historia reciente del grupo.",
+    "Personajes: el Maestro de Justicia, «a quien Dios dio a conocer todos los misterios de las palabras de sus siervos los profetas»; el Sacerdote Impío que lo persiguió hasta su lugar de exilio en el Día de la Expiación; el Hombre de la Mentira; los kittim (los romanos), que sacrifican a sus estandartes.",
+    "Habacuc 2:4 se aplica a los que cumplen la Ley y son fieles al Maestro. El Nombre divino se escribe en letras paleohebreas."
+   ],
+   "cita": [
+    "Habacuc 2:4",
+    "Habacuc 1:5"
+   ],
+   "url": "https://dss.collections.imj.org.il/habakkuk",
+   "fuente": [
+    "gm1992",
+    "vdk2002"
+   ]
+  },
+  {
+   "id": "cd",
+   "sigla": "CD (4Q266–273)",
+   "n": "Documento de Damasco",
+   "fecha": "s. I a.C. (copias de Qumrán); copias medievales de El Cairo",
+   "lugar": "Cueva 4 y Genizá de El Cairo (1896)",
+   "d": "Exhortación histórica y código de leyes del «nuevo pacto en la tierra de Damasco».",
+   "contenido": [
+    "Exhortación: 390 años después del exilio Dios hizo brotar «una raíz»; tras veinte años de ceguera levantó al Maestro de Justicia. Historia de Israel leída como infidelidad y resto fiel.",
+    "Cita Amós 5:26-27 y 9:11 (la cabaña de David) y Números 24:17: la estrella es el Intérprete de la Ley, el cetro el Príncipe de la congregación.",
+    "Leyes: sábado, pureza, juramentos, matrimonio (contra la poligamia y el matrimonio con la sobrina), organización de los campamentos y del Inspector (mebaqqer)."
+   ],
+   "cita": [
+    "Números 24:17",
+    "Amós 9:11",
+    "Ezequiel 44:15"
+   ],
+   "fuente": [
+    "gm1992",
+    "vermes2011"
+   ]
+  },
+  {
+   "id": "1qm",
+   "sigla": "1QM",
+   "n": "Regla de la Guerra",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 1 (y 4Q491–496, 4Q285)",
+   "d": "Diecinueve columnas sobre la guerra final de los hijos de la luz contra los hijos de las tinieblas.",
+   "contenido": [
+    "Una guerra de cuarenta años contra los kittim y las naciones, con Dios y sus ángeles combatiendo con Israel.",
+    "Inscripciones de estandartes y trompetas, edades de los soldados, oraciones del Sumo Sacerdote antes y después de la batalla.",
+    "Col. XI cita Números 24:17 y recuerda a David contra Goliat: la victoria es de Dios, no de la fuerza humana. 4Q285 menciona al Príncipe de la congregación, «retoño de David» (Isaías 11:1)."
+   ],
+   "cita": [
+    "Números 24:17",
+    "Isaías 11:1",
+    "1 Samuel 17:45"
+   ],
+   "url": "https://dss.collections.imj.org.il/war",
+   "fuente": [
+    "gm1992",
+    "vermes2011"
+   ]
+  },
+  {
+   "id": "4q174",
+   "sigla": "4Q174 y 4Q175",
+   "n": "Florilegio y Testimonia",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 4",
+   "d": "Dos antologías de textos bíblicos leídos como promesas para los últimos días.",
+   "contenido": [
+    "Florilegio (4Q174): comenta 2 Samuel 7:10-14 (el «santuario de hombres», el renuevo de David con el Intérprete de la Ley), Salmos 1–2 y Daniel 12:10, y cita Amós 9:11.",
+    "Testimonia (4Q175): una sola hoja, del mismo escriba de 1QS, con cuatro citas seguidas: el profeta como Moisés (Deuteronomio 5:28-29 + 18:18-19), la estrella de Jacob (Números 24:15-17), la bendición de Leví (Deuteronomio 33:8-11) y la maldición de Jericó (Josué 6:26): profeta, rey, sacerdote y el enemigo."
+   ],
+   "cita": [
+    "2 Samuel 7:14",
+    "Amós 9:11",
+    "Deuteronomio 18:18",
+    "Números 24:17",
+    "Deuteronomio 33:8",
+    "Salmos 2:1"
+   ],
+   "fuente": [
+    "gm1992",
+    "collins2010"
+   ]
+  },
+  {
+   "id": "4q521",
+   "sigla": "4Q521",
+   "n": "Apocalipsis mesiánico",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 4",
+   "d": "Fragmentos de un himno escatológico.",
+   "contenido": [
+    "«Los cielos y la tierra escucharán a su Mesías», y nada se apartará de los mandamientos de los santos.",
+    "Dios hará lo que anuncian Isaías 61:1 y Salmo 146:7-8: honrará a los piadosos, liberará a los cautivos, abrirá los ojos de los ciegos, sanará a los heridos, dará vida a los muertos y anunciará buenas nuevas a los pobres.",
+    "La lista reaparece casi igual en Mateo 11:5 y Lucas 7:22."
+   ],
+   "cita": [
+    "Isaías 61:1",
+    "Salmos 146:7",
+    "Mateo 11:5"
+   ],
+   "fuente": [
+    "collins2010",
+    "gm1992"
+   ]
+  },
+  {
+   "id": "4q246",
+   "sigla": "4Q246",
+   "n": "Apócrifo de Daniel («Hijo de Dios»)",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 4",
+   "d": "Texto arameo de dos columnas, al estilo de Daniel.",
+   "contenido": [
+    "Alguien cae ante un rey e interpreta una visión: guerras, reyes de Asiria y Egipto, aflicción sobre la tierra.",
+    "De una figura se dice: «Hijo de Dios será llamado e Hijo del Altísimo lo llamarán»; luego «se levantará el pueblo de Dios», «su reino será un reino eterno y todos sus caminos verdad», y juzgará la tierra en justicia (eco de Daniel 7).",
+    "Se discute si el «Hijo de Dios» es el Mesías o un rey usurpador; los títulos coinciden con Lucas 1:32-35."
+   ],
+   "cita": [
+    "Lucas 1:32",
+    "Daniel 7:14"
+   ],
+   "fuente": [
+    "djd22",
+    "collins2010"
+   ]
+  },
+  {
+   "id": "4qmmt",
+   "sigla": "4QMMT (4Q394–399)",
+   "n": "Algunas de las obras de la Ley (Miqsat Maʿasé ha-Torá)",
+   "fecha": "s. II – I a.C.",
+   "lugar": "Cueva 4 (seis copias)",
+   "d": "Carta halájica de unas 130 líneas reconstruidas, dirigida a un dirigente de Israel.",
+   "contenido": [
+    "Calendario de 364 días con la lista de sábados y fiestas.",
+    "Unas veinte normas sobre pureza, sacrificios, ofrendas y matrimonios en que el grupo difiere del Templo de Jerusalén («nosotros nos hemos separado de la mayoría del pueblo»).",
+    "Epílogo: «te hemos escrito algunas de las obras de la Ley…»; si el destinatario las cumple, «te será contado por justicia» (Génesis 15:6; Salmo 106:31). Único paralelo antiguo de la expresión que usa Pablo."
+   ],
+   "cita": [
+    "Gálatas 2:16",
+    "Romanos 3:20",
+    "Génesis 15:6",
+    "Salmos 106:31"
+   ],
+   "fuente": [
+    "djd10",
+    "dunn1997"
+   ]
+  },
+  {
+   "id": "11q19",
+   "sigla": "11Q19",
+   "n": "Rollo del Templo",
+   "fecha": "finales del s. II – s. I a.C.",
+   "lugar": "Cueva 11",
+   "d": "El rollo más largo (8,15 m, 66 columnas): una Torá reescrita en la que Dios habla en primera persona.",
+   "contenido": [
+    "Planos del templo ideal con tres atrios concéntricos, y las normas de pureza de la ciudad del santuario.",
+    "Calendario de fiestas: a las de Levítico 23 y Números 28–29 añade las primicias del vino nuevo y del aceite nuevo, cada una cincuenta días después de la anterior, y la fiesta de la leña.",
+    "«Ley del rey» (ampliación de Deuteronomio 17): el rey no acumulará mujeres ni riquezas, y actuará con un consejo de doce príncipes, doce sacerdotes y doce levitas."
+   ],
+   "cita": [
+    "Levítico 23:1",
+    "Deuteronomio 17:14",
+    "Números 28:26"
+   ],
+   "url": "https://dss.collections.imj.org.il/temple",
+   "fuente": [
+    "yadin1983",
+    "gm1992"
+   ]
+  },
+  {
+   "id": "1qapgen",
+   "sigla": "1QapGen (1Q20)",
+   "n": "Génesis Apócrifo",
+   "fecha": "s. I a.C. – I d.C.",
+   "lugar": "Cueva 1",
+   "d": "Génesis 5–15 vuelto a contar en arameo, en primera persona, veintidós columnas conservadas.",
+   "contenido": [
+    "Lamec sospecha que Noé fue engendrado por un Vigilante; Enoc lo tranquiliza. Noé relata el diluvio y el reparto de la tierra entre sus hijos.",
+    "Abram en Egipto: el faraón toma a Sara (descripción de su belleza, única en la literatura antigua); Abram ora y el faraón es castigado.",
+    "Col. XXII: la guerra de los reyes y el encuentro con Melquisedec, rey de Salem, que saca pan y vino y bendice a Abram; Abram le da el diezmo de todo."
+   ],
+   "cita": [
+    "Génesis 14:18",
+    "Génesis 12:10",
+    "Génesis 6:1"
+   ],
+   "fuente": [
+    "fitzmyer2004",
+    "gm1992"
+   ]
+  },
+  {
+   "id": "1qisaa",
+   "sigla": "1QIsaᵃ",
+   "n": "Gran Rollo de Isaías",
+   "fecha": "c. 125 a.C.",
+   "lugar": "Cueva 1",
+   "d": "7,34 m y 54 columnas: los 66 capítulos de Isaías completos, mil años más antiguos que el Códice de Alepo.",
+   "contenido": [
+    "Texto del mismo tipo que el masorético, con ortografía «plena» (más vocales escritas) y rasgos de la pronunciación popular.",
+    "Miles de variantes pequeñas; entre las importantes: 53:11 «verá luz», 52:14 (lectura discutida), 7:14 «y llamará».",
+    "Divisiones en párrafos y marcas marginales que muestran cómo se leía el libro en el siglo II a.C. Se conserva en el Santuario del Libro, Museo de Israel."
+   ],
+   "cita": [
+    "Isaías 53:11",
+    "Isaías 7:14",
+    "Isaías 52:14",
+    "Isaías 40:3"
+   ],
+   "url": "https://dss.collections.imj.org.il/isaiah",
+   "fuente": [
+    "djd32",
+    "ulrich2010"
+   ]
+  },
+  {
+   "id": "11qpsa",
+   "sigla": "11QPsᵃ",
+   "n": "Gran Rollo de los Salmos",
+   "fecha": "s. I d.C.",
+   "lugar": "Cueva 11",
+   "d": "Veintiocho columnas con salmos del libro IV–V en otro orden, más composiciones ajenas al Salterio hebreo.",
+   "contenido": [
+    "Orden distinto de los salmos 101–150; el Salmo 145 con el verso de la nun y un estribillo por verso.",
+    "Añade el Salmo 151 (conocido por la Septuaginta), los Salmos 154 y 155 (conocidos por la Peshitta), una Plegaria por la liberación, el Apóstrofe a Sion y un pasaje de Eclesiástico 51.",
+    "«Composiciones de David»: nota en prosa que atribuye a David 4.050 composiciones, dichas «por profecía»."
+   ],
+   "cita": [
+    "Salmos 145:13",
+    "Salmos 150:1"
+   ],
+   "fuente": [
+    "djd4",
+    "flint1997"
+   ]
+  },
+  {
+   "id": "1qh",
+   "sigla": "1QHᵃ",
+   "n": "Himnos (Hodayot)",
+   "fecha": "s. I a.C.",
+   "lugar": "Cueva 1 (y 4Q427–432)",
+   "d": "Unos treinta himnos que empiezan «Te doy gracias, Señor» o «Bendito seas, Señor».",
+   "contenido": [
+    "Himnos del Maestro: persecución, traición de los amigos, Dios como refugio; el que habla se sabe canal de la revelación para la comunidad.",
+    "Himnos de la comunidad: el hombre es «criatura de barro amasada con agua», «edificio de pecado», y solo la justicia y la misericordia de Dios lo sostienen; conocimiento de Dios como don.",
+    "Es la fuente más rica de Qumrán sobre los atributos de Dios: su verdad, su misericordia, su juicio y su sabiduría creadora."
+   ],
+   "cita": [
+    "Salmos 51:5",
+    "Isaías 64:8",
+    "Jeremías 17:5"
+   ],
+   "fuente": [
+    "schuller2012",
+    "gm1992"
+   ]
+  },
+  {
+   "id": "4q400",
+   "sigla": "4Q400–407, 11Q17",
+   "n": "Cantos del Sacrificio Sabático",
+   "fecha": "s. I a.C.",
+   "lugar": "Cuevas 4 y 11 (y Masada)",
+   "d": "Trece cantos, uno para cada sábado del primer trimestre, sobre la liturgia de los ángeles en el templo celestial.",
+   "contenido": [
+    "Llamadas a los «dioses» (los ángeles-sacerdotes) a alabar al Rey de la gloria; descripción de los siete santuarios y los siete sumos sacerdotes celestiales.",
+    "Cantos 11–13: el carro-trono (merkabá) de Ezequiel 1 y 10, los querubines que bendicen, las vestiduras de los sacerdotes del cielo.",
+    "Muestra que la comunidad se sentía unida al culto de los ángeles, idea que resuena en Hebreos 12:22-24."
+   ],
+   "cita": [
+    "Ezequiel 1:26",
+    "Isaías 6:3",
+    "Hebreos 12:22"
+   ],
+   "fuente": [
+    "newsom1985",
+    "gm1992"
+   ]
+  }
+ ],
+ "generos": [
+  {
+   "id": "reglas",
+   "n": "Reglas y organización"
+  },
+  {
+   "id": "halaja",
+   "n": "Textos legales (halajá) y calendarios"
+  },
+  {
+   "id": "pesher",
+   "n": "Comentarios bíblicos (pesharim) y antologías"
+  },
+  {
+   "id": "reescrito",
+   "n": "Biblia reescrita y textos parabíblicos"
+  },
+  {
+   "id": "apocrifo",
+   "n": "Apócrifos y pseudoepígrafos (ya conocidos)"
+  },
+  {
+   "id": "poesia",
+   "n": "Himnos, oraciones y liturgia"
+  },
+  {
+   "id": "sabiduria",
+   "n": "Textos sapienciales"
+  },
+  {
+   "id": "escato",
+   "n": "Textos escatológicos y apocalípticos"
+  },
+  {
+   "id": "arameo",
+   "n": "Textos arameos"
+  },
+  {
+   "id": "varios",
+   "n": "Documentos, cartas y misceláneos"
+  },
+  {
+   "id": "judea",
+   "n": "Otros sitios del desierto de Judea"
+  }
+ ],
+ "catalogo": [
+  {
+   "s": "1QS",
+   "n": "Regla de la Comunidad",
+   "g": "reglas",
+   "d": "Reglamento del yájad: alianza, dos espíritus, organización, castigos, himno final. Copias 4Q255–264, 5Q11.",
+   "doc": "1qs"
+  },
+  {
+   "s": "1QSa (1Q28a)",
+   "n": "Regla de la Congregación",
+   "g": "reglas",
+   "d": "Apéndice de 1QS: la congregación «en los últimos días», edades de servicio, banquete presidido por el sacerdote y el Mesías de Israel."
+  },
+  {
+   "s": "1QSb (1Q28b)",
+   "n": "Bendiciones",
+   "g": "reglas",
+   "d": "Bendiciones para los fieles, el Sumo Sacerdote, los sacerdotes y el Príncipe de la congregación (con Isaías 11)."
+  },
+  {
+   "s": "CD, 4Q266–273, 5Q12, 6Q15",
+   "n": "Documento de Damasco",
+   "g": "reglas",
+   "d": "Exhortación histórica y leyes de los «campamentos»; el Inspector; mesías de Aarón e Israel.",
+   "doc": "cd"
+  },
+  {
+   "s": "1QM, 4Q491–496",
+   "n": "Regla de la Guerra",
+   "g": "reglas",
+   "d": "Guerra final de los hijos de la luz contra los hijos de las tinieblas.",
+   "doc": "1qm"
+  },
+  {
+   "s": "4Q285, 11Q14",
+   "n": "Regla de la Guerra (Sefer ha-Miljamá)",
+   "g": "reglas",
+   "d": "Fragmentos del final de la guerra: el Príncipe de la congregación, retoño de David, y la bendición de la tierra.",
+   "doc": "1qm"
+  },
+  {
+   "s": "4Q265",
+   "n": "Regla mixta (Serej Damasco)",
+   "g": "reglas",
+   "d": "Combina normas de la Regla de la Comunidad y del Documento de Damasco; incluye Edén como santuario."
+  },
+  {
+   "s": "4Q275, 4Q279",
+   "n": "Ceremonia comunitaria; Cuatro lotes",
+   "g": "reglas",
+   "d": "Fragmentos de ceremonias de renovación y de reparto de rangos."
+  },
+  {
+   "s": "4Q477",
+   "n": "Reprensiones del Inspector",
+   "g": "reglas",
+   "d": "Lista de miembros reprendidos por faltas concretas (ira, soberbia): el único registro disciplinario con nombres propios."
+  },
+  {
+   "s": "4Q394–399",
+   "n": "4QMMT, Algunas de las obras de la Ley",
+   "g": "halaja",
+   "d": "Carta halájica con calendario y ~20 normas; epílogo sobre «obras de la Ley».",
+   "doc": "4qmmt"
+  },
+  {
+   "s": "11Q19, 11Q20, 4Q524",
+   "n": "Rollo del Templo",
+   "g": "halaja",
+   "d": "Torá reescrita en primera persona divina: templo, fiestas, pureza, ley del rey.",
+   "doc": "11q19"
+  },
+  {
+   "s": "4Q159, 4Q513–514",
+   "n": "Ordenanzas",
+   "g": "halaja",
+   "d": "Leyes sobre el medio siclo, espigueo, juicios y pureza."
+  },
+  {
+   "s": "4Q251",
+   "n": "Halajá A",
+   "g": "halaja",
+   "d": "Normas sobre sábado, primicias, incesto y animales."
+  },
+  {
+   "s": "4Q274–278, 4Q284",
+   "n": "Purificación (Tohorot)",
+   "g": "halaja",
+   "d": "Reglas de pureza ritual: flujos, lepra, cosecha, contacto con impuros."
+  },
+  {
+   "s": "4Q394 1–2, 4Q320–330, 4Q337",
+   "n": "Calendarios y Mishmarot",
+   "g": "halaja",
+   "d": "Calendario de 364 días, turnos sacerdotales (mishmarot) sincronizados con años y fiestas."
+  },
+  {
+   "s": "4Q317, 4Q318",
+   "n": "Fases de la luna; Zodíaco y brontologion",
+   "g": "halaja",
+   "d": "Observación de la luna día a día; signos del zodíaco y presagios por el trueno."
+  },
+  {
+   "s": "4Q252–254",
+   "n": "Comentarios de Génesis",
+   "g": "pesher",
+   "d": "Cronología del diluvio por el calendario de 364 días; bendición de Judá (Génesis 49:10) leída del Mesías de justicia."
+  },
+  {
+   "s": "1QpHab",
+   "n": "Pésher de Habacuc",
+   "g": "pesher",
+   "d": "Comentario completo de Habacuc 1–2: Maestro de Justicia, Sacerdote Impío, kittim.",
+   "doc": "1qphab"
+  },
+  {
+   "s": "4Q161–165, 3Q4",
+   "n": "Pesharim de Isaías",
+   "g": "pesher",
+   "d": "Comentarios de Isaías 5, 10–11, 30, 54: el renuevo de David, los kittim, los «buscadores de cosas fáciles»."
+  },
+  {
+   "s": "4Q166–167",
+   "n": "Pésher de Oseas",
+   "g": "pesher",
+   "d": "Israel infiel y el «león furioso» que cuelga vivos a los hombres (Alejandro Janeo)."
+  },
+  {
+   "s": "4Q169",
+   "n": "Pésher de Nahúm",
+   "g": "pesher",
+   "d": "Único pésher con nombres históricos: Demetrio y Antíoco; fariseos («Efraín») y saduceos («Manasés»)."
+  },
+  {
+   "s": "4Q171, 4Q173, 1Q16",
+   "n": "Pesharim de los Salmos",
+   "g": "pesher",
+   "d": "Salmo 37 leído de la comunidad de los pobres, el Maestro de Justicia y el Sacerdote Impío."
+  },
+  {
+   "s": "1Q14, 1Q15, 4Q170, 5Q10",
+   "n": "Pesharim de Miqueas, Sofonías, Malaquías",
+   "g": "pesher",
+   "d": "Fragmentos pequeños de comentarios a los Doce."
+  },
+  {
+   "s": "4Q174",
+   "n": "Florilegio (Midrash escatológico)",
+   "g": "pesher",
+   "d": "2 Samuel 7, Salmos 1–2, Amós 9:11, Daniel 12.",
+   "doc": "4q174"
+  },
+  {
+   "s": "4Q175",
+   "n": "Testimonia",
+   "g": "pesher",
+   "d": "Profeta, rey, sacerdote y maldición de Jericó: cuatro citas seguidas.",
+   "doc": "4q174"
+  },
+  {
+   "s": "4Q176",
+   "n": "Tanjumim (Consolaciones)",
+   "g": "pesher",
+   "d": "Antología de Isaías 40–55 y otros textos de consuelo."
+  },
+  {
+   "s": "4Q177, 4Q182",
+   "n": "Catena A y B",
+   "g": "pesher",
+   "d": "Cadenas de citas de los Salmos e Isaías aplicadas a los últimos días."
+  },
+  {
+   "s": "11Q13",
+   "n": "11QMelquisedec",
+   "g": "pesher",
+   "d": "Jubileo final, Melquisedec celestial, Isaías 52:7 y 61.",
+   "doc": "11q13"
+  },
+  {
+   "s": "4Q180–181",
+   "n": "Edades de la creación",
+   "g": "pesher",
+   "d": "Historia dividida en períodos; los Vigilantes y Azazel."
+  },
+  {
+   "s": "1Q20 (1QapGen)",
+   "n": "Génesis Apócrifo",
+   "g": "reescrito",
+   "d": "Génesis 5–15 en arameo: Noé, Abram, Melquisedec.",
+   "doc": "1qapgen"
+  },
+  {
+   "s": "4Q158, 4Q364–367",
+   "n": "Pentateuco reelaborado (Reworked Pentateuch)",
+   "g": "reescrito",
+   "d": "Pentateuco con añadidos (p. ej. el cántico de Miriam ampliado) y reordenamientos."
+  },
+  {
+   "s": "4Q225–227",
+   "n": "Pseudo-Jubileos",
+   "g": "reescrito",
+   "d": "El sacrificio de Isaac con Mastema acusando, al estilo de Jubileos."
+  },
+  {
+   "s": "4Q422",
+   "n": "Paráfrasis de Génesis y Éxodo",
+   "g": "reescrito",
+   "d": "Creación, caída, diluvio y plagas en forma poética."
+  },
+  {
+   "s": "4Q368–377, 1Q22, 1Q29",
+   "n": "Apócrifos de Moisés y Pentateuco apócrifo",
+   "g": "reescrito",
+   "d": "Discursos de Moisés, palabras de las luminarias, ley del jubileo."
+  },
+  {
+   "s": "4Q378–379",
+   "n": "Apócrifo de Josué (Salmos de Josué)",
+   "g": "reescrito",
+   "d": "Discursos y oraciones de Josué; la maldición de Jericó citada en 4Q175."
+  },
+  {
+   "s": "4Q160, 4Q382",
+   "n": "Visión de Samuel; Parafraseo de Reyes",
+   "g": "reescrito",
+   "d": "Samuel, Elías y Eliseo reelaborados."
+  },
+  {
+   "s": "4Q385–390",
+   "n": "Pseudo-Ezequiel, Pseudo-Moisés, Apócrifo de Jeremías",
+   "g": "reescrito",
+   "d": "Huesos secos como resurrección; historia futura de Israel en jubileos."
+  },
+  {
+   "s": "4Q380–381",
+   "n": "Salmos no canónicos A y B",
+   "g": "reescrito",
+   "d": "Salmos atribuidos a reyes de Judá (Manasés) y a Abdías."
+  },
+  {
+   "s": "4Q522",
+   "n": "Profecía de Josué / Salmo 122",
+   "g": "reescrito",
+   "d": "Lista de lugares y el futuro de Jerusalén."
+  },
+  {
+   "s": "11Q11",
+   "n": "Salmos apócrifos (exorcismos)",
+   "g": "reescrito",
+   "d": "Salmos contra demonios, atribuidos a David y Salomón, con el Salmo 91."
+  },
+  {
+   "s": "4Q201–212",
+   "n": "1 Enoc (arameo)",
+   "g": "apocrifo",
+   "d": "Libro de los Vigilantes, Astronómico, Sueños, Epístola; falta el libro de las Parábolas."
+  },
+  {
+   "s": "4Q530–533, 1Q23–24, 2Q26, 6Q8",
+   "n": "Libro de los Gigantes",
+   "g": "apocrifo",
+   "d": "Hijos de los Vigilantes; sueños de los gigantes; Enoc como intérprete."
+  },
+  {
+   "s": "1Q17–18, 2Q19–20, 3Q5, 4Q216–224, 11Q12",
+   "n": "Jubileos",
+   "g": "apocrifo",
+   "d": "Historia de Génesis–Éxodo en jubileos de 49 años; calendario solar; unas 15 copias."
+  },
+  {
+   "s": "4Q196–200",
+   "n": "Tobías (arameo y hebreo)",
+   "g": "apocrifo",
+   "d": "Cinco copias del libro de Tobías; confirma el original semítico."
+  },
+  {
+   "s": "2Q18, 11QPsᵃ col. XXI–XXII",
+   "n": "Eclesiástico (Ben Sirá)",
+   "g": "apocrifo",
+   "d": "Fragmentos hebreos del Eclesiástico; también en Masada."
+  },
+  {
+   "s": "4Q213–214, 1Q21",
+   "n": "Leví arameo",
+   "g": "apocrifo",
+   "d": "Fuente del Testamento de Leví: visión, sacerdocio, sabiduría."
+  },
+  {
+   "s": "4Q215",
+   "n": "Testamento de Neftalí",
+   "g": "apocrifo",
+   "d": "Genealogía de Bilhá; pariente de los Testamentos de los Doce Patriarcas."
+  },
+  {
+   "s": "4Q537–541, 4Q542, 4Q543–549",
+   "n": "Testamentos de Jacob, Judá, José; Qahat; Visiones de Amram",
+   "g": "apocrifo",
+   "d": "Testamentos sacerdotales arameos; Amram ve a los dos príncipes, de la luz y de las tinieblas (Melki-reshaʿ)."
+  },
+  {
+   "s": "4Q242",
+   "n": "Oración de Nabonido",
+   "g": "apocrifo",
+   "d": "El rey babilonio sanado por un judío exorcista tras siete años; trasfondo de Daniel 4."
+  },
+  {
+   "s": "4Q243–245",
+   "n": "Pseudo-Daniel",
+   "g": "apocrifo",
+   "d": "Historia de Israel y lista de sumos sacerdotes y reyes."
+  },
+  {
+   "s": "4Q246",
+   "n": "Apócrifo de Daniel (Hijo de Dios)",
+   "g": "apocrifo",
+   "d": "«Hijo de Dios, Hijo del Altísimo», reino eterno.",
+   "doc": "4q246"
+  },
+  {
+   "s": "4Q550",
+   "n": "Proto-Ester (Cuentos de la corte persa)",
+   "g": "apocrifo",
+   "d": "Relatos arameos de cortesanos judíos en Persia."
+  },
+  {
+   "s": "4Q552–553",
+   "n": "Cuatro reinos",
+   "g": "apocrifo",
+   "d": "Visión de cuatro árboles que representan imperios."
+  },
+  {
+   "s": "4Q554–555, 5Q15, 1Q32, 2Q24, 11Q18",
+   "n": "Nueva Jerusalén",
+   "g": "apocrifo",
+   "d": "Visión aramea de la ciudad y el templo futuros, medidos como en Ezequiel 40–48."
+  },
+  {
+   "s": "1QHᵃ, 1Q35, 4Q427–432",
+   "n": "Himnos (Hodayot)",
+   "g": "poesia",
+   "d": "«Te doy gracias, Señor»: himnos del Maestro y de la comunidad.",
+   "doc": "1qh"
+  },
+  {
+   "s": "4Q400–407, 11Q17, Mas1k",
+   "n": "Cantos del Sacrificio Sabático",
+   "g": "poesia",
+   "d": "Liturgia angélica de trece sábados; la merkabá.",
+   "doc": "4q400"
+  },
+  {
+   "s": "4Q504–506",
+   "n": "Palabras de las Luminarias",
+   "g": "poesia",
+   "d": "Oraciones para cada día de la semana, repasando la historia de Israel; sábado de alabanza."
+  },
+  {
+   "s": "4Q507–509, 1Q34",
+   "n": "Oraciones de las fiestas",
+   "g": "poesia",
+   "d": "Oraciones para Año Nuevo, Expiación y otras fiestas."
+  },
+  {
+   "s": "4Q503",
+   "n": "Bendiciones diarias",
+   "g": "poesia",
+   "d": "Bendiciones del amanecer y el atardecer día a día del mes."
+  },
+  {
+   "s": "4Q286–290",
+   "n": "Berajot (Bendiciones y maldiciones)",
+   "g": "poesia",
+   "d": "Liturgia de la renovación de la alianza; maldiciones a Belial."
+  },
+  {
+   "s": "4Q510–511",
+   "n": "Cantos del Sabio (Shirot ʿOlat)",
+   "g": "poesia",
+   "d": "Cantos para espantar a los espíritus malignos; el Maskil."
+  },
+  {
+   "s": "4Q434–438",
+   "n": "Barki Nafshi («Bendice, alma mía»)",
+   "g": "poesia",
+   "d": "Himnos de acción de gracias por la misericordia de Dios con los pobres."
+  },
+  {
+   "s": "4Q448",
+   "n": "Himno al rey Jonatán",
+   "g": "poesia",
+   "d": "Oración por el rey Jonatán (Alejandro Janeo) y su reino: inusual en Qumrán."
+  },
+  {
+   "s": "4Q408, 4Q392–393",
+   "n": "Obras de Dios; Confesión comunitaria",
+   "g": "poesia",
+   "d": "Alabanza de la creación; confesión de pecados del pueblo."
+  },
+  {
+   "s": "4Q499–502",
+   "n": "Ritual de matrimonio (?) y oraciones",
+   "g": "poesia",
+   "d": "Fragmentos litúrgicos; 4Q502 bendice a ancianos y mujeres."
+  },
+  {
+   "s": "4Q444, 4Q560, 8Q5, 11Q11",
+   "n": "Exorcismos y encantamientos",
+   "g": "poesia",
+   "d": "Fórmulas contra demonios, en hebreo y arameo."
+  },
+  {
+   "s": "1Q26, 4Q415–418, 4Q423",
+   "n": "Instrucción (Musar le-Mevin)",
+   "g": "sabiduria",
+   "d": "El texto sapiencial más largo: «el misterio de la existencia» (raz nihyé), pobreza, matrimonio, retribución."
+  },
+  {
+   "s": "4Q184",
+   "n": "Las artimañas de la mujer malvada",
+   "g": "sabiduria",
+   "d": "Poema sobre la seducción de la necedad, al estilo de Proverbios 7."
+  },
+  {
+   "s": "4Q185",
+   "n": "Exhortación sapiencial",
+   "g": "sabiduria",
+   "d": "Llamado a buscar la sabiduría que Dios dio a Israel."
+  },
+  {
+   "s": "4Q420–421",
+   "n": "Caminos de justicia",
+   "g": "sabiduria",
+   "d": "El justo paciente y prudente en el hablar."
+  },
+  {
+   "s": "4Q424",
+   "n": "Texto sapiencial",
+   "g": "sabiduria",
+   "d": "Con quién no asociarse: el necio, el avaro, el perezoso."
+  },
+  {
+   "s": "4Q525",
+   "n": "Bienaventuranzas",
+   "g": "sabiduria",
+   "d": "Serie de «dichoso el que…» sobre la sabiduría y la Ley; paralelo formal de Mateo 5."
+  },
+  {
+   "s": "4Q298",
+   "n": "Palabras del Maskil a los hijos del alba",
+   "g": "sabiduria",
+   "d": "Exhortación en escritura críptica A."
+  },
+  {
+   "s": "4Q299–301, 1Q27",
+   "n": "Misterios",
+   "g": "sabiduria",
+   "d": "Los misterios de Dios y el fin de la maldad; sabiduría escatológica."
+  },
+  {
+   "s": "4Q521",
+   "n": "Apocalipsis mesiánico",
+   "g": "escato",
+   "d": "Señales de los días del Mesías.",
+   "doc": "4q521"
+  },
+  {
+   "s": "4Q491c",
+   "n": "Himno de autoglorificación",
+   "g": "escato",
+   "d": "Un hablante se sienta entre los dioses en el cielo: «¿quién es como yo entre los seres divinos?»."
+  },
+  {
+   "s": "4Q471b, 4Q427 7",
+   "n": "Himno de autoglorificación (copias)",
+   "g": "escato",
+   "d": "Mismo himno en otros manuscritos de los Hodayot."
+  },
+  {
+   "s": "4Q558",
+   "n": "Visión (Elías)",
+   "g": "escato",
+   "d": "Fragmento arameo que menciona el envío de Elías (Malaquías 3:23)."
+  },
+  {
+   "s": "4Q534–536",
+   "n": "Nacimiento de Noé (Elegido de Dios)",
+   "g": "escato",
+   "d": "Horóscopo de un niño con marcas en el cuerpo, «el elegido de Dios»; Noé o un mesías."
+  },
+  {
+   "s": "4Q186, 4Q561",
+   "n": "Horóscopos (fisiognomía)",
+   "g": "escato",
+   "d": "Carácter y porción de luz y tinieblas de una persona según su cuerpo y su signo."
+  },
+  {
+   "s": "4Q471, 4Q471a",
+   "n": "Textos polémicos",
+   "g": "escato",
+   "d": "Fragmentos contra adversarios."
+  },
+  {
+   "s": "4Q462, 4Q463",
+   "n": "Narración C; Narración D",
+   "g": "escato",
+   "d": "Historia de Israel y tiempo de tinieblas que pasa."
+  },
+  {
+   "s": "4Q201–212, 4Q530–533",
+   "n": "Enoc y Gigantes",
+   "g": "arameo",
+   "d": "Ver apócrifos."
+  },
+  {
+   "s": "4Q196–199, 1Q20, 4Q213–214, 4Q242–246, 4Q529–569",
+   "n": "Literatura aramea",
+   "g": "arameo",
+   "d": "Tobías, Génesis Apócrifo, Leví, Nabonido, Pseudo-Daniel, Hijo de Dios, Nueva Jerusalén, Visiones de Amram, Palabras de Miguel (4Q529), Proto-Ester, Testamento de Judá, textos mágicos."
+  },
+  {
+   "s": "4Q156–157, 11Q10",
+   "n": "Targumim de Levítico y Job",
+   "g": "arameo",
+   "d": "Las traducciones arameas más antiguas conocidas; 11QtgJob casi completo."
+  },
+  {
+   "s": "3Q15",
+   "n": "Rollo de Cobre",
+   "g": "varios",
+   "d": "Lista de 64 escondites de tesoros grabada en cobre; único en su material y lenguaje (hebreo misnaico)."
+  },
+  {
+   "s": "4Q339, 4Q340",
+   "n": "Lista de falsos profetas; lista de netinim",
+   "g": "varios",
+   "d": "Listas breves: Balaam, Ananías, el profeta de Gabaón…"
+  },
+  {
+   "s": "4Q341",
+   "n": "Ejercicio de escriba",
+   "g": "varios",
+   "d": "Lista de nombres y letras del alfabeto."
+  },
+  {
+   "s": "4Q342–360, KhQ",
+   "n": "Documentos económicos y ostraca",
+   "g": "varios",
+   "d": "Deudas, cuentas, un acta de donación de bienes a la comunidad (ostracon de Qumrán, KhQ1)."
+  },
+  {
+   "s": "4Q249, 4Q250, 4Q298, 4Q324d",
+   "n": "Textos crípticos",
+   "g": "varios",
+   "d": "Escritura secreta (críptica A, B, C): midrash de Moisés, calendarios."
+  },
+  {
+   "s": "4Q482–520, 1Q41–70, 2Q33, 3Q14, 5Q16–25, 6Q22–31",
+   "n": "Fragmentos no identificados",
+   "g": "varios",
+   "d": "Centenares de fragmentos pequeños sin identificar."
+  },
+  {
+   "s": "Mur 1–173",
+   "n": "Wadi Murabbaʿat",
+   "g": "judea",
+   "d": "Textos bíblicos (Doce Profetas casi completo), contratos y cartas de Bar Kojbá (132–135 d.C.)."
+  },
+  {
+   "s": "5/6Ḥev, 8Ḥev",
+   "n": "Naḥal Ḥever (Cueva de las Cartas, Cueva del Horror)",
+   "g": "judea",
+   "d": "Archivo de Babata (papiros legales), cartas de Bar Kojbá, rollo griego de los Doce Profetas (8ḤevXIIgr) y Salmos (5/6ḤevPs)."
+  },
+  {
+   "s": "Mas1a–1o",
+   "n": "Masada",
+   "g": "judea",
+   "d": "Levítico, Deuteronomio, Ezequiel, Salmos, Eclesiástico, Cantos del Sacrificio Sabático, Jubileos; antes del 73 d.C."
+  },
+  {
+   "s": "Sdeir, Se, Mird",
+   "n": "Wadi Sdeir, Naḥal Ṣeʾelim, Khirbet Mird",
+   "g": "judea",
+   "d": "Génesis, Números, filacterias; en Mird textos cristianos posteriores (siríaco, griego, árabe)."
+  },
+  {
+   "s": "XQ, XḤev/Se",
+   "n": "Procedencia desconocida",
+   "g": "judea",
+   "d": "Filacterias y fragmentos comprados a beduinos sin lugar seguro."
+  }
+ ],
+ "biblicos": {
+  "1": {
+   "n": "Génesis",
+   "copias": "19–20",
+   "nota": ""
+  },
+  "2": {
+   "n": "Éxodo",
+   "copias": "17",
+   "nota": ""
+  },
+  "3": {
+   "n": "Levítico",
+   "copias": "13–14",
+   "nota": "También en Masada y en paleohebreo (11QpaleoLev)."
+  },
+  "4": {
+   "n": "Números",
+   "copias": "8",
+   "nota": ""
+  },
+  "5": {
+   "n": "Deuteronomio",
+   "copias": "30–32",
+   "nota": "El libro con más copias junto a Salmos e Isaías; muchas en filacterias."
+  },
+  "6": {
+   "n": "Josué",
+   "copias": "2",
+   "nota": ""
+  },
+  "7": {
+   "n": "Jueces",
+   "copias": "3",
+   "nota": ""
+  },
+  "8": {
+   "n": "Rut",
+   "copias": "4",
+   "nota": ""
+  },
+  "9": {
+   "n": "1 Samuel",
+   "copias": "4",
+   "nota": "4QSamᵃ, con lecturas cercanas a la Septuaginta y el párrafo de Nahas."
+  },
+  "10": {
+   "n": "2 Samuel",
+   "copias": "4",
+   "nota": "Mismos rollos que 1 Samuel."
+  },
+  "11": {
+   "n": "1 Reyes",
+   "copias": "3",
+   "nota": ""
+  },
+  "12": {
+   "n": "2 Reyes",
+   "copias": "3",
+   "nota": ""
+  },
+  "13": {
+   "n": "1 Crónicas",
+   "copias": "1",
+   "nota": "Un solo fragmento (4Q118)."
+  },
+  "14": {
+   "n": "2 Crónicas",
+   "copias": "1",
+   "nota": "Un solo fragmento (4Q118)."
+  },
+  "15": {
+   "n": "Esdras",
+   "copias": "1",
+   "nota": "4QEsdras."
+  },
+  "16": {
+   "n": "Nehemías",
+   "copias": "0–1",
+   "nota": "Un fragmento publicado en 2012 de procedencia dudosa."
+  },
+  "17": {
+   "n": "Ester",
+   "copias": "0",
+   "nota": "Es el único libro de la Biblia hebrea ausente en Qumrán (quizá por Purim fuera del calendario, o por azar)."
+  },
+  "18": {
+   "n": "Job",
+   "copias": "4",
+   "nota": "Incluye un targum arameo (11QtgJob) y copias en paleohebreo."
+  },
+  "19": {
+   "n": "Salmos",
+   "copias": "36–40",
+   "nota": "El libro más copiado; 11QPsᵃ con orden distinto y salmos añadidos."
+  },
+  "20": {
+   "n": "Proverbios",
+   "copias": "2",
+   "nota": ""
+  },
+  "21": {
+   "n": "Eclesiastés",
+   "copias": "2",
+   "nota": "4QQohᵃ, s. II a.C."
+  },
+  "22": {
+   "n": "Cantares",
+   "copias": "4",
+   "nota": "Copias abreviadas que omiten pasajes."
+  },
+  "23": {
+   "n": "Isaías",
+   "copias": "21–22",
+   "nota": "1QIsaᵃ completo y 1QIsaᵇ casi completo."
+  },
+  "24": {
+   "n": "Jeremías",
+   "copias": "6",
+   "nota": "Dos ediciones: corta (4QJerᵇ,ᵈ, como LXX) y larga (TM)."
+  },
+  "25": {
+   "n": "Lamentaciones",
+   "copias": "4",
+   "nota": ""
+  },
+  "26": {
+   "n": "Ezequiel",
+   "copias": "6–7",
+   "nota": "También en Masada."
+  },
+  "27": {
+   "n": "Daniel",
+   "copias": "8",
+   "nota": "4QDanᶜ hacia 125 a.C."
+  },
+  "28": {
+   "n": "Oseas",
+   "copias": "3",
+   "nota": ""
+  },
+  "29": {
+   "n": "Joel",
+   "copias": "3",
+   "nota": ""
+  },
+  "30": {
+   "n": "Amós",
+   "copias": "3",
+   "nota": ""
+  },
+  "31": {
+   "n": "Abdías",
+   "copias": "2",
+   "nota": ""
+  },
+  "32": {
+   "n": "Jonás",
+   "copias": "5",
+   "nota": ""
+  },
+  "33": {
+   "n": "Miqueas",
+   "copias": "4",
+   "nota": ""
+  },
+  "34": {
+   "n": "Nahúm",
+   "copias": "2",
+   "nota": ""
+  },
+  "35": {
+   "n": "Habacuc",
+   "copias": "2",
+   "nota": "Más el Pésher (1QpHab) con el texto de Habacuc 1–2."
+  },
+  "36": {
+   "n": "Sofonías",
+   "copias": "4",
+   "nota": ""
+  },
+  "37": {
+   "n": "Hageo",
+   "copias": "2",
+   "nota": ""
+  },
+  "38": {
+   "n": "Zacarías",
+   "copias": "5",
+   "nota": ""
+  },
+  "39": {
+   "n": "Malaquías",
+   "copias": "2",
+   "nota": "Los Doce Profetas se copiaban en un solo rollo (4QXII, Mur 88, 8ḤevXIIgr)."
+  }
+ },
+ "biblicos_nota": "Número aproximado de manuscritos de cada libro hallados en Qumrán (y otros sitios del desierto de Judea), según Tov (2012) y Ulrich (2010). Los libros del Nuevo Testamento no aparecen en Qumrán: la identificación de 7Q5 con Marcos 6:52-53 no se sostiene."
+}
