@@ -490,6 +490,9 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .ms p{margin:0;font-size:.9rem;color:var(--muted)}
 .ms .ibtn{justify-self:start;text-decoration:none}
 .cmp-ms .ms{background:var(--bg)}
+.ms .ms-nota{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+.ms .ms-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.88rem;text-decoration:none;width:max-content}
+.ms .ms-go::after{content:"›"}
 .ctx .ibtn{margin-top:10px;text-decoration:none}
 details.fuentes{font-size:.85rem;color:var(--muted)}
 details.fuentes summary{cursor:pointer;font-weight:700}
@@ -1081,7 +1084,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </article>
     <section class="cmp-par cmp-ms" id="cmp-ms" hidden aria-labelledby="cmp-ms-t">
       <h3 id="cmp-ms-t">Manuscritos antiguos (imágenes)</h3>
-      <p class="sub">Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en una pestaña nueva; busca el pasaje dentro del visor.</p>
+      <p class="sub">Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en un visor dentro de la app; busca el pasaje dentro del visor.</p>
       <div class="ms-list" id="cmp-ms-list"></div>
     </section>
     <section class="cmp-par" id="cmp-par" hidden aria-labelledby="cmp-par-t">
@@ -1297,17 +1300,30 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function manuscritos(r){
     return (esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return t.url && (!t.libro || t.libro===r.libro); });
   }
+  // Páginas del Códice Vaticano (digi.vatlib.it) donde empieza cada libro (índice de la Biblioteca Vaticana)
+  var VAT_PAG={1:"0005",2:"0051",3:"0103",4:"0142",5:"0195",6:"0242",7:"0275",8:"0308",9:"0313",10:"0358",11:"0399",12:"0446",13:"0488",14:"0526",15:"0598",16:"0598",17:"0897",18:"0773",19:"0629",20:"0718",21:"0754",22:"0767",23:"1006",24:"1068",25:"1137",26:"1147",27:"1210",28:"0949",29:"0972",30:"0958",31:"0976",32:"0977",33:"0966",34:"0980",35:"0982",36:"0985",37:"0988",38:"0991",39:"1003",40:"1239",41:"1281",42:"1308",43:"1353",44:"1386",45:"1449",46:"1465",47:"1481",48:"1492",49:"1497",50:"1503",51:"1506",52:"1510",53:"1514",58:"1516",59:"1430",60:"1434",61:"1438",62:"1441",63:"1446",64:"1446",65:"1447",66:"1527"};
+  function urlMs(t, r){
+    var nl=r ? libroNr(r) : 0;
+    if(/digi\.vatlib\.it/.test(t.url)){
+      if(nl>=54 && nl<=57) return {url:null, nota:"El Códice Vaticano no conserva este libro (faltan las cartas pastorales y Filemón)."};
+      if(nl===66) return {url:t.url+"/1527", nota:"El Apocalipsis del Vaticano es un suplemento posterior (siglo XV)."};
+      if(VAT_PAG[nl]) return {url:t.url+"/"+VAT_PAG[nl], nota:"Abre en la primera página de "+(r.libro||"este libro")+"; avanza con las flechas del visor."};
+    }
+    return {url:t.url, nota:null};
+  }
   function tarjetasMs(r, cont){
     manuscritos(r).forEach(function(t){
+      var u=urlMs(t, r);
       var c=el("div","ms"); c.append(el("b",null,t.n), el("p",null,t.dm||t.d));
-
+      if(u.nota) c.append(el("p","ms-nota",u.nota));
+      if(u.url){ var a=el("a","ms-go",t.lt||"Ver el manuscrito"); a.href=u.url; a.target="_blank"; a.rel="noopener"; c.append(a); }
       cont.append(c);
     });
   }
   function verManuscritos(r, ref){
     var b=$("ms-b"); b.textContent=""; b.scrollTop=0;
     $("ms-ref").textContent=ref||"";
-    b.append(el("p","ms-int","Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en una pestaña nueva y necesitan conexión; busca el pasaje dentro del visor."));
+    b.append(el("p","ms-int","Fotografías de los manuscritos en los visores de cada biblioteca o museo. Se abren en un visor dentro de la app y necesitan conexión; busca el pasaje dentro del visor."));
     var l=el("div","ms-list"); tarjetasMs(r, l); b.append(l);
     $("dlg-ms").showModal();
   }
