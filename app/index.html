@@ -910,6 +910,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     <div class="seg" id="p-seg" role="group" aria-label="Idioma del texto">
       <button type="button" data-v="es" aria-pressed="true">Español</button>
       <button type="button" data-v="or" aria-pressed="false" id="p-seg-or">Original</button>
+      <button type="button" data-v="il" aria-pressed="false" title="Palabra por palabra">Interlineal</button>
+      <button type="button" data-v="ctx" aria-pressed="false" title="El capítulo alrededor del versículo">Contexto</button>
       <button type="button" class="seg-strong" id="p-seg-strong" aria-pressed="false" title="Mostrar el número Strong en cada palabra">Nº Strong</button>
     </div>
     <article class="p-texto" id="p-texto" aria-live="polite"></article>
@@ -2071,7 +2073,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   verInicio=function(){ verPantalla("inicio"); document.title="Lector · Conociendo"; pintarRecientes(); pintarMarcadores(); pintarPlan(); };
   $("p-back").addEventListener("click", function(){ history.replaceState(null,"",location.pathname+location.search); verInicio(); });
   window.addEventListener("scroll", function(){ var b=$("p-bar"); if(b) b.classList.toggle("compacta", window.scrollY>120); }, {passive:true});
-  document.querySelectorAll("#p-seg button[data-v]").forEach(function(b){ b.addEventListener("click", function(){ if(!state.est) return; state.est.vista=b.dataset.v; pintarTexto2(state.est); }); });
+  var vistaPref="es";
+  document.querySelectorAll("#p-seg button[data-v]").forEach(function(b){ b.addEventListener("click", function(){ if(!state.est) return; vistaPref=b.dataset.v; state.est.vista=b.dataset.v; pintarTexto2(state.est); }); });
   $("p-seg-strong").setAttribute("aria-pressed", strongOn()?"true":"false");
   $("p-seg-strong").addEventListener("click", function(){ var on=!strongOn(); try{ localStorage.setItem("sinc-strong", JSON.stringify(on)); }catch(e){} this.setAttribute("aria-pressed", on?"true":"false"); if(state.est) pintarTexto2(state.est); });
 
@@ -2084,7 +2087,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     var h="#e/"+encodeURIComponent(key); if(location.hash!==h) history.replaceState(null,"",location.pathname+location.search+h);
     if(SEL) SEL.poner(nl, r.cap, cap1?0:r.ver);
     guardarReciente(key);
-    var E={r:r, nl:nl, he:he, cap1:cap1, vista:"es"};
+    var E={r:r, nl:nl, he:he, cap1:cap1, vista:vistaPref};
     state.est=E;
     verPantalla("pasaje");
     (function(){ var m=/^(.*?)(\s+\d[\d:\-–,\s]*)$/.exec(key); $("p-ref").textContent=""; if(m){ $("p-ref").append(el("span","lb",m[1]), el("span","cv",m[2].trim())); } else { $("p-ref").textContent=key; } })(); $("p-tit").textContent=key; $("p-meta").textContent="Preparando el estudio…";
@@ -2223,6 +2226,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     var box=$("p-texto"); box.textContent="";
     document.querySelectorAll("#p-seg button[data-v]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.v===E.vista?"true":"false"); });
     var or=E.vista==="or", cls=E.he?"heb":"grc";
+    if(E.vista==="il"){ if(E.cap1||!E.toks.length){ box.append(el("p","es",E.cap1?"Elige un versículo del capítulo para verlo palabra por palabra.":"Sin texto original para este versículo.")); if(E.cap1) box.append(listaCapitulo(E,false)); }
+      else { box.append(interlineal(E), el("p","ver","Nº Strong · "+(E.he?"hebreo":"griego")+" · transliteración · glosa · forma. Toca una palabra para abrir su diccionario.")); }
+      return; }
+    if(E.vista==="ctx"){ box.append(listaCapitulo(E,false), el("p","ver","Reina-Valera 1909 · "+E.r.libro+" "+E.r.cap+(E.cap1?"":": el versículo "+E.r.ver+" va marcado")+". Toca otro para estudiarlo.")); var on=box.querySelector("li.on"); if(on) setTimeout(function(){ on.scrollIntoView({block:"center",behavior:"smooth"}); },80); return; }
     if(!E.cap1){
       if(or){ var o=el("p","or "+cls, E.textoOrig||"Sin texto original para este versículo."); o.lang=E.he?"he":"grc"; box.append(o);
         if(!E.textoOrig) box.append(botonMs(E.r, refPasaje(E))); }
@@ -2271,6 +2278,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     $("p-next").disabled = E.cap1 ? (E.r.cap>=ncap) : (E.r.ver>=vs && E.r.cap>=ncap);
 
     if(manuscritos(E.r).length){ var ms=el("button","icb","Manuscritos y fuentes"); ms.type="button"; ms.onclick=function(){ verManuscritos(E.r, refPasaje(E)); }; acts.append(ms); }
+    var tlb=el("button","icb","Línea de tiempo"); tlb.type="button"; tlb.onclick=function(){ abrirLectura("historico"); setTimeout(function(){ var t=document.querySelector("#dlg-b .tl-bloque"); if(t) t.scrollIntoView({block:"start",behavior:"smooth"}); },350); }; acts.append(tlb);
     acts.append(botonMarcador(refPasaje(E), acts));
     var sh=el("button","icb","Compartir"); sh.type="button"; sh.onclick=compartir; acts.append(sh);
 
@@ -2324,6 +2332,85 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     if(max && refs.length>max){ var m=el("button","mas","Ver "+(refs.length-max)+" más"); m.type="button"; m.onclick=function(){ filas.forEach(function(f){ f.hidden=false; }); m.remove(); }; cont.append(m); }
   }
 
+
+  // ---------- Palabra por palabra y contexto del capítulo ----------
+  function interlineal(E){
+    var c=el("div","ctx inter"+(E.he?" he":" grc")), usadas={};
+    E.toks.forEach(function(t){
+      var cod=String(t[1]||"").split("/")[0].replace(/[a-z]+$/,""), e=E.LX[cod]||{};
+      var w=el("button","w il"); w.type="button";
+      w.append(el("span","il-s",cod||"·"));
+      var o=el("span","il-o",t[0]); o.lang=E.he?"he":"grc"; w.append(o);
+      w.append(el("span","il-x",e.x||""), el("span","il-g", cod ? (glosaContexto(e,cod,E.texto,E.SE,usadas)||(e.es&&e.es[0])||"") : ""));
+      var mo=E.he?morfHe(t[2]):morfGr(t[2]); if(mo){ var m=el("span","il-m",mo.split(/[,+]/)[0].trim()); m.title=mo; w.append(m); }
+      if(cod){ w.title="Abrir "+cod+" en los diccionarios"; w.onclick=function(){ abrirStrong(cod); }; }
+      c.append(w);
+    });
+    return c;
+  }
+  function listaCapitulo(E, or){
+    var ul=el("ol","vlist"+(or?" or "+(E.he?"heb":"grc"):"")), vs=Object.keys(E.capTxt).map(Number).sort(function(a,b){ return a-b; });
+    vs.forEach(function(v){
+      var li=el("li"), b=el("button"); b.type="button"; b.title="Estudiar el versículo "+v; if(!E.cap1 && v===E.r.ver) li.className="on";
+      b.append(el("sup",null,String(v)), document.createTextNode(or ? textoTokens(E.capTok[String(v)]||[]) : limpio(E.capTxt[String(v)]||"")));
+      if(or) b.lang=E.he?"he":"grc";
+      b.onclick=function(){ estudiar(E.r.libro+" "+E.r.cap+":"+v); };
+      li.append(b); ul.append(li);
+    });
+    return ul;
+  }
+  // ---------- Palabras conectadas: familia de la raíz (BDB) y otros versículos ----------
+  function conexiones(inn, E, cod, CONC){
+    if(!cod) return;
+    var e=E.LX[cod]||{}, rz=(e.rz && E.LX[e.rz]) ? e.rz : cod, R=E.LX[rz]||{}, fam=(R.fz||[]).filter(function(c){ return c!==cod && E.LX[c]; });
+    if(rz!==cod) fam.unshift(rz);
+    if(fam.length){
+      var f=el("div","fam"); f.append(el("span","lx-k",(rz===cod?"Palabras de esta raíz: ":"Familia de la raíz "+(R.l||rz)+": ")));
+      fam.slice(0,10).forEach(function(c){ var w=E.LX[c], ch=el("button","lx-ln"); ch.type="button"; var o=el("span","o"+(E.he?"":" grc"),w.l||c); o.lang=E.he?"he":"grc"; ch.append(o, el("small",null,c)); ch.title=(w.x||"")+(w.es&&w.es.length?" · "+w.es.slice(0,3).join(", "):""); ch.onclick=function(){ abrirStrong(c); }; f.append(ch); });
+      if(fam.length>10) f.append(el("span","nt2","y "+(fam.length-10)+" más"));
+      inn.append(f);
+    }
+    var tam=el("div","tam"); inn.append(tam);
+    CONC.then(function(C){
+      var ent=C[cod]; if(!ent) { tam.remove(); return; }
+      var aqui=E.nl+"."+E.r.cap+"."+(E.cap1?"":E.r.ver), refs=(ent[1]||[]).filter(function(x){ return E.cap1 ? x.indexOf(E.nl+"."+E.r.cap+".")!==0 : x!==aqui; });
+      if(!refs.length){ tam.remove(); return; }
+      // primero los del mismo libro, luego el resto
+      refs.sort(function(a,b){ var la=+a.split(".")[0]===E.nl?0:1, lb=+b.split(".")[0]===E.nl?0:1; return la-lb; });
+      tam.append(el("span","lx-k","También en: "));
+      refs.slice(0,8).forEach(function(x){ var q=x.split("."), ref=ORDEN[+q[0]-1]+" "+q[1]+":"+q[2], ch=el("button","chip",ref); ch.type="button"; ch.onclick=function(){ $("dlg").close(); estudiar(ref); }; tam.append(ch); });
+      if(refs.length>8) tam.append(el("span","nt2","y "+(refs.length-8)+" versículos más"));
+    });
+  }
+  // ---------- Línea de tiempo (datos propios: estudio/tiempo.json) ----------
+  function anioTxt(a){ a=Math.round(a); return a<0 ? Math.abs(a)+" a. C." : a+" d. C."; }
+  var LINEAS_SITIO={abraham:{l:[1],n:"Abraham"},moises:{l:[2,3,4,5],n:"Moisés"},david:{l:[9,10,13,19],n:"David"},jesus:{l:[40,41,42,43],n:"Jesús"},pablo:{l:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],n:"Pablo"}};
+  function tlX(a){ var S=[[-2150,-1050,0,28],[-1050,-400,28,70],[-400,110,70,100]]; for(var i=0;i<S.length;i++){ var q=S[i]; if(a<=q[1]||i===S.length-1){ a=Math.max(q[0],Math.min(q[1],a)); return q[2]+(a-q[0])/(q[1]-q[0])*(q[3]-q[2]); } } return 100; }
+  function verTiempo(b, E, antes){
+    estJSON("tiempo").then(function(T){
+      var lb=T.libros[String(E.nl)]; if(!lb) return;
+      var ini=lb[0], fin=lb[1];
+      var per=T.periodos.filter(function(p){ return p.fin>=ini && p.ini<=fin; });
+      var cont=T.personas.filter(function(p){ return p.fin>=ini && p.ini<=fin; }).map(function(p){ return p.n+(p.t==="rj"?" (rey de Judá)":p.t==="ri"?" (rey de Israel)":p.t==="p"?" (profeta)":""); });
+      var bl=el("div","bloque tl-bloque"); bl.append(el("h3",null,"Dónde cae en la historia"));
+      var rango=function(a,c){ return a===c ? "c. "+anioTxt(a) : "c. "+anioTxt(a)+" – "+anioTxt(c); };
+      bl.append(ficha([["Período",per.map(function(p){ return p.n; }).join(" · ")],["Hechos",rango(ini,fin)],["Escritura",rango(lb[2],lb[3])],["Contemporáneos",cont.length? cont.slice(0,10).join(", ")+(cont.length>10?"…":"") : ""]]));
+      var tl=el("div","tl"), inn=el("div","tl-in"), pista=el("div","tl-pista"), det=el("div","tl-det");
+      det.append(el("b",null,E.r.libro+": "+rango(ini,fin)), el("p",null,"Toca un período o un punto para ver qué pasó. La barra dorada es este libro."));
+      T.periodos.forEach(function(p){ var s=el("button","tl-per"+(per.indexOf(p)>=0?" on":"")); s.type="button"; s.style.left=tlX(p.ini)+"%"; s.style.width=(tlX(p.fin)-tlX(p.ini))+"%"; s.title=p.n; s.append(el("span",null,p.n));
+        s.onclick=function(){ det.textContent=""; det.append(el("b",null,p.n+" · "+rango(p.ini,p.fin)), el("p",null,p.d)); var libs=Object.keys(T.libros).filter(function(k){ var v=T.libros[k]; return v[1]>=p.ini && v[0]<=p.fin; }).map(function(k){ return ORDEN[+k-1]; }); if(libs.length) det.append(el("p",null,"Libros con hechos de este período: "+libs.join(", ")+".")); }; pista.append(s); });
+      var mk=el("div","tl-libro"); mk.style.left=tlX(ini)+"%"; mk.style.width=Math.max(.5,tlX(fin)-tlX(ini))+"%"; mk.title=E.r.libro+" · "+rango(ini,fin); pista.append(mk);
+      T.hitos.forEach(function(h){ var d=el("button","tl-hito"); d.type="button"; d.style.left=tlX(h.a)+"%"; d.title=h.n+" · c. "+anioTxt(h.a); d.setAttribute("aria-label",d.title);
+        d.onclick=function(){ det.textContent=""; det.append(el("b",null,h.n), el("p",null,"c. "+anioTxt(h.a))); if(h.ref){ var l=el("button","lnk","Leer "+h.ref); l.type="button"; l.onclick=function(){ $("dlg").close(); estudiar(h.ref); }; det.append(l); } }; pista.append(d); });
+      var ejes=el("div","tl-ejes"); [-2000,-1500,-1200,-1000,-800,-600,-400,-200,0,100].forEach(function(a){ var e=el("span",null,a<0?Math.abs(a)+" a.C.":a+" d.C."); e.style.left=tlX(a)+"%"; ejes.append(e); });
+      inn.append(pista, ejes); tl.append(inn); bl.append(tl, det);
+      var sl=null; Object.keys(LINEAS_SITIO).forEach(function(k){ if(LINEAS_SITIO[k].l.indexOf(E.nl)>=0) sl=k; });
+      if(sl){ var bt=el("button","icb","Línea de tiempo de "+LINEAS_SITIO[sl].n+" (sitio, con mapas)"); bt.type="button"; bt.onclick=function(){ abrirWeb("https://conociendo.org/lineas/"+sl+"-linea.html","Línea de tiempo: "+LINEAS_SITIO[sl].n); }; bl.append(bt); }
+      bl.append(el("p","nt2",T.nota+" Fuentes: "+T.fuentes.join(" · ")));
+      if(antes && antes.parentNode===b) b.insertBefore(bl, antes); else b.append(bl);
+      requestAnimationFrame(function(){ var w=inn.offsetWidth, c=(tlX(ini)+tlX(fin))/2/100*w; tl.scrollLeft=Math.max(0, c-tl.clientWidth/2); });
+    }).catch(function(){});
+  }
   function verHistorico(b, E){
     var h=E.hist;
     var bl=el("div","bloque"); bl.append(el("h3",null,"El libro de "+E.r.libro), ficha([["Autor",h.autor],["Fecha",h.fecha],["Contexto",h.contexto],["Tema",h.tema]])); b.append(bl);
@@ -2333,9 +2420,11 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       if(E.parr) a.inn.append(el("p",null,"Párrafo masorético: "+rango(E.r,E.parr.ini,E.parr.fin)));
       b.append(a);
     }
-    b.append(el("p","nt2","Introducción redactada a partir de: "+E.L.fuentes.join(" · ")));
+    var nt=el("p","nt2","Introducción redactada a partir de: "+E.L.fuentes.join(" · ")); b.append(nt);
+    verTiempo(b, E, nt);
   }
   function verFilologico(b, E){
+    var CONC=estJSON(E.he?"concordancia-h":"concordancia-g").catch(function(){ return {}; });
     b.append(el("p","lead2", E.filo.length ? (E.cap1 ? "Palabras clave del capítulo en el "+(E.he?"hebreo":"griego")+": las que más se repiten aquí y son poco frecuentes en el resto de la Biblia. Toca una para ver su análisis." : "Palabras clave del versículo en el "+(E.he?"hebreo":"griego")+". Toca una para ver su análisis.") : "No hay texto original con análisis para este pasaje."));
     E.filo.forEach(function(c, i){
       var t=c.t, e=c.e, d=el("details","acc palabra"); if(i===0) d.open=true;
@@ -2347,6 +2436,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       if(e.es && e.es.length) inn.append(el("p",null,"Reina-Valera lo traduce: "+e.es.slice(0,6).join(", ")+"."));
       var rel={prim:"raíz primitiva",igual:"de la misma raíz que",de:"deriva de",ref:"forma reforzada de",afin:"emparentada con",aram:"arameo, corresponde a",heb:"de origen hebreo",ext:"de origen extranjero",nousada:"de una raíz que no aparece en la Biblia"}[e.rel];
       if(rel){ var rz=(e.r&&e.r[0]&&E.LX[e.r[0]]) ? " "+E.LX[e.r[0]].l+" ("+E.LX[e.r[0]].x+", "+e.r[0]+")" : ""; inn.append(el("p",null,"Origen: "+rel+(e.rel==="prim"?"":rz)+".")); }
+      conexiones(inn, E, String(t[1]||"").split("/")[0].replace(/[a-z]+$/,""), CONC);
       if(c.n) inn.append(el("p",null,"Aparece "+c.n+" veces en "+(E.he?"el Antiguo Testamento hebreo":"el Nuevo Testamento griego")+(E.cap1?"; en este capítulo, en "+(c.vs.length===1?"el v. ":"los vv. ")+c.vs.sort(function(a,b){ return a-b; }).join(", "):"")+"."));
       if(e.df){ var df=el("p","nt2","Strong: "+e.df.trim()); df.lang="en"; inn.append(df); }
       if(window.PLDic && t[1]){ var dic=el("div","lx-dic"); inn.append(dic); (function(dic, cod, det){ var hecho=false; function pinta(c){ PLDic.render(dic, c, {onStrong:pinta}); } det.addEventListener("toggle", function(){ if(det.open && !hecho){ hecho=true; pinta(cod); } }); if(det.open){ hecho=true; pinta(cod); } })(dic, String(t[1]).split("/")[0].replace(/[a-z]+$/,""), d); }

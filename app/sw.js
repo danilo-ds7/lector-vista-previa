@@ -1,10 +1,10 @@
 // Service worker del Lector: guarda la app y los estudios para usarlos sin conexión.
 // Al agregar o cambiar estudios, sube el número de VERSION para que los celulares descarguen lo nuevo.
-const VERSION = "lector-v79";
+const VERSION = "lector-v80";
 const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mineria.css", "asistente.js", "asistente.css", "palabras.js", "tema-estudio.css", "sinc.js", "sinc.css", "apertura.js", "apertura.css", "registro.js", "registro.css", "config.js",
   "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png",
   "iconos/apple-touch-icon.png", "iconos/favicon-32.png",
-  "estudio/indice.json", "estudio/libros.json", "estudio/atributos.json", "estudio/pericopas.json", "estudio/conteos.json", "estudio/qumran.json"];
+  "estudio/indice.json", "estudio/libros.json", "estudio/atributos.json", "estudio/pericopas.json", "estudio/conteos.json", "estudio/qumran.json", "estudio/tiempo.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {

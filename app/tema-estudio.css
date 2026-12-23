@@ -171,3 +171,28 @@
 :root[data-modo] .mn-chip.on,:root[data-modo] .as-mia{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 :root[data-modo] .pl-top li i{background:var(--gold)}
 :root[data-modo] .accesos .bub{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+
+/* ---- v80: pestañas Interlineal y Contexto, palabras conectadas, línea de tiempo ---- */
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap}
+.ctx .w.il{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;border-radius:6px}
+.ctx .w.il:hover,.ctx .w.il:focus-visible{background:var(--hl)}
+.vlist li.on button{background:var(--hl);box-shadow:inset 3px 0 0 var(--gold)}
+.fam,.tam{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.fam .lx-k,.tam .lx-k{font-size:.85rem}
+.tam .chip{color:var(--ink)}
+.tl{overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin;margin:0 -4px}
+.tl-in{width:1500px;min-width:100%}
+.tl-pista{position:relative;height:72px}
+.tl-per{all:unset;box-sizing:border-box;position:absolute;top:0;height:34px;border:1px solid var(--line);background:var(--accent-soft);color:var(--muted);font:600 .68rem/1.1 var(--sans);padding:3px 6px;overflow:hidden;cursor:pointer;display:flex;align-items:center;white-space:nowrap;text-overflow:ellipsis}
+.tl-per span{overflow:hidden;text-overflow:ellipsis}
+.tl-per.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);z-index:1}
+.tl-per:hover{border-color:var(--gold);z-index:2}
+.tl-libro{position:absolute;top:40px;height:8px;background:var(--gold);border-radius:2px;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.tl-hito{all:unset;position:absolute;top:52px;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--surface);border:2px solid var(--gold);cursor:pointer;box-sizing:border-box}
+.tl-hito:hover,.tl-hito:focus-visible{background:var(--gold);transform:scale(1.25)}
+.tl-ejes{position:relative;height:16px;font:600 .62rem var(--sans);color:var(--muted);border-top:1px solid var(--line);margin-top:2px}
+.tl-ejes span{position:absolute;transform:translateX(-50%);top:2px;white-space:nowrap}
+.tl-det{min-height:1.4em;font-size:.92rem;border-left:3px solid var(--gold);padding-left:10px}
+.tl-det b{display:block}.tl-det p{margin:2px 0;color:var(--muted)}
+.tl-det .lnk{border:0;background:none;color:var(--accent);font-weight:700;padding:4px 0;cursor:pointer}
