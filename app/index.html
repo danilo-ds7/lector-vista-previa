@@ -907,13 +907,13 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       <span class="nav2"><button type="button" id="p-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="p-next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></span>
     </div>
     <div class="p-hero"><h1 id="p-ref"></h1><p id="p-meta"></p></div>
-    <div class="seg" id="p-seg" role="group" aria-label="Idioma del texto">
-      <button type="button" data-v="es" aria-pressed="true">Español</button>
-      <button type="button" data-v="or" aria-pressed="false" id="p-seg-or">Original</button>
-      <button type="button" data-v="il" aria-pressed="false" title="Palabra por palabra">Interlineal</button>
-      <button type="button" data-v="ctx" aria-pressed="false" title="El capítulo alrededor del versículo">Contexto</button>
-      <button type="button" class="seg-strong" id="p-seg-strong" aria-pressed="false" title="Mostrar el número Strong en cada palabra">Nº Strong</button>
+    <div class="seg" id="p-seg" role="group" aria-label="Vista del texto">
+      <button type="button" data-v="es" aria-pressed="true" style="--cc:#2f5aa8"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="t" x="12" y="17.5" text-anchor="middle" style="font-size:13px;font-family:'Instrument Serif',Georgia,serif">Aa</text></svg></span><span>Español</span></button>
+      <button type="button" data-v="or" aria-pressed="false" id="p-seg-or" style="--cc:#9a7a2a"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="t" id="p-seg-or-g" x="12" y="17.5" text-anchor="middle">א</text></svg></span><span id="p-seg-or-l">Hebreo</span></button>
+      <button type="button" data-v="il" aria-pressed="false" title="Palabra por palabra" style="--cc:#7a3c6a"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M4 6h16M4 15h16"/><path class="r" style="stroke-width:2.6" d="M4 10.5h7M14 10.5h6M4 19.5h5M12 19.5h8"/></svg></span><span>Interlineal</span></button>
+      <button type="button" data-v="ctx" aria-pressed="false" title="El capítulo alrededor del versículo" style="--cc:#2f6e5e"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" style="opacity:.6" d="M5 5h14M5 9h14M5 17h14M5 21h10"/><rect class="f" x="3" y="11.2" width="18" height="3.6" rx="1.8"/></svg></span><span>Contexto</span></button>
     </div>
+    <div class="p-tools"><button type="button" class="sw" id="p-seg-strong" aria-pressed="false" title="Mostrar el número Strong en cada palabra"><i></i>Nº Strong en cada palabra</button></div>
     <article class="p-texto" id="p-texto" aria-live="polite"></article>
     <div class="cuatro" id="cuatro">
       <button type="button" class="rc" data-k="historico"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 3h10v2.2c0 2.4-1.6 4.4-3.6 5.6a1.4 1.4 0 0 0 0 2.4c2 1.2 3.6 3.2 3.6 5.6V21H7v-2.2c0-2.4 1.6-4.4 3.6-5.6a1.4 1.4 0 0 0 0-2.4C8.6 9.6 7 7.6 7 5.2z"/><path class="d" d="M9.2 18.8c.5-1.6 1.5-2.6 2.8-3.3 1.3.7 2.3 1.7 2.8 3.3z"/><path class="d" d="M9.6 5.5h4.8c-.3 1.3-1.2 2.3-2.4 3-1.2-.7-2.1-1.7-2.4-3z"/></svg></span><b>Histórico</b><span class="s" hidden></span></button>
@@ -2091,7 +2091,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     state.est=E;
     verPantalla("pasaje");
     (function(){ var m=/^(.*?)(\s+\d[\d:\-–,\s]*)$/.exec(key); $("p-ref").textContent=""; if(m){ $("p-ref").append(el("span","lb",m[1]), el("span","cv",m[2].trim())); } else { $("p-ref").textContent=key; } })(); $("p-tit").textContent=key; $("p-meta").textContent="Preparando el estudio…";
-    $("p-texto").textContent=""; $("p-seg-or").textContent=he?"Hebreo":"Griego";
+    $("p-texto").textContent=""; $("p-seg-or-l").textContent=he?"Hebreo":"Griego"; $("p-seg-or-g").textContent=he?"א":"α";
     document.querySelectorAll("#cuatro .rc").forEach(function(b){ b.classList.add("wait"); b.querySelector(".s").textContent="…"; });
     document.title=key+" · Lector";
     Promise.all([
