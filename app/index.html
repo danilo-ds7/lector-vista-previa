@@ -725,8 +725,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 .portada-s .portada-he{font-size:1rem;margin-left:6px}
 .chips.ejemplos{margin-top:-2px}
 .chips.ejemplos button.libros{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
-.vdia{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"top top" "tx cl" "ref cl" "acts acts";gap:6px 12px;padding:16px;border-radius:22px}
-.vdia-top{grid-area:top}.vdia-tx{grid-area:tx;font-size:clamp(1.12rem,4.5vw,1.45rem);line-height:1.3}.vdia-ref{grid-area:ref;align-self:start}
+.vdia{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto auto;grid-template-areas:"top top" "tx cl" "ref cl" "pan pan" "acts acts";gap:6px 12px;padding:16px;border-radius:22px}
+.vdia-top{grid-area:top}.pan{grid-area:pan}.vdia-tx{grid-area:tx;font-size:clamp(1.12rem,4.5vw,1.45rem);line-height:1.3}.vdia-ref{grid-area:ref;align-self:start}
 .vdia-claves{grid-area:cl;align-self:start;margin-top:0;gap:4px}
 .vdia-claves .label{text-align:center}
 .vdia-cards{grid-template-columns:1fr;gap:6px;width:112px}
@@ -863,6 +863,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         <div class="vdia-top"><span class="label" id="vdia-l">Versículo del día</span><span id="vdia-f"></span></div>
         <p class="vdia-tx" id="vdia-tx"></p>
         <p class="vdia-ref" id="vdia-ref"></p>
+        <div class="pan" id="pan" hidden><p class="pan-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11c0-3 3.6-5 8-5s8 2 8 5c0 1.6-1 2.6-2 3v4a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4c-1-.4-2-1.4-2-3z"/><path d="M9 14v3M12 14v3M15 14v3"/></svg>Pan de vida</p><p class="pan-t" id="pan-t"></p></div>
         <div class="vdia-claves" id="vdia-claves" hidden><p class="label" id="vdia-cl"></p><div class="vdia-cards" id="vdia-cards"></div></div>
         <div class="vdia-acts">
           <button type="button" class="go" id="vdia-go">Estudiar este versículo</button>
@@ -906,10 +907,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </div>
     <div class="p-hero"><h1 id="p-ref"></h1><p id="p-meta"></p></div>
     <div class="seg" id="p-seg" role="group" aria-label="Vista del texto">
-      <button type="button" data-v="es" aria-pressed="true" style="--cc:#2f5aa8"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="t" x="12" y="17.5" text-anchor="middle" style="font-size:13px;font-family:'Instrument Serif',Georgia,serif">Aa</text></svg></span><span>Español</span></button>
-      <button type="button" data-v="or" aria-pressed="false" id="p-seg-or" style="--cc:#9a7a2a"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="t" id="p-seg-or-g" x="12" y="17.5" text-anchor="middle">א</text></svg></span><span id="p-seg-or-l">Hebreo</span></button>
-      <button type="button" data-v="il" aria-pressed="false" title="Palabra por palabra" style="--cc:#7a3c6a"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M4 6h16M4 15h16"/><path class="r" style="stroke-width:2.6" d="M4 10.5h7M14 10.5h6M4 19.5h5M12 19.5h8"/></svg></span><span>Interlineal</span></button>
-      <button type="button" data-v="ctx" aria-pressed="false" title="El capítulo alrededor del versículo" style="--cc:#2f6e5e"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" style="opacity:.6" d="M5 5h14M5 9h14M5 17h14M5 21h10"/><rect class="f" x="3" y="11.2" width="18" height="3.6" rx="1.8"/></svg></span><span>Contexto</span></button>
+      <button type="button" data-v="es" aria-pressed="true">Español</button>
+      <button type="button" data-v="or" aria-pressed="false" id="p-seg-or"><span id="p-seg-or-l">Hebreo</span></button>
+      <button type="button" data-v="il" aria-pressed="false" title="Palabra por palabra">Interlineal</button>
+      <button type="button" data-v="ctx" aria-pressed="false" title="El capítulo alrededor del versículo">Contexto</button>
     </div>
     <div class="p-tools"><button type="button" class="sw" id="p-seg-strong" aria-pressed="false" title="Mostrar el número Strong en cada palabra"><i></i>Nº Strong en cada palabra</button></div>
     <article class="p-texto" id="p-texto" aria-live="polite"></article>
@@ -2089,7 +2090,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     state.est=E;
     verPantalla("pasaje");
     (function(){ var m=/^(.*?)(\s+\d[\d:\-–,\s]*)$/.exec(key); $("p-ref").textContent=""; if(m){ $("p-ref").append(el("span","lb",m[1]), el("span","cv",m[2].trim())); } else { $("p-ref").textContent=key; } })(); $("p-tit").textContent=key; $("p-meta").textContent="Preparando el estudio…";
-    $("p-texto").textContent=""; $("p-seg-or-l").textContent=he?"Hebreo":"Griego"; $("p-seg-or-g").textContent=he?"א":"α";
+    $("p-texto").textContent=""; $("p-seg-or-l").textContent=he?"Hebreo":"Griego";
     document.querySelectorAll("#cuatro .rc").forEach(function(b){ b.classList.add("wait"); b.querySelector(".s").textContent="…"; });
     document.title=key+" · Lector";
     Promise.all([
@@ -2512,6 +2513,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     refTxt(libroNr(r), r.cap, r.ver).then(function(t){
       if(!t) return;
       $("vdia-tx").textContent="«"+t+"»"; $("vdia-ref").textContent=ref+" · Reina-Valera 1909"; $("vdia").hidden=false;
+      // Pan de vida: reflexión breve propia (estudio/pan.json); se abre al tocar el versículo
+      estJSON("pan").then(function(P){ var tx=P[ref]; if(!tx) return; $("pan-t").textContent=tx; var tgl=function(){ var p=$("pan"); p.hidden=!p.hidden; $("vdia-tx").setAttribute("aria-expanded", p.hidden?"false":"true"); };
+        $("vdia-tx").classList.add("tocable"); $("vdia-tx").setAttribute("role","button"); $("vdia-tx").setAttribute("tabindex","0"); $("vdia-tx").setAttribute("aria-expanded","false"); $("vdia-tx").title="Toca para leer el Pan de vida";
+        $("vdia-tx").addEventListener("click", function(e){ if(e.target.closest(".kw")) return; tgl(); }); $("vdia-tx").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tgl(); } }); }).catch(function(){});
       clavesVdia(r, t);
     });
     // Palabras clave del versículo del día: las 3 menos frecuentes del original, con su número Strong y cómo las traduce este versículo
