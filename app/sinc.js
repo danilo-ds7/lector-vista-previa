@@ -63,9 +63,9 @@
     }
     return json("biblias/" + k + "/g" + grupo(nl) + ".json").then(function (g) { return { d: ((g[nl] || {})[cap]) || {} }; });
   }
-  // RV1909 con números Strong (etiquetado automático de scripts/etiquetar_rv.py): cada palabra etiquetada es un botón que abre el diccionario
+  // RV1909 con números Strong (etiquetas de Rubén Gómez, módulo SpaRV1909 de CrossWire, con su permiso; scripts/strong_sparv.py): cada palabra etiquetada es un botón que abre el diccionario
   function htmlEtiquetado(texto, pares) {
-    var map = {}; (pares || []).forEach(function (p) { map[p[0]] = p[1]; });
+    var map = {}; (pares || []).forEach(function (p) { if (!(p[0] in map)) map[p[0]] = p[1]; });
     var i = 0, re = /\p{L}+/gu, out = "", last = 0, m;
     while ((m = re.exec(texto))) {
       out += esc(texto.slice(last, m.index));

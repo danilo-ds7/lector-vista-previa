@@ -2214,7 +2214,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     if(!pEl || !E.r) return; var nl=libroNr(E.r), g=GRUPOS.findIndex(function(x){ return nl>=x[0] && nl<=x[1]; })+1;
     if(!TAGS[g]) TAGS[g]=fetch("strong/valera/g"+g+".json").then(function(x){ return x.ok?x.json():{}; }).catch(function(){ return {}; });
     TAGS[g].then(function(T){
-      var pares=(((T[String(nl)]||{})[String(E.r.cap)]||{})[String(E.r.ver)])||[], map={}; pares.forEach(function(p){ map[p[0]]=p[1]; });
+      var pares=(((T[String(nl)]||{})[String(E.r.cap)]||{})[String(E.r.ver)])||[], map={}; pares.forEach(function(p){ if(!(p[0] in map)) map[p[0]]=p[1]; });
       var texto=pEl.textContent, re=/\p{L}+/gu, m, i=0, last=0; pEl.textContent="";
       while((m=re.exec(texto))){ pEl.append(texto.slice(last,m.index)); var c=map[i++];
         if(c){ var b=el("button","es-w",m[0]); b.type="button"; b.dataset.s=c; b.append(el("sup","es-s",c)); b.addEventListener("click", function(){ abrirStrong(c); }); pEl.append(b); } else pEl.append(m[0]);
@@ -2282,7 +2282,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     acts.append(botonMarcador(refPasaje(E), acts));
     var sh=el("button","icb","Compartir"); sh.type="button"; sh.onclick=compartir; acts.append(sh);
 
-    $("r-fuente").textContent="Estudio armado con los textos y datos de la app: Reina-Valera 1909; Códice de Leningrado (Open Scriptures, CC BY 4.0); SBL Greek New Testament (CC BY 4.0); diccionario de Strong; Treasury of Scripture Knowledge; introducciones y resúmenes redactados a partir de los comentarios de la biblioteca (Salamanca; Jamieson, Fausset y Brown; Matthew Henry; MacArthur). Los comentarios en inglés se leen en vivo de la Free Use Bible API (dominio público).";
+    $("r-fuente").textContent="Estudio armado con los textos y datos de la app: Reina-Valera 1909 (dominio público; etiquetas Strong editadas por Rubén Gómez, módulo SpaRV1909 de CrossWire, usadas con su permiso); Códice de Leningrado (Open Scriptures, CC BY 4.0); SBL Greek New Testament (CC BY 4.0); diccionario de Strong; Treasury of Scripture Knowledge; introducciones y resúmenes redactados a partir de los comentarios de la biblioteca (Salamanca; Jamieson, Fausset y Brown; Matthew Henry; MacArthur). Los comentarios en inglés se leen en vivo de la Free Use Bible API (dominio público).";
   }
   function moverPasaje(dir){
     var E=state.est; if(!E || !IDX) return; var caps=IDX[String(E.nl)]||[], c=E.r.cap;
@@ -3152,7 +3152,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     cc.pares=[]; cc.sinNotas=true; cc.activo=0;
     $("cmp-guia").hidden = !sample;
     repintar(); pintarParalelos();
-    $("cmp-fuente").textContent="Textos de dominio público. Hebreo con números Strong y morfología: Open Scriptures Hebrew Bible (Códice de Leningrado de Westminster, CC BY 4.0). Griego: SBL Greek New Testament (Society of Biblical Literature, CC BY 4.0; Strong y morfología alineados desde Westcott-Hort), texto bizantino de Robinson-Pierpont y Westcott-Hort, con Strong y códigos de Robinson. Biblia del Oso (1569), Reina-Valera 1862 y Versión Moderna (1929): dominio público. Lemas y transliteración: diccionarios de Strong (1890, 1894; Open Scriptures). Equivalencias: palabras que usa Reina-Valera para cada número Strong. Paralelos: Treasury of Scripture Knowledge (dominio público). Las notas preparadas siguen el método filológico del sitio; verifica las citas antes de publicarlas.";
+    $("cmp-fuente").textContent="Textos de dominio público. Reina-Valera 1909 con números Strong: etiquetas editadas por Rubén Gómez (módulo SpaRV1909 de CrossWire), usadas con su permiso. Hebreo con números Strong y morfología: Open Scriptures Hebrew Bible (Códice de Leningrado de Westminster, CC BY 4.0). Griego: SBL Greek New Testament (Society of Biblical Literature, CC BY 4.0; Strong y morfología alineados desde Westcott-Hort), texto bizantino de Robinson-Pierpont y Westcott-Hort, con Strong y códigos de Robinson. Biblia del Oso (1569), Reina-Valera 1862 y Versión Moderna (1929): dominio público. Lemas y transliteración: diccionarios de Strong (1890, 1894; Open Scriptures). Equivalencias: palabras que usa Reina-Valera para cada número Strong. Paralelos: Treasury of Scripture Knowledge (dominio público). Las notas preparadas siguen el método filológico del sitio; verifica las citas antes de publicarlas.";
   }
   $("fc").addEventListener("submit", function(ev){ ev.preventDefault(); comparar($("qc").value); });
   (function(){
