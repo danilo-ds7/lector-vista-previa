@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var IA = ((window.LECTOR_CONFIG || {}).ia || {});
   var PROXY = IA.proxy || "";
-  var MODELO = IA.modelo || "claude-opus-5-5";
+  var MODELO = IA.modelo || "claude-haiku-5-5";
   var ORDEN = ["Génesis","Éxodo","Levítico","Números","Deuteronomio","Josué","Jueces","Rut","1 Samuel","2 Samuel","1 Reyes","2 Reyes","1 Crónicas","2 Crónicas","Esdras","Nehemías","Ester","Job","Salmos","Proverbios","Eclesiastés","Cantares","Isaías","Jeremías","Lamentaciones","Ezequiel","Daniel","Oseas","Joel","Amós","Abdías","Jonás","Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías","Mateo","Marcos","Lucas","Juan","Hechos","Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"];
   var ABREV = { gn:1, gen:1, ex:2, exo:2, lv:3, lev:3, nm:4, num:4, dt:5, deut:5, jos:6, jue:7, rt:8, "1 s":9, "2 s":10, "1 r":11, "2 r":12, "1 cr":13, "2 cr":14, esd:15, neh:16, est:17, sal:19, salmo:19, pr:20, prov:20, ec:21, ecl:21, cnt:22, cant:22, is:23, isa:23, jer:24, lm:25, lam:25, ez:26, dn:27, dan:27, os:28, jl:29, am:30, abd:31, jon:32, mi:33, nah:34, hab:35, sof:36, hag:37, zac:38, mal:39, mt:40, mr:41, mc:41, lc:42, jn:43, hch:44, ro:45, rom:45, "1 co":46, "2 co":47, ga:48, gal:48, ef:49, fil:50, col:51, "1 ts":52, "2 ts":53, "1 ti":54, "2 ti":55, tit:56, flm:57, heb:58, stg:59, "1 p":60, "2 p":61, "1 jn":62, "2 jn":63, "3 jn":64, jud:65, ap:66, apoc:66 };
   var GRUPOS = [[1,5],[6,12],[13,17],[18,22],[23,27],[28,39],[40,44],[45,66]];
@@ -106,8 +106,9 @@
   var REGLAS = "Responde usando SOLO las fuentes numeradas que entrega la app. Cita cada afirmación con su número entre corchetes, por ejemplo [F2].\nSi las fuentes no alcanzan, dilo con claridad; no completes con datos que no estén en ellas.\nLas citas bíblicas van con su referencia (libro capítulo:versículo) y la versión (RV1909).";
   function pedir(cuerpo) {
     if (!PROXY) return Promise.reject(new Error("La IA de la página se activa cuando el servidor de IA esté publicado (config.js → ia.proxy)."));
+    try { var reg = JSON.parse(localStorage.getItem("lector-registro") || "{}"); if (reg && reg.correo) cuerpo.usuario = reg.correo; } catch (e) {}
     return fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) }).then(function (r) {
-      if (r.status === 429) throw new Error("Se alcanzó el límite gratuito de consultas por ahora. Intenta en unos minutos.");
+      if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.cuota ? j.error : "Mucho tráfico en este momento. Intenta en unos minutos."); });
       if (!r.ok) throw new Error("La IA no respondió (" + r.status + ").");
       return r.json();
     }, function () { throw new Error("Sin conexión: la IA necesita internet."); });

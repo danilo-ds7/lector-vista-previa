@@ -2,12 +2,13 @@
 // API.Bible (cuenta de Danilo, app «Conociendo Lector», plan Starter no comercial): versiones con derechos leídas en vivo.
 // La clave va como APIBIBLE_KEY en Netlify (función netlify/functions/apibible.mjs); la página nunca la ve.
 // «proxy» = https://<sitio>.netlify.app/api/apibible  ·  Ids comprobados el 21-12-2026 (todas responden 200). Las 4 últimas son en inglés/griego (añadidas 21-12).
-// IA (pestañas Preguntar y Análisis): Claude (API de Anthropic) a través de la función de Netlify netlify/functions/asistente.mjs,
+// IA (pestaña Preguntar): Claude Haiku 5.5 por defecto, tope de 5 preguntas al día por persona, a través de la función de Netlify netlify/functions/asistente.mjs,
+// APAGADA hasta que Danilo cargue ANTHROPIC_API_KEY en Netlify y se ponga aquí la dirección (proxy).
 // igual que el chat de DSDATA. La clave ANTHROPIC_API_KEY queda en Netlify. Los embeddings de Análisis usan Gemini (GEMINI_KEY).
 window.LECTOR_CONFIG = {
   ia: {
     proxy: "",            // por ejemplo "https://conociendo-ia.netlify.app/api/asistente"
-    modelo: "claude-opus-5-5",
+    modelo: "claude-haiku-5-5",
     embeddings: "gemini-embedding-001"
   },
   apibible: {
