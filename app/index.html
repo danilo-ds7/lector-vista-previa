@@ -813,6 +813,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-estudio.css">
+<link rel="stylesheet" href="lineas.css">
 </head>
 <body class="home-view">
 <div id="apertura" aria-label="Conociendo" role="button" title="Toca para entrar"></div>
@@ -920,6 +921,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       <button type="button" class="rc" data-k="teologico"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="4.2"/><path class="r" d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><b>Teológico</b><span class="s" hidden></span></button>
       <button type="button" class="rc" data-k="literario"><span class="ico i3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 5.5c2.6-.9 5.3-.8 8 .6v13.4c-2.7-1.4-5.4-1.5-8-.6zM21 5.5c-2.6-.9-5.3-.8-8 .6v13.4c2.7-1.4 5.4-1.5 8-.6z"/><path class="r" d="M5.3 9c1.3-.2 2.6 0 3.9.5M5.3 12c1.3-.2 2.6 0 3.9.5M14.8 9.5c1.3-.5 2.6-.7 3.9-.5M14.8 12.5c1.3-.5 2.6-.7 3.9-.5"/></svg></span><b>Literario</b><span class="s" hidden></span></button>
     </div>
+    <div class="p-linea" id="p-linea"></div>
     <div class="p-acts" id="p-acts"></div>
     <details class="fuentes"><summary>Fuentes y derechos de este estudio</summary><p id="r-fuente"></p><div class="derechos" id="r-derechos" hidden></div></details>
   </section>
@@ -955,6 +957,16 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       </div>
     </div>
     <div class="dlg-b" id="ms-b"></div>
+  </dialog>
+
+  <dialog class="dlg dlg-lt" id="dlg-lt" aria-label="Línea de tiempo">
+    <div class="ltc-bar">
+      <button type="button" id="lt-x">Volver</button>
+      <div id="lt-pers" role="group" aria-label="Personaje"></div>
+      <div id="lt-sg" role="group" aria-label="Vista"><button type="button" data-t="linea">Línea</button><button type="button" data-t="mapa">Mapa</button></div>
+      <button type="button" id="lt-lado" aria-pressed="false">De lado</button>
+    </div>
+    <div class="ltc" id="lt-c"></div>
   </dialog>
 
   <dialog class="dlg" id="dlg-qt" aria-labelledby="qt-t">
@@ -1072,6 +1084,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 <script src="asistente.js"></script>
 <script src="palabras.js"></script>
 <script src="sinc.js"></script>
+<script src="lineas.js"></script>
 <script>
 (function(){
   var KEYS = ["historico","filologico","teologico","literario"];
@@ -2258,6 +2271,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       box.append(ul, el("p","ver",(or ? (E.he?"Códice de Leningrado (Westminster)":"SBL Greek New Testament") : "Reina-Valera 1909")+" · Toca un versículo para estudiarlo."));
     }
   }
+  // Momento de las líneas de tiempo que corresponde al pasaje (lineas.js)
+  function pasajeLinea(E){ return E.cap1 ? [E.nl,E.r.cap,1,999] : [E.nl,E.r.cap,E.r.ver,E.r.ver]; }
+  LINEAS.iniciar({libros:ORDEN, estudiar:estudiar, nativo:esNativo()});
   function pintarPasaje(E){
     var key=refPasaje(E), cu=$("cuatro");
     // En el capítulo, los botones de lectura van antes del texto largo; en el versículo, después
@@ -2277,7 +2293,12 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     $("p-next").disabled = E.cap1 ? (E.r.cap>=ncap) : (E.r.ver>=vs && E.r.cap>=ncap);
 
     if(manuscritos(E.r).length){ var ms=el("button","icb","Manuscritos y fuentes"); ms.type="button"; ms.onclick=function(){ verManuscritos(E.r, refPasaje(E)); }; acts.append(ms); }
-    var tlb=el("button","icb","Línea de tiempo"); tlb.type="button"; tlb.onclick=function(){ abrirLectura("historico"); setTimeout(function(){ var t=document.querySelector("#dlg-b .tl-bloque"); if(t) t.scrollIntoView({block:"start",behavior:"smooth"}); },350); }; acts.append(tlb);
+    var tlb=el("button","icb","Línea de tiempo"); tlb.type="button"; tlb.onclick=function(){
+      var q=pasajeLinea(E), periodo=function(){ abrirLectura("historico"); setTimeout(function(){ var t=document.querySelector("#dlg-b .tl-bloque"); if(t) t.scrollIntoView({block:"start",behavior:"smooth"}); },350); };
+      LINEAS.buscar(q,E.cap1).then(function(R){ var h=R.lista[0]; if(h) LINEAS.abrir(h.s,h.n,q); else periodo(); }).catch(periodo);
+    }; acts.append(tlb);
+    (E.cap1?$("p-texto"):cu).after($("p-linea"));
+    LINEAS.enPasaje($("p-linea"), pasajeLinea(E), E.cap1);
     acts.append(botonMarcador(refPasaje(E), acts));
     var sh=el("button","icb","Compartir"); sh.type="button"; sh.onclick=compartir; acts.append(sh);
 
@@ -2383,7 +2404,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   }
   // ---------- Línea de tiempo (datos propios: estudio/tiempo.json) ----------
   function anioTxt(a){ a=Math.round(a); return a<0 ? Math.abs(a)+" a. C." : a+" d. C."; }
-  var LINEAS_SITIO={abraham:{l:[1],n:"Abraham"},moises:{l:[2,3,4,5],n:"Moisés"},david:{l:[9,10,13,19],n:"David"},jesus:{l:[40,41,42,43],n:"Jesús"},pablo:{l:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],n:"Pablo"}};
+  var LINEA_LIBRO={abraham:{l:[1],n:"Abraham"},moises:{l:[2,3,4,5],n:"Moisés"},david:{l:[9,10,13,19],n:"David"},jesus:{l:[40,41,42,43],n:"Jesús"},pablo:{l:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],n:"Pablo"}};
   function tlX(a){ var S=[[-2150,-1050,0,28],[-1050,-400,28,70],[-400,110,70,100]]; for(var i=0;i<S.length;i++){ var q=S[i]; if(a<=q[1]||i===S.length-1){ a=Math.max(q[0],Math.min(q[1],a)); return q[2]+(a-q[0])/(q[1]-q[0])*(q[3]-q[2]); } } return 100; }
   function verTiempo(b, E, antes){
     estJSON("tiempo").then(function(T){
@@ -2403,8 +2424,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         d.onclick=function(){ det.textContent=""; det.append(el("b",null,h.n), el("p",null,"c. "+anioTxt(h.a))); if(h.ref){ var l=el("button","lnk","Leer "+h.ref); l.type="button"; l.onclick=function(){ $("dlg").close(); estudiar(h.ref); }; det.append(l); } }; pista.append(d); });
       var ejes=el("div","tl-ejes"); [-2000,-1500,-1200,-1000,-800,-600,-400,-200,0,100].forEach(function(a){ var e=el("span",null,a<0?Math.abs(a)+" a.C.":a+" d.C."); e.style.left=tlX(a)+"%"; ejes.append(e); });
       inn.append(pista, ejes); tl.append(inn); bl.append(tl, det);
-      var sl=null; Object.keys(LINEAS_SITIO).forEach(function(k){ if(LINEAS_SITIO[k].l.indexOf(E.nl)>=0) sl=k; });
-      if(sl){ var bt=el("button","icb","Línea de tiempo de "+LINEAS_SITIO[sl].n+" (sitio, con mapas)"); bt.type="button"; bt.onclick=function(){ abrirWeb("https://conociendo.org/lineas/"+sl+"-linea.html","Línea de tiempo: "+LINEAS_SITIO[sl].n); }; bl.append(bt); }
+      var sl=null; Object.keys(LINEA_LIBRO).forEach(function(k){ if(LINEA_LIBRO[k].l.indexOf(E.nl)>=0) sl=k; });
+      var bt=el("button","icb",sl ? "Línea de tiempo de "+LINEA_LIBRO[sl].n : "Líneas de tiempo de personajes"); bt.type="button"; bt.onclick=function(){ $("dlg").close(); LINEAS.abrir(sl||LINEAS.ultima(), null, pasajeLinea(E)); }; bl.append(bt);
       bl.append(el("p","nt2",T.nota+" Fuentes: "+T.fuentes.join(" · ")));
       if(antes && antes.parentNode===b) b.insertBefore(bl, antes); else b.append(bl);
       requestAnimationFrame(function(){ var w=inn.offsetWidth, c=(tlX(ini)+tlX(fin))/2/100*w; tl.scrollLeft=Math.max(0, c-tl.clientWidth/2); });
