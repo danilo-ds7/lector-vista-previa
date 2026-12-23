@@ -1,0 +1,173 @@
+/* Dirección «Biblia de estudio» (elegida por Danilo, 22-12-2026) en los tres modos Día / Mediodía / Noche.
+   Barras planas de color profundo, página de papel con filete doble, palabras hebreas al margen, acentos dorados.
+   Se conservan los iconos 3D y las pestañas Español · Original · Nº Strong. Sin degradados ni vidrio. */
+
+:root[data-modo="claro"]{
+  --bg:#efe6d2; --surface:#fbf6ea; --ink:#1e1a12; --muted:#5a5245; --line:#d8c9a5;
+  --accent:#172a4d; --accent-ink:#efe6d2; --accent-soft:#e6dcc4; --gold:#8a6d2f; --oro:#c9a24a; --tile:#172a4d; --tile-ink:#efe6d2;
+  --c-hist:#2b4a86; --c-filo:#8a6d2f; --c-teo:#6b3f5e; --c-lit:#3d6b5c; --teo-soft:#efe4e8;
+  --barbg:#172a4d; --barink:#efe6d2; --barline:#3c5180; --barmuted:#8ea0c4;
+  --bar:#172a4d; --shadow:none; --hl:#ecdcb2; --hl-on:#dcc48a; --glass:#fbf6ea;
+  --kc1:#8a6d2f; --kc2:#2b4a86; --kc3:#3d6b5c; color-scheme:light}
+:root[data-modo="medio"]{
+  --bg:#e9dccb; --surface:#f6eee0; --ink:#2a2118; --muted:#6b5a45; --line:#cdb48f;
+  --accent:#6b3f1f; --accent-ink:#f6eee0; --accent-soft:#e8d9c2; --gold:#9a6a2a; --oro:#e0a650; --tile:#6b3f1f; --tile-ink:#f6eee0;
+  --c-hist:#2b4a86; --c-filo:#9a6a2a; --c-teo:#6b3f5e; --c-lit:#3d6b5c; --teo-soft:#efe4e8;
+  --barbg:#6b3f1f; --barink:#f6eee0; --barline:#8a5a36; --barmuted:#d9b48c;
+  --bar:#6b3f1f; --shadow:none; --hl:#f0d9b6; --hl-on:#e4bd84; --glass:#f6eee0;
+  --kc1:#9a6a2a; --kc2:#2b4a86; --kc3:#3d6b5c; color-scheme:light}
+:root[data-modo="noche"]{
+  --bg:#0f1a30; --surface:#172a4d; --ink:#efe6d2; --muted:#b8c2d6; --line:#2e4470;
+  --accent:#e9c37a; --accent-ink:#0f1a30; --accent-soft:#22385f; --gold:#e9c37a; --oro:#e9c37a; --tile:#0a1226; --tile-ink:#efe6d2;
+  --c-hist:#8fa9e0; --c-filo:#e9c37a; --c-teo:#c9a3c4; --c-lit:#8cc2ac; --teo-soft:#2a2440;
+  --barbg:#0a1226; --barink:#efe6d2; --barline:#2e4470; --barmuted:#7f93b8;
+  --bar:#0a1226; --shadow:none; --hl:#3a3320; --hl-on:#5c4f2a; --glass:#172a4d;
+  --kc1:#e9c37a; --kc2:#9db7f0; --kc3:#8cc2ac; color-scheme:dark}
+:root[data-modo] body{background:var(--bg)}
+:root[data-modo] .label{color:var(--gold)}
+
+/* ---- Barra superior ---- */
+:root[data-modo] .bar{background:var(--barbg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--barline)}
+:root[data-modo] .bar a.home{color:var(--barink);font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:0}
+:root[data-modo] .bar a.home img{display:none}
+:root[data-modo] .bar .ibtn{background:transparent;border-color:var(--barline);color:var(--barink);border-radius:6px}
+:root[data-modo] .bar .ibtn.acc{background:var(--oro);border-color:var(--oro);color:#1e1a12}
+:root[data-modo] .bar-ic{border-color:var(--barline);color:var(--barink);border-radius:6px}
+:root[data-modo] .bar .modos{background:transparent;border-color:var(--barline);border-radius:6px}
+:root[data-modo] .bar .modos button{color:var(--barmuted);border-radius:4px}
+:root[data-modo] .bar .modos button[aria-pressed="true"]{background:var(--oro);color:#1e1a12;box-shadow:none}
+
+/* ---- Superficies: papel plano, esquinas pequeñas, sin vidrio ---- */
+:root[data-modo] :is(.p-texto,.panel,.drop,.cmp,.cmp-par,.ms,.icb,.nav2,.seg,.ibtn,.vdia,.pk-f select,.bloque,details.acc,.search,.card,.plan,.buscar1,.ini-lupa,.forma){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line)}
+:root[data-modo] :is(.panel,.drop,.cmp,.cmp-par,.ms,.bloque,details.acc,.search,.card,.plan,.forma,.destaca){border-radius:6px}
+:root[data-modo] :is(.icb,.nav2,.ibtn,.btn,.go,.chips button,.chip,.qt-tabs button,.dlg-tabs button,.cmp-pares button,.cmp-com .chips button,.tagsx span,.genero span,.buscar1,.pk-f select,.ini-lupa,.mn-chip,.plan-ok){border-radius:6px}
+:root[data-modo] .nav2 button + button{border-left-color:var(--line)}
+:root[data-modo] :is(.chips button,.chip,.qt-tabs button,.cmp-pares button,.cmp-com .chips button,.tagsx span,.genero span){background:transparent;border-color:var(--line);color:var(--ink)}
+:root[data-modo] :is(.chips button,.chip):hover{border-color:var(--gold);background:var(--hl)}
+:root[data-modo] :is(.cmp-pares button,.cmp-com .chips button)[aria-pressed="true"]{border-color:var(--gold);background:var(--hl);color:var(--ink)}
+:root[data-modo] :is(.go,.btn.primary,.ibtn.acc,.plan-ok,.ms .ms-go){background:var(--accent);background-image:none;border-color:var(--accent);color:var(--accent-ink);box-shadow:none;border-radius:6px;font-weight:700;letter-spacing:.01em}
+:root[data-modo] .btn.ghost{color:var(--accent);border-color:var(--accent)}
+:root[data-modo] .ms .ms-go.sec,:root[data-modo] .ms .ms-go.ms-tx{background:transparent;color:var(--accent);border-color:var(--line)}
+:root[data-modo] :is(.go,.icb,.ini-pasaje,.chips.ejemplos button):active{transform:scale(.985)}
+
+/* Página de papel: filete doble como hoja impresa */
+:root[data-modo] :is(.p-texto,.vdia){border-radius:4px;border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--bg),0 7px 0 -3px var(--line)!important;background:var(--surface);background-image:none!important}
+:root[data-modo] .vdia::before{display:none}
+
+/* ---- Inicio ---- */
+:root[data-modo] .saludo-h{color:var(--gold);font:700 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+:root[data-modo] .portada-t{color:var(--ink);text-shadow:none;font-weight:400}
+:root[data-modo] .portada-he{color:var(--gold)}
+:root[data-modo] .portada-s{color:var(--muted)}
+:root[data-modo] .ini-pasaje{background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:6px;min-height:60px;padding:0 14px 0 10px;box-shadow:none}
+:root[data-modo] .ini-pasaje:hover{border-color:var(--oro)}
+:root[data-modo] .ini-pasaje .ti{--cc:var(--oro);border-radius:8px}
+:root[data-modo] .ini-pasaje .ti::before{border-radius:8px 8px 40% 40%}
+:root[data-modo] .ini-pasaje .tx small{color:var(--barmuted)}
+:root[data-modo="noche"] .ini-pasaje .tx small{color:#5a4a28}
+:root[data-modo] .ini-pasaje .chev{stroke:var(--accent-ink)}
+:root[data-modo] .ini-lupa{width:60px;height:60px;border-radius:6px;color:var(--ink)}
+:root[data-modo] .ini-lupa[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:root[data-modo] .buscar1{border-radius:6px}
+:root[data-modo] .buscar1:focus-within{border-color:var(--gold);box-shadow:none}
+:root[data-modo] .vdia{padding:18px 16px 16px}
+:root[data-modo] .vdia-top .label{color:var(--gold)}
+:root[data-modo] .vdia-top span:last-child{color:var(--muted);font:600 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+:root[data-modo] .vdia-tx{color:var(--ink)}
+:root[data-modo] .vdia-ref{color:var(--muted);font:600 .72rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+/* Palabras hebreas al margen, como una Biblia de estudio */
+:root[data-modo] .vdia-claves{border-left:1px solid var(--line);padding-left:10px}
+:root[data-modo] .vdia-claves .label{display:none}
+:root[data-modo] .vdia-cards{width:108px;gap:8px}
+:root[data-modo] .vdia-card{border:0;border-top:0;background:transparent;box-shadow:none;border-radius:4px;text-align:right;padding:4px 4px 6px;transition:background .18s,transform .18s}
+:root[data-modo] .vdia-card .w{font-size:1.45rem;line-height:1.25;color:var(--kc);filter:none}
+:root[data-modo] .vdia-card .x{font-style:italic;color:var(--muted)}
+:root[data-modo] .vdia-card .g{color:var(--ink);font-weight:600}
+:root[data-modo] .vdia-card.on,:root[data-modo] .vdia-card:hover{background:color-mix(in srgb,var(--kc) 12%,transparent);box-shadow:none;border-color:transparent}
+:root[data-modo] .vdia-acts .go{border-radius:6px}
+:root[data-modo] .vdia-acts .icb{border-radius:6px}
+:root[data-modo] .recientes h2{color:var(--gold);letter-spacing:.14em;font-weight:700}
+:root[data-modo] .chips.ejemplos button.libros{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---- Pasaje: franja de color con la cita, página de papel debajo ---- */
+:root[data-modo] .appbar{background:var(--barbg);color:var(--barink);backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:10px;padding-bottom:6px;margin:-26px calc(50% - 50vw) 0;padding-inline:calc(50vw - 50% + 12px)}
+:root[data-modo] .appbar.compacta{background:var(--barbg);color:var(--barink);border-bottom:1px solid var(--barline)}
+:root[data-modo] .appbar .t{color:var(--barink);font-family:var(--serif);font-weight:400;font-size:1.2rem}
+:root[data-modo] .appbar :is(.icb,.nav2){background:transparent;border-color:var(--barline);color:var(--barink)}
+:root[data-modo] .appbar .nav2 button{color:var(--barink)}
+:root[data-modo] .appbar .nav2 button + button{border-left-color:var(--barline)}
+:root[data-modo] .appbar .icb span{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+:root[data-modo] .p-hero{margin:-22px calc(50% - 50vw) 0;padding:4px calc(50vw - 50% + 16px) 78px;background:var(--barbg);color:var(--barink);gap:4px}
+@media (min-width:761px){:root[data-modo] .appbar{margin:-26px -16px 0;padding-inline:12px;border-radius:8px 8px 0 0} :root[data-modo] .p-hero{margin:-22px -16px 0;padding-inline:16px;border-radius:0 0 8px 8px}}
+:root[data-modo] .p-hero h1{color:var(--barink);text-shadow:none}
+:root[data-modo] .p-hero h1 .cv{color:var(--oro)}
+:root[data-modo] .p-hero h1 .cv::after{background:linear-gradient(90deg,var(--oro),color-mix(in srgb,var(--oro) 40%,transparent))}
+:root[data-modo] .p-hero p{color:var(--barmuted);font-size:.9rem}
+:root[data-modo] .p-hero .or-hero{font-family:var(--heb);direction:rtl;text-align:right;color:var(--oro);font-size:1.25rem}
+:root[data-modo] .seg{margin-top:-78px;position:relative;z-index:2;background:transparent;border:1px solid var(--barline);border-radius:6px;padding:3px}
+:root[data-modo] .seg button{color:var(--barmuted);border-radius:4px;min-height:34px}
+:root[data-modo] .seg button[aria-pressed="true"]{background:var(--oro);color:#1e1a12}
+:root[data-modo] .seg .seg-strong[aria-pressed="true"]{background:var(--barink);color:var(--barbg)}
+:root[data-modo] .p-texto{margin-top:-6px;padding:20px 18px 16px}
+:root[data-modo] .p-texto .es{font-size:1.32rem;line-height:1.65}
+:root[data-modo] .p-texto .or{color:var(--ink)}
+:root[data-modo] .p-texto .ver{font:600 .7rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+:root[data-modo] .vlist li button{border-radius:4px}
+:root[data-modo] .vlist li button sup{color:var(--gold)}
+:root[data-modo] .es-s{color:var(--gold)}
+:root[data-modo] .es-w{border-bottom-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+/* Cuatro lecturas: tarjetas de papel con barra de color, icono 3D y nombre */
+:root[data-modo] .rc{background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 28%,var(--line));border-top:3px solid var(--cc);border-radius:6px;box-shadow:0 1px 0 var(--line);padding:14px 4px 12px}
+:root[data-modo="noche"] .rc{background:color-mix(in srgb,var(--cc) 9%,var(--surface))}
+:root[data-modo] .rc:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--cc) 60%,transparent);border-color:var(--cc)}
+:root[data-modo] .rc .ico{border-radius:12px}
+:root[data-modo] .rc b{color:var(--ink);font-weight:700}
+:root[data-modo] .p-acts .icb{border-radius:6px}
+
+/* ---- Lecturas: pestañas inferiores y hoja ---- */
+:root[data-modo] .tabs{background:var(--barbg);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--barline);box-shadow:none}
+:root[data-modo] .tab{color:var(--barmuted);border-radius:0}
+:root[data-modo] .tab[aria-selected="true"]{color:var(--barink)}
+:root[data-modo] .tab small{color:var(--barmuted)}
+:root[data-modo] .tab i{background:var(--barline)}
+:root[data-modo] dialog.dlg{background:var(--bg);border-radius:0}
+@media (max-width:640px){:root[data-modo] dialog.dlg{border-radius:14px 14px 0 0}}
+:root[data-modo] .dlg-h{background:var(--barbg);color:var(--barink);border-bottom:1px solid var(--barline)}
+:root[data-modo] .dlg-h .icb{background:transparent;border-color:var(--barline);color:var(--barink)}
+:root[data-modo] .dlg-top .tt b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+:root[data-modo] .dlg-top .tt span{color:var(--barmuted)}
+:root[data-modo] .dlg-tabs button{background:transparent;border-color:var(--barline);color:var(--barmuted)}
+:root[data-modo] .dlg-tabs button[aria-selected="true"]{background:var(--cc);border-color:var(--cc);color:#fff}
+:root[data-modo] .dlg-h .ibtn{background:transparent;border-color:var(--barline);color:var(--barink)}
+:root[data-modo] .panel h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,6.5vw,2.1rem)}
+:root[data-modo] .destaca{background:color-mix(in srgb,var(--cc) 10%,var(--surface))}
+:root[data-modo] .num,:root[data-modo] .lx-n{background:transparent;color:var(--gold);border-color:var(--line)}
+:root[data-modo] .lx-ln{border-radius:6px;background:transparent}
+
+/* ---- Secciones: barra inferior en el celular, pestañas en escritorio ---- */
+@media (max-width:760px){
+  :root[data-modo] .vistas-in{background:var(--barbg);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--barline);box-shadow:none}
+  :root[data-modo] .vistas button{color:var(--barmuted);border-radius:0}
+  :root[data-modo] .vistas button[aria-selected="true"]{color:var(--barink);background:transparent}
+  :root[data-modo] .vistas button[aria-selected="true"]::after{background:var(--oro)}
+}
+@media (min-width:761px){
+  :root[data-modo] .vistas{background:var(--accent-soft);border-color:var(--line);border-radius:6px}
+  :root[data-modo] .vistas button{border-radius:4px}
+  :root[data-modo] .vistas button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+}
+
+/* ---- Comparación ---- */
+:root[data-modo] .cmp-h{background:var(--accent-soft);border-bottom-color:var(--line)}
+:root[data-modo] .cmp-h :is(.nav,.stg){background:var(--surface);border-color:var(--line);border-radius:6px;color:var(--ink)}
+:root[data-modo] .cmp-h .stg[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--hl)}
+:root[data-modo] .cmp-nota{background:var(--accent-soft)}
+:root[data-modo] .sn-h select{border-radius:6px}
+:root[data-modo] .sn-dic-h{background:var(--barbg);color:var(--barink)}
+:root[data-modo="noche"] option{background:#172a4d;color:#efe6d2}
+
+/* ---- Asistente y palabras ---- */
+:root[data-modo] .mn-card{border-radius:6px}
+:root[data-modo] .mn-chip.on,:root[data-modo] .as-mia{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:root[data-modo] .pl-top li i{background:var(--gold)}
+:root[data-modo] .accesos .bub{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:none}
