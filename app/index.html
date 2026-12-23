@@ -606,21 +606,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   --c-hist:#8fa9f2; --c-filo:#e9c37a; --c-teo:#b49be6; --c-lit:#6cc4ae; --teo-soft:rgba(180,155,230,.14);
   --bar:rgba(11,16,36,.55); --shadow:0 -6px 24px rgba(0,0,0,.4); --hl:rgba(233,195,122,.22); --hl-on:rgba(233,195,122,.45);
   --glass:rgba(21,27,56,.58); color-scheme:dark}
-.cielo{display:none}
-:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .cielo{display:block;position:fixed;left:0;right:0;top:0;height:min(640px,80vh);z-index:0;pointer-events:none;overflow:hidden}
-.cielo svg{display:none;width:100%;height:100%}
-:root[data-modo="noche"] .escena.noche,:root[data-modo="claro"] .escena.claro,:root[data-modo="medio"] .escena.medio{display:block}
-.cielo .nube{animation:ci-bruma 26s ease-in-out infinite alternate}.cielo .nube.b2{animation-duration:34s;animation-direction:alternate-reverse}
-.cielo .aves{animation:ci-aves 9s ease-in-out infinite}
-@keyframes ci-aves{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-6px)}}
-@media (min-width:761px){:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .cielo{height:100vh}}
-.cielo .tw{animation:ci-tw 3.6s ease-in-out infinite}
-.cielo .halo{animation:ci-luna 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.cielo .bruma{animation:ci-bruma 16s ease-in-out infinite alternate}
-.cielo .bruma.b2{animation-duration:22s}
-@keyframes ci-tw{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes ci-luna{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
-@keyframes ci-bruma{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
 :root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) main{position:relative;z-index:1}
 @media (min-width:761px){:root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .vistas-in{position:relative;z-index:2}}
 :root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .bar{border-bottom-color:transparent}
@@ -716,10 +701,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 #inicio > *:nth-child(2){animation-delay:.08s} #inicio > *:nth-child(3){animation-delay:.16s} #inicio > *:nth-child(4){animation-delay:.24s}
 #pasaje:not([hidden]) .cuatro .rc{animation:sube .5s cubic-bezier(.2,.8,.2,1) both}
 #pasaje .cuatro .rc:nth-child(2){animation-delay:.06s} #pasaje .cuatro .rc:nth-child(3){animation-delay:.12s} #pasaje .cuatro .rc:nth-child(4){animation-delay:.18s}
-@media (prefers-reduced-motion:reduce){.cielo *,#inicio > *,#pasaje .rc{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#inicio > *,#pasaje .rc{animation:none!important}}
 
 /* ===== Inicio en una pantalla, apariencia natural (21-12): sin escena ilustrada ni vidrio ===== */
-.cielo{display:none!important}
 :root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) :is(.p-texto,.panel,.drop,.cmp,.cmp-par,.ms,.chips button,.icb,.nav2,.seg,.modos,.ibtn,.vdia,.pk-f select,.bloque,details.acc){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 :root[data-modo="noche"] .buscar1{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 :root:is([data-modo="noche"],[data-modo="claro"],[data-modo="medio"]) .bar{border-bottom-color:var(--line)}
@@ -831,81 +815,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 <div id="apertura" aria-label="Conociendo" role="button" title="Toca para entrar"></div>
 <script src="apertura.js"></script>
 <script src="registro.js" defer></script>
-<div class="cielo" aria-hidden="true">
-  <svg class="escena noche" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="ci-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050918"/><stop offset=".42" stop-color="#101838"/><stop offset=".64" stop-color="#2a2f5e"/><stop offset=".8" stop-color="#4e4668"/><stop offset="1" stop-color="#0b1024"/></linearGradient>
-      <radialGradient id="ci-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".6"/><stop offset=".35" stop-color="#e9b96a" stop-opacity=".2"/><stop offset="1" stop-color="#e9b96a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="ci-luna" cx=".4" cy=".38" r=".65"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f0c674"/></radialGradient>
-      <linearGradient id="ci-lago" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2148"/><stop offset="1" stop-color="#0b1024"/></linearGradient>
-      <linearGradient id="ci-ref" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d08c" stop-opacity=".7"/><stop offset="1" stop-color="#f3d08c" stop-opacity="0"/></linearGradient>
-      <linearGradient id="ci-fin" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#0b1024" stop-opacity="0"/><stop offset="1" stop-color="#0b1024"/></linearGradient>
-      <filter id="ci-b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
-      <filter id="ci-b12" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
-    </defs>
-    <rect width="390" height="520" fill="url(#ci-cielo)"/>
-    <path id="ci-e1" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
-    <path id="ci-e2" class="tw" stroke="#fff6dd" stroke-width="2.1" stroke-linecap="round"/>
-    <circle class="halo" cx="398" cy="212" r="175" fill="url(#ci-halo)"/>
-    <circle cx="398" cy="212" r="58" fill="url(#ci-luna)"/>
-    <path id="ci-m1" fill="#323866" opacity=".85" filter="url(#ci-b3)"/>
-    <g class="bruma"><ellipse cx="190" cy="282" rx="280" ry="18" fill="#d2cce0" opacity=".16" filter="url(#ci-b12)"/></g>
-    <path id="ci-m2" fill="#1b2148"/>
-    <g class="bruma b2"><ellipse cx="220" cy="318" rx="260" ry="14" fill="#c2bed6" opacity=".13" filter="url(#ci-b12)"/></g>
-    <path id="ci-m3" fill="#0f1432"/>
-    <rect x="0" y="352" width="390" height="168" fill="url(#ci-lago)"/>
-    <rect x="372" y="354" width="30" height="120" fill="url(#ci-ref)" filter="url(#ci-b3)"/>
-    <g stroke="#f3d08c" stroke-linecap="round" opacity=".55"><path d="M360 368h40"/><path d="M366 380h30"/><path d="M372 392h20"/></g>
-    <rect width="390" height="520" fill="url(#ci-fin)"/>
-  </svg>
-  <svg class="escena claro" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="cl-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6faee8"/><stop offset=".4" stop-color="#b3d6f5"/><stop offset=".62" stop-color="#e3f0fb"/><stop offset=".76" stop-color="#fcefd9"/><stop offset="1" stop-color="#f6f7fa"/></linearGradient>
-      <radialGradient id="cl-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset=".25" stop-color="#fff2c8" stop-opacity=".75"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
-      <linearGradient id="cl-lago" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcdcf3"/><stop offset="1" stop-color="#f6f7fa"/></linearGradient>
-      <linearGradient id="cl-ref" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
-      <linearGradient id="cl-fin" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#f6f7fa" stop-opacity="0"/><stop offset="1" stop-color="#f6f7fa"/></linearGradient>
-      <filter id="cl-b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
-      <filter id="cl-b6" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
-      <filter id="cl-b12" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
-    </defs>
-    <rect width="390" height="520" fill="url(#cl-cielo)"/>
-    <circle class="halo" cx="92" cy="176" r="150" fill="url(#cl-sol)"/>
-    <circle cx="92" cy="176" r="24" fill="#fffaf0"/>
-    <g class="nube" fill="#fff" filter="url(#cl-b6)"><ellipse cx="236" cy="96" rx="78" ry="16" opacity=".9"/><ellipse cx="282" cy="86" rx="44" ry="14" opacity=".85"/><ellipse cx="330" cy="150" rx="70" ry="12" opacity=".75"/></g>
-    <g class="nube b2" fill="#fff" filter="url(#cl-b6)"><ellipse cx="60" cy="70" rx="64" ry="12" opacity=".8"/><ellipse cx="170" cy="190" rx="56" ry="10" opacity=".7"/></g>
-    <g class="aves" fill="none" stroke="#4a5d7f" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M300 204q4-4 8 0q4-4 8 0"/><path d="M322 196q3.5-3.5 7 0q3.5-3.5 7 0"/><path d="M312 214q3-3 6 0q3-3 6 0"/></g>
-    <path id="cl-m1" fill="#a6c0dd" opacity=".9" filter="url(#cl-b3)"/>
-    <g class="bruma"><ellipse cx="200" cy="284" rx="280" ry="16" fill="#fff" opacity=".55" filter="url(#cl-b12)"/></g>
-    <path id="cl-m2" fill="#86b294"/>
-    <path id="cl-m3" fill="#5e9471"/>
-    <rect x="0" y="352" width="390" height="168" fill="url(#cl-lago)"/>
-    <rect x="80" y="354" width="24" height="110" fill="url(#cl-ref)" filter="url(#cl-b3)"/>
-    <g stroke="#ffffff" stroke-linecap="round" opacity=".8"><path d="M72 370h40"/><path d="M78 382h28"/><path d="M84 394h16"/></g>
-    <rect width="390" height="520" fill="url(#cl-fin)"/>
-  </svg>
-  <svg class="escena medio" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="cm-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c97f5a"/><stop offset=".3" stop-color="#e5a476"/><stop offset=".56" stop-color="#f3cd98"/><stop offset=".76" stop-color="#f1e0bf"/><stop offset="1" stop-color="#e8e3d8"/></linearGradient>
-      <radialGradient id="cm-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2d2" stop-opacity=".95"/><stop offset=".3" stop-color="#ffcf86" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf86" stop-opacity="0"/></radialGradient>
-      <linearGradient id="cm-arena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ad7c"/><stop offset="1" stop-color="#e8e3d8"/></linearGradient>
-      <linearGradient id="cm-fin" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#e8e3d8" stop-opacity="0"/><stop offset="1" stop-color="#e8e3d8"/></linearGradient>
-      <filter id="cm-b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
-      <filter id="cm-b12" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
-    </defs>
-    <rect width="390" height="520" fill="url(#cm-cielo)"/>
-    <circle class="halo" cx="296" cy="214" r="160" fill="url(#cm-sol)"/>
-    <circle cx="296" cy="214" r="32" fill="#ffe9b8"/>
-    <g class="aves" fill="none" stroke="#6b3d26" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M304 166q4-4 8 0q4-4 8 0"/><path d="M326 158q3.5-3.5 7 0q3.5-3.5 7 0"/></g>
-    <path id="cm-m1" fill="#c98e69" opacity=".85" filter="url(#cm-b2)"/>
-    <g class="bruma"><ellipse cx="200" cy="270" rx="280" ry="18" fill="#fff1d8" opacity=".4" filter="url(#cm-b12)"/></g>
-    <path id="cm-m2" fill="#a5654a"/>
-    <path id="cm-m3" fill="#c48d5d"/>
-    <rect x="0" y="350" width="390" height="170" fill="url(#cm-arena)"/>
-    <g class="palma"><path d="M78 366q4 -29 -4 -58" fill="none" stroke="#5a3424" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(74 308) scale(1.0)" fill="#5a3424"><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-160)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-125)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-80)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-40)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-5)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(25)"/></g></g><g class="palma"><path d="M98 370q4 -20 -4 -40" fill="none" stroke="#5a3424" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(94 330) scale(0.75)" fill="#5a3424"><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-160)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-125)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-80)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-40)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(-5)"/><path d="M0 0c-8-9-22-10-32-1c10-4 21-3 32 1z" transform="rotate(25)"/></g></g>
-    <rect width="390" height="520" fill="url(#cm-fin)"/>
-  </svg>
-</div>
 <header class="bar"><div class="bar-in">
   <a class="home" href="../index.html" id="home-link"><img src="iconos/icono-192.png" alt=""><span>Conociendo</span></a>
   <span class="sp"></span>
@@ -2489,21 +2398,17 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     var cat=acc("Catálogo de formas literarias", false, "37 formas"); renderFormas(cat.inn, L.formas); b.append(cat);
   }
 
-  // Cielo del modo noche: estrellas y montes con pinos (siempre iguales, sin azar real)
-  (function(){
-    var seed=11, rnd=function(){ seed=(seed*9301+49297)%233280; return seed/233280; };
-    function estrellas(n){ var d=""; for(var i=0;i<n;i++){ d+="M"+(rnd()*390).toFixed(1)+" "+(rnd()*240).toFixed(1)+"h.01"; } return d; }
-    function monte(y0, amp, f, ph, pinos, roca){
-      var d="M0 520 L0 "+y0;
-      for(var x=0; x<=390; x+=6){ var b=y0+amp*Math.sin(x/f+ph)+amp*.4*Math.sin(x/(f*.37)+ph*2)+(roca?(rnd()-.5)*roca:0);
-        if(pinos){ var h=6+rnd()*13; d+=" L"+x+" "+b.toFixed(1)+" L"+(x+3)+" "+(b-h).toFixed(1)+" L"+(x+6)+" "+b.toFixed(1); } else { d+=" L"+x+" "+b.toFixed(1); } }
-      return d+" L390 520 Z";
-    }
-    var p={"ci-e1":estrellas(90),"ci-e2":estrellas(18),"ci-m1":monte(250,20,70,1.2,false),"ci-m2":monte(298,11,55,2.4,true),"ci-m3":monte(340,7,40,.6,true)};
-    p["cl-m1"]=monte(256,16,80,2.0,false); p["cl-m2"]=monte(300,9,60,.8,true); p["cl-m3"]=monte(338,6,44,1.9,true);
-    p["cm-m1"]=monte(236,30,62,.4,false,10); p["cm-m2"]=monte(288,18,48,1.7,false,8); p["cm-m3"]=monte(334,6,90,2.6,false);
-    Object.keys(p).forEach(function(id){ var e=$(id); if(e) e.setAttribute("d", p[id]); });
-  })();
+  // ---------- Modo de lectura: Noche · Día (claro) · Mediodía (medio) ----------
+  var COLOR_BARRA={claro:"#6faee8",medio:"#c97f5a",noche:"#0b1024"};
+  function aplicarModo(m, guardar){
+    var root=document.documentElement;
+    if(m){ root.setAttribute("data-modo",m); } else { root.removeAttribute("data-modo"); }
+    document.querySelectorAll(".modos button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.modo===m ? "true":"false"); });
+    if(m && COLOR_BARRA[m]){ document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){ x.setAttribute("content", COLOR_BARRA[m]); }); }
+    if(guardar){ try{ localStorage.setItem("lector-modo", m); }catch(e){} }
+  }
+  document.querySelectorAll(".modos button").forEach(function(b){ b.addEventListener("click", function(){ aplicarModo(b.dataset.modo, true); }); });
+  (function(){ var m=null; try{ m=localStorage.getItem("lector-modo"); }catch(e){} aplicarModo(m==="noche" ? "noche" : m==="medio" ? "medio" : "claro", false); })();
 
   // Versículo del día (texto de la Reina-Valera 1909 guardado en la app)
   var VDIA=["Deuteronomio 6:4","Salmos 90:2","Isaías 40:8","Juan 1:1","Lamentaciones 3:22","Malaquías 3:6","Éxodo 34:6","Números 23:19","Isaías 57:15","Salmos 145:3","Jeremías 9:24","Hebreos 13:8","Santiago 1:17","Juan 1:14","Isaías 46:9","Salmos 139:7","Romanos 11:33","Apocalipsis 4:8","Nehemías 9:6","Levítico 23:4","Deuteronomio 7:9","Salmos 19:1","Isaías 6:3","Juan 4:24","1 Juan 4:8","Miqueas 7:18","Éxodo 3:14","Salmos 33:6","Proverbios 9:10","Habacuc 2:14"];
