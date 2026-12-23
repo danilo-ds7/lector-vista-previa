@@ -965,6 +965,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       <div id="lt-pers" role="group" aria-label="Personaje"></div>
       <div id="lt-sg" role="group" aria-label="Vista"><button type="button" data-t="linea">Línea</button><button type="button" data-t="mapa">Mapa</button></div>
       <button type="button" id="lt-lado" aria-pressed="false">De lado</button>
+      <button type="button" id="lt-mu" aria-pressed="true" aria-expanded="false" aria-controls="lt-mp" aria-label="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+      <div id="lt-mp" hidden><button type="button" id="lt-mt">Apagar música</button><label>Volumen <input type="range" id="lt-vo" min="0" max="100" step="5"></label><small id="lt-mc"></small></div>
     </div>
     <div class="ltc" id="lt-c"></div>
   </dialog>
@@ -2219,6 +2221,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     box.textContent=""; if(window.PLDic){ (function pinta(c){ $("dlgs-s").textContent=c; PLDic.render(box, c, {onStrong:pinta}); })(cod); } else box.append(el("p","nt","Diccionarios no disponibles sin conexión."));
     if(!dl.open) dl.showModal();
   }
+  document.body.append($("dlg-strong"));   // fuera de su pantalla: dentro de una sección oculta el diálogo no se vería
   $("dlgs-x").addEventListener("click", function(){ $("dlg-strong").close(); });
   function strongOn(){ try{ return JSON.parse(localStorage.getItem("sinc-strong")||"false"); }catch(e){ return false; } }
   var TAGS={};
@@ -2273,7 +2276,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   }
   // Momento de las líneas de tiempo que corresponde al pasaje (lineas.js)
   function pasajeLinea(E){ return E.cap1 ? [E.nl,E.r.cap,1,999] : [E.nl,E.r.cap,E.r.ver,E.r.ver]; }
-  LINEAS.iniciar({libros:ORDEN, estudiar:estudiar, nativo:esNativo()});
+  LINEAS.iniciar({libros:ORDEN, estudiar:estudiar, nativo:esNativo(), strong:abrirStrong});
   function pintarPasaje(E){
     var key=refPasaje(E), cu=$("cuatro");
     // En el capítulo, los botones de lectura van antes del texto largo; en el versículo, después
@@ -2404,7 +2407,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   }
   // ---------- Línea de tiempo (datos propios: estudio/tiempo.json) ----------
   function anioTxt(a){ a=Math.round(a); return a<0 ? Math.abs(a)+" a. C." : a+" d. C."; }
-  var LINEA_LIBRO={abraham:{l:[1],n:"Abraham"},moises:{l:[2,3,4,5],n:"Moisés"},david:{l:[9,10,13,19],n:"David"},jesus:{l:[40,41,42,43],n:"Jesús"},pablo:{l:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],n:"Pablo"}};
+  var LINEA_LIBRO={abraham:{l:[1],n:"Abraham"},moises:{l:[2,3,4,5],n:"Moisés"},jueces:{l:[7,8],n:"los jueces"},david:{l:[9,10,13,19],n:"David"},reyes:{l:[11,12,14],n:"los reyes"},profetas:{l:[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39],n:"los profetas"},jesus:{l:[40,41,42,43],n:"Jesús"},pablo:{l:[44,45,46,47,48,49,50,51,52,53,54,55,56,57],n:"Pablo"}};
   function tlX(a){ var S=[[-2150,-1050,0,28],[-1050,-400,28,70],[-400,110,70,100]]; for(var i=0;i<S.length;i++){ var q=S[i]; if(a<=q[1]||i===S.length-1){ a=Math.max(q[0],Math.min(q[1],a)); return q[2]+(a-q[0])/(q[1]-q[0])*(q[3]-q[2]); } } return 100; }
   function verTiempo(b, E, antes){
     estJSON("tiempo").then(function(T){
@@ -2425,7 +2428,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       var ejes=el("div","tl-ejes"); [-2000,-1500,-1200,-1000,-800,-600,-400,-200,0,100].forEach(function(a){ var e=el("span",null,a<0?Math.abs(a)+" a.C.":a+" d.C."); e.style.left=tlX(a)+"%"; ejes.append(e); });
       inn.append(pista, ejes); tl.append(inn); bl.append(tl, det);
       var sl=null; Object.keys(LINEA_LIBRO).forEach(function(k){ if(LINEA_LIBRO[k].l.indexOf(E.nl)>=0) sl=k; });
-      var bt=el("button","icb",sl ? "Línea de tiempo de "+LINEA_LIBRO[sl].n : "Líneas de tiempo de personajes"); bt.type="button"; bt.onclick=function(){ $("dlg").close(); LINEAS.abrir(sl||LINEAS.ultima(), null, pasajeLinea(E)); }; bl.append(bt);
+      var bt=el("button","icb",sl ? "Línea de tiempo de "+LINEA_LIBRO[sl].n : "Ver las líneas de tiempo"); bt.type="button"; bt.onclick=function(){ $("dlg").close(); LINEAS.abrir(sl||LINEAS.ultima(), null, pasajeLinea(E)); }; bl.append(bt);
       bl.append(el("p","nt2",T.nota+" Fuentes: "+T.fuentes.join(" · ")));
       if(antes && antes.parentNode===b) b.insertBefore(bl, antes); else b.append(bl);
       requestAnimationFrame(function(){ var w=inn.offsetWidth, c=(tlX(ini)+tlX(fin))/2/100*w; tl.scrollLeft=Math.max(0, c-tl.clientWidth/2); });

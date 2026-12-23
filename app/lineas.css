@@ -64,3 +64,28 @@ dialog.dlg.dlg-lt.lado[open]{position:fixed;inset:auto;top:0;left:100vw;margin:0
 @media (max-height:480px){.dlg-lt .ltc-h span{-webkit-line-clamp:2;min-height:2.56em}.dlg-lt h3{font-size:1.5rem}}
 .dlg-lt.lado .ltc-h span{-webkit-line-clamp:2;min-height:2.56em}.dlg-lt.lado h3{font-size:1.5rem}
 @media (max-height:480px) and (max-width:1000px){dialog.dlg.dlg-lt{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
+/* Verso clave con palabras Strong */
+.ltc-ve{margin:12px 0;border-left:3px solid var(--oro);padding:2px 0 2px 14px}.ltc-ve blockquote{margin:0;font-family:var(--serif);font-size:1.22rem;line-height:1.4}
+.ltc-ve figcaption{margin-top:6px;font-size:.82rem;color:var(--muted)}
+.dlg-lt .ltc-st{display:inline;border:0;background:none;color:inherit;font:inherit;padding:0;border-bottom:2px solid var(--oro);line-height:inherit}.dlg-lt .ltc-st:hover{background:var(--hl)}
+/* Reyes y profetas enlazados */
+.ltc-ep{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0;font-size:.92rem;color:var(--muted)}.ltc-ep b{color:var(--ink)}
+.ltc-ep button{min-height:44px;border:1px solid var(--oro);border-radius:6px;background:none;color:var(--ink);padding:0 11px}
+/* Reyes: Israel arriba y Judá abajo. El reino del momento elegido queda encendido y el otro, en penumbra */
+.ltc-cinta.reinos{display:flex}.ltc-re{position:sticky;left:0;z-index:2;flex:none;display:grid;grid-template-rows:48px 48px;margin-top:28px;background:var(--surface);border-right:1px solid var(--line)}
+.ltc-re span{display:flex;align-items:center;padding:0 9px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.reinos[data-k="n"] .ltc-re .n,.reinos[data-k="s"] .ltc-re .s,.reinos[data-k="u"] .ltc-re span{color:var(--ink);background:var(--hl)}
+.ltc-co{display:grid;grid-template-rows:48px 48px;width:190px}
+.ltc-co .ltc-h,.ltc-ot{display:flex;align-items:center;gap:8px;width:100%;height:48px;padding:0 10px;text-align:left}
+.dlg-lt .ltc-co .ltc-h span{min-height:0;-webkit-line-clamp:2}
+.ltc-co .ltc-h::before{top:0;left:0;width:100%}.ltc-co .ltc-h i,.ltc-co .ltc-h.on i{flex:none;width:14px;height:14px;margin:0}
+.ltc-co .ltc-h.ku{grid-row:1/3;height:96px}.ltc-co .ltc-h.kn::before,.ltc-co .ltc-h.ku::before{background:var(--c-hist)}.ltc-co .ltc-h.ks::before{background:var(--gold)}
+.ltc-ot{position:relative;border:0;background:none;color:var(--muted);font-size:.8rem;opacity:.72}.ltc-ot::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px dotted var(--line)}
+.ltc-ot span{padding-left:22px}
+/* Música */
+.ltc-bar{position:relative}.dlg-lt #lt-mu{width:44px;padding:0;display:grid;place-items:center}
+#lt-mu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#lt-mu[aria-pressed="true"]{background:var(--oro);border-color:var(--oro);color:#1e1a12}
+#lt-mu[aria-pressed="false"]{opacity:.75;background:linear-gradient(to top right,transparent 47%,currentColor 47%,currentColor 53%,transparent 53%)}
+#lt-mp{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:100%;z-index:5;display:grid;gap:10px;width:260px;padding:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5)}#lt-mp[hidden]{display:none}
+#lt-mt{min-height:44px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:700}#lt-mp label{display:grid;gap:4px;font-size:.9rem}#lt-vo{width:100%;min-height:32px;accent-color:var(--oro)}#lt-mp small{font-size:.8rem;color:var(--muted)}
+@media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) .ltc-bar{gap:6px;padding-inline:10px}.dlg-lt:not(.lado) .ltc-bar>button{padding:0 9px}.dlg-lt:not(.lado) #lt-sg button{padding:0 6px}.dlg-lt:not(.lado) .ltc-co{width:186px}}

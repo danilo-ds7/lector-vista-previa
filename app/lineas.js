@@ -1,10 +1,10 @@
-// Líneas de tiempo de Abraham, Moisés, David, Jesús y Pablo dentro de la app.
+// Líneas de tiempo dentro de la app: Abraham, Moisés, jueces, David, reyes, profetas, Jesús y Pablo.
 // Datos: lineas/*.json (los arma scripts/lineas_app.py desde las líneas del sitio). Todo ocurre dentro de la app, también el mapa.
 (function(){
   "use strict";
   var ORDEN_L=[], NS="http://www.w3.org/2000/svg", CACHE="lineas-medios";
   var app={}, datos={}, idx=null, IX=null, D=null;
-  var E={s:null, n:1, tab:"linea", lu:null, v:null, r:null};   // línea, momento, vista, lugar elegido, encuadre del mapa, pasaje en estudio
+  var E={s:null, n:1, tab:"linea", lu:null, v:null, r:null, m:null};   // línea, momento, vista, lugar elegido, encuadre, pasaje en estudio, mapa en uso
   function $(id){ return document.getElementById(id); }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function bt(c,x,f){ var b=el("button",c,x); b.type="button"; if(f) b.onclick=f; return b; }
@@ -62,7 +62,7 @@
     var c=$("lt-c"), s=E.s;
     Promise.all([indice(), cargar(s)]).then(function(R){
       if(s!==E.s) return; D=R[1];
-      cabecera(); if(E.tab==="mapa") vistaMapa(c); else vistaLinea(c);
+      cabecera(); musica(); if(E.tab==="mapa") vistaMapa(c); else vistaLinea(c);
     }).catch(function(){ c.textContent=""; c.append(el("p","ltc-err","No se pudo abrir la línea de tiempo. Conéctate a internet una vez para que quede guardada en la app.")); });
   }
   function cabecera(){
@@ -71,23 +71,34 @@
     var o=p.querySelector('[aria-pressed="true"]'); p.scrollLeft=o.offsetLeft-p.clientWidth/2+o.offsetWidth/2;
     document.querySelectorAll("#lt-sg button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.t===E.tab); });
   }
-  function dentro(k){ var m=IX.mapas[D.mapa].caja, l=D.lugares[k].ll; return l[1]>m[0] && l[1]<m[1] && l[0]>m[2] && l[0]<m[3]; }
-  function lugaresDe(m){ return (m.l||[]).filter(dentro); }
+  function cabe(k,mp){ var m=IX.mapas[mp].caja, l=D.lugares[k].ll; return l[1]>m[0] && l[1]<m[1] && l[0]>m[2] && l[0]<m[3]; }
+  function dentro(k){ return cabe(k,E.m); }
+  function lugaresDe(m){ return (m.l||[]).filter(function(k){ return D.mapas.some(function(x){ return cabe(k,x); }); }); }
+  // El mapa más cercano donde caben todos los lugares; si no hay lugares, el más amplio
+  function mapaPara(ks){ var u=D.mapas[D.mapas.length-1]; return ks.length ? D.mapas.filter(function(x){ return ks.every(function(k){ return cabe(k,x); }); })[0]||u : u; }
 
+  // Rey del otro reino en el año del momento: [nombre, desde, hasta, reino, momento]
+  function reyDe(k,x){ var a=-x.y; return D.reyes.filter(function(r){ return r[3]===k && r[1]>=a && r[2]<=a; }).pop(); }
   function vistaLinea(c){
     var viejo=c.querySelector(".ltc-cinta"), sc=viejo && viejo.dataset.s===E.s ? viejo.scrollLeft : null;
     var m=D.momentos[E.n-1], lk=lugaresDe(m)[0];
     c.textContent="";
     var ci=el("div","ltc-cinta"), fila=el("div","ltc-fila"); ci.dataset.s=E.s;
     D.caps.forEach(function(k){
-      var g=el("div","ltc-cap"), h=el("div","ltc-hs"), t=el("h4"); t.append(el("span",null,k[0]));
+      var g=el("div","ltc-cap"), h=el("div","ltc-hs"+(D.reyes?" dos":"")), t=el("h4"); t.append(el("span",null,k[0]));
       for(var n=k[1]; n<=k[2]; n++) (function(n){
         var x=D.momentos[n-1], b=bt("ltc-h"+(x.r.length?" r":"")+(n===E.n?" on":""),null,function(){ ir(n,true); });
-        b.append(el("i"), el("span",null,x.t)); if(n===E.n) b.setAttribute("aria-current","true"); h.append(b);
+        b.append(el("i"), el("span",null,x.t)); if(n===E.n) b.setAttribute("aria-current","true");
+        if(!D.reyes){ h.append(b); return; }
+        var co=el("div","ltc-co"); b.classList.add("k"+x.k); co.append(b); h.append(co);
+        if(x.k!=="u"){ var otro=reyDe(x.k==="n"?"s":"n",x), c=otro ? bt("ltc-ot",null,function(){ ir(otro[4],true); }) : el("div","ltc-ot");
+          c.append(el("span",null,otro ? otro[0] : x.k==="s" ? "Israel, en la dispersión" : "")); if(otro) c.setAttribute("aria-label","Mientras tanto, en "+(x.k==="n"?"Judá":"Israel")+": "+otro[0]);
+          if(x.k==="n") co.append(c); else co.prepend(c); }
       })(n);
       g.append(t,h); fila.append(g);
     });
-    ci.append(fila); c.append(ci);
+    ci.append(fila); c.append(ci); ci.classList.toggle("reinos",!!D.reyes); ci.dataset.k=m.k||"";
+    if(D.reyes){ var le=el("div","ltc-re"); le.setAttribute("aria-hidden","true"); le.append(el("span","n","Israel"), el("span","s","Judá")); ci.prepend(le); }
     ci.onkeydown=function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(d && D.momentos[E.n-1+d]){ e.preventDefault(); ir(E.n+d,true); } };
 
     var f=el("div","ltc-ficha"), tx=el("div","ltc-tx"), fo=null;
@@ -95,12 +106,14 @@
       fo=el("figure","ltc-fo"); var im=el("img"); im.alt=m.i.alt; im.src="lineas/"+m.i.s;
       im.onerror=function(){ fo.remove(); f.classList.add("sf"); }; fo.append(im, el("figcaption",null,m.i.c));
     } else if(lk){
-      fo=el("div","ltc-fo"); var A=IX.mapas[D.mapa], hu=m.a||D.lugares[lk].du, p=xy(D.lugares[lk].ll), z=A.w*.07, s=sv("svg",{viewBox:[p[0]-z,p[1]-z,2*z,2*z].join(" "),preserveAspectRatio:"xMidYMid slice","aria-hidden":"true"});
+      E.m=mapaPara([lk]); fo=el("div","ltc-fo"); var A=IX.mapas[E.m], hu=m.a||D.lugares[lk].du, p=xy(D.lugares[lk].ll), z=A.w*.33/(A.caja[1]-A.caja[0]), s=sv("svg",{viewBox:[p[0]-z,p[1]-z,2*z,2*z].join(" "),preserveAspectRatio:"xMidYMid slice","aria-hidden":"true"});
       s.append(sv("image",{href:"lineas/"+A.src,width:A.w,height:A.h}), sv("circle",{cx:p[0],cy:p[1],r:z*.08,fill:hu?"#fff":"#b3261e",stroke:hu?"#b3261e":"#fff","stroke-width":z*.03}));
       var bm=bt("ltc-mini",null,function(){ verLugar(lk); }); bm.setAttribute("aria-label","Ver "+D.lugares[lk].n+" en el mapa"); bm.append(s, el("span",null,D.lugares[lk].n+(m.a?" · sitio aproximado":hu?" · ubicación discutida o tradicional":""))); fo.append(bm);
     }
     if(fo) f.append(fo); else f.classList.add("sf");
-    tx.append(el("span","ltc-f",m.f), el("h3",null,m.t), el("p",null,m.x));
+    tx.append(el("span","ltc-f",m.f+(m.k==="n"?" · Reino de Israel":m.k==="s"?" · Reino de Judá":"")), el("h3",null,m.t), el("p",null,m.x));
+    if(m.s) tx.append(verso(m.s));
+    if(m.z) tx.append(epoca(m.z));
     var ac=el("div","ltc-ac"), act=E.r && m.r.filter(function(r){ return toca(r,E.r); })[0], otros=m.r.filter(function(r){ return r!==act; });
     if(act) ac.append(bt("p","Volver a "+app.libros[E.r[0]-1]+" "+E.r[1]+(E.r[3]>=999?"":":"+E.r[2]),cerrar));
     otros.slice(0,act?2:3).forEach(function(r,i){ ac.append(bt(!i&&!act?"p":"","Estudiar "+ref(r),function(){ cerrar(); app.estudiar(ref(r)); })); });
@@ -125,17 +138,44 @@
     ci.scrollTo({left:on.offsetLeft-(ci.clientWidth-on.offsetWidth)/2, behavior:quieto?"auto":"smooth"});
   }
 
-  // ---------- Fotos y mapas sin conexión (el texto ya queda guardado con la app) ----------
+  // Verso clave del momento: las palabras marcadas abren su ficha Strong en el diccionario de la app
+  function verso(s){
+    var f=el("figure","ltc-ve"), q=el("blockquote"), p=0;
+    s.m.forEach(function(w){ q.append(s.tr.slice(p,w[0])); var b=bt("ltc-st",s.tr.slice(w[0],w[1]),function(){ app.strong(w[2]); }); b.setAttribute("aria-label",b.textContent+", palabra clave "+w[2]); q.append(b); p=w[1]; });
+    q.append(s.tr.slice(p)); f.append(q, el("figcaption",null,s.c+" · Traducción propia desde el "+(s.g==="el"?"griego":"hebreo")+". Toca una palabra subrayada.")); return f;
+  }
+  // Enlaces entre reyes y profetas: [nombre, reino, línea, momento]
+  function epoca(z){
+    var d=el("div","ltc-ep"); d.append(el("span",null,E.s==="reyes" ? (z.length>1?"Profetas de la época:":"Profeta de la época:") : "En tiempos de:"));
+    z.forEach(function(x){ var t=x[0]+(x[1]?" ("+x[1]+")":""); d.append(x[2] ? bt("",t,function(){ abrir(x[2],x[3]); }) : el("b",null,t)); }); return d;
+  }
+
+  // ---------- Música: encendida al abrir la línea, con botón y volumen; la app recuerda la elección ----------
+  var au=null, vol=.45, on=true;
+  try{ on=localStorage.getItem("lector-lineas-musica")!=="no"; var g0=parseFloat(localStorage.getItem("lector-lineas-volumen")); if(g0>=0&&g0<=1) vol=g0; }catch(e){}
+  function guarda(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function musica(){
+    var d=$("dlg-lt"), b=$("lt-mu");
+    if(!au){ au=new Audio(); au.loop=true; au.preload="none"; }
+    au.volume=vol; b.setAttribute("aria-pressed",on); $("lt-mt").textContent=on?"Apagar música":"Encender música";
+    if(!on||!d.open||document.hidden){ au.pause(); return; }
+    var u="lineas/"+D.musica.s; if(au.getAttribute("src")!==u) au.src=u;
+    $("lt-mc").textContent=D.musica.c;
+    var p=au.play(); if(p) p.catch(function(){});
+  }
+  function panelMusica(ver){ $("lt-mp").hidden=!ver; $("lt-mu").setAttribute("aria-expanded",ver); }
+
+  // ---------- Fotos, mapas y música sin conexión (el texto ya queda guardado con la app) ----------
   function botonDescarga(donde){
     if(app.nativo || !window.caches) return;
-    var firma=IX.firma, b=bt("ltc-des","Descargar fotos y mapas para usarlos sin conexión ("+String(IX.mb).replace(".",",")+" MB)");
+    var firma=IX.firma, b=bt("ltc-des","Descargar fotos, mapas y música para usarlos sin conexión ("+String(IX.mb).replace(".",",")+" MB)");
     try{ if(localStorage.getItem("lector-lineas-medios")===firma){ return; } }catch(e){}
     b.onclick=function(){
       b.disabled=true; var hechos=0, pend=IX.medios.slice();
       caches.open(CACHE).then(function(k){
         function uno(){ var u=pend.shift(); if(!u) return Promise.resolve(); return k.add(new Request("lineas/"+u,{cache:"no-cache"})).then(function(){ hechos++; b.textContent="Descargando "+hechos+" de "+IX.medios.length+"…"; return uno(); }); }
         return Promise.all([uno(),uno(),uno(),uno()]);
-      }).then(function(){ try{ localStorage.setItem("lector-lineas-medios",firma); }catch(e){} b.textContent="Fotos y mapas guardados en la app"; })
+      }).then(function(){ try{ localStorage.setItem("lector-lineas-medios",firma); }catch(e){} b.textContent="Fotos, mapas y música guardados en la app"; })
         .catch(function(){ b.disabled=false; b.textContent="No se completó la descarga. Toca para intentar de nuevo"; });
     };
     donde.append(b);
@@ -143,7 +183,7 @@
 
   // ---------- El mapa ----------
   function merc(a){ return Math.log(Math.tan(Math.PI/4+a*Math.PI/360)); }
-  function xy(ll){ var M=IX.mapas[D.mapa], c=M.caja; return [(ll[1]-c[0])/(c[1]-c[0])*M.w, (merc(c[3])-merc(ll[0]))/(merc(c[3])-merc(c[2]))*M.h]; }
+  function xy(ll){ var M=IX.mapas[E.m], c=M.caja; return [(ll[1]-c[0])/(c[1]-c[0])*M.w, (merc(c[3])-merc(ll[0]))/(merc(c[3])-merc(c[2]))*M.h]; }
   function verLugar(k){ E.lu=k; E.v=null; E.tab="mapa"; pintar(); }
   var movio=false;
   function vistaMapa(c){
@@ -152,24 +192,32 @@
     var cr=el("span","ltc-cr","Copernicus DEM · Natural Earth"), lu=el("div","ltc-lu"); lu.id="lt-lu";
     z.append(s,zo,cr); w.append(z,lu); c.append(w);
     if(!E.lu) E.lu=lugaresDe(D.momentos[E.n-1])[0]||null;
-    if(!E.v) encuadrar();
+    if(!E.v){ var ls=lugaresDe(D.momentos[E.n-1]); E.m=mapaPara(E.lu&&ls.indexOf(E.lu)<0?[E.lu]:ls); encuadrar(); }
     mapa(); arrastre(z); lugar();
   }
   function encuadrar(){
-    var b=$("lt-mz"), W=b.clientWidth, H=b.clientHeight, M=IX.mapas[D.mapa], ls=lugaresDe(D.momentos[E.n-1]);
+    var b=$("lt-mz"), W=b.clientWidth, H=b.clientHeight, M=IX.mapas[E.m], ls=lugaresDe(D.momentos[E.n-1]);
     var ks=E.lu && ls.indexOf(E.lu)<0 ? [E.lu] : ls; if(!ks.length) ks=Object.keys(D.lugares).filter(dentro);
     var q=ks.map(function(k){ return xy(D.lugares[k].ll); }), xs=q.map(function(a){ return a[0]; }), ys=q.map(function(a){ return a[1]; });
-    var x0=Math.min.apply(0,xs), x1=Math.max.apply(0,xs), y0=Math.min.apply(0,ys), y1=Math.max.apply(0,ys), w=Math.max((x1-x0)*1.5,(y1-y0)*1.6*W/H,M.w*.22);
+    var x0=Math.min.apply(0,xs), x1=Math.max.apply(0,xs), y0=Math.min.apply(0,ys), y1=Math.max.apply(0,ys), w=Math.max((x1-x0)*1.5,(y1-y0)*1.6*W/H,M.w*Math.min(.22,2.4/(M.caja[1]-M.caja[0])));
     E.v=[(x0+x1)/2-w/2,(y0+y1)/2-w*H/W/2,w]; tope();
   }
   function tope(){
-    var b=$("lt-mz"), M=IX.mapas[D.mapa], k=b.clientHeight/b.clientWidth, x=E.v[0], y=E.v[1], w=E.v[2], cx=x+w/2, cy=y+w*k/2;
-    w=Math.max(M.w*.03,Math.min(w,M.w,M.h/k)); E.v=[Math.max(0,Math.min(M.w-w,cx-w/2)),Math.max(0,Math.min(M.h-w*k,cy-w*k/2)),w];
+    var b=$("lt-mz"), M=IX.mapas[E.m], k=b.clientHeight/b.clientWidth, x=E.v[0], y=E.v[1], w=E.v[2], cx=x+w/2, cy=y+w*k/2;
+    w=Math.max(M.w*Math.min(.03,.5/(M.caja[1]-M.caja[0])),Math.min(w,M.w,M.h/k)); E.v=[Math.max(0,Math.min(M.w-w,cx-w/2)),Math.max(0,Math.min(M.h-w*k,cy-w*k/2)),w];
   }
-  function zoom(f){ var b=$("lt-mz"), k=b.clientHeight/b.clientWidth, v=E.v, n=v[2]/f; E.v=[v[0]+(v[2]-n)/2,v[1]+(v[2]-n)*k/2,n]; tope(); }
+  // Al alejar más allá del borde, pasa al mapa más amplio de la línea (Abraham, reyes y profetas tienen dos)
+  function ampliar(){
+    var o=D.mapas[D.mapas.indexOf(E.m)+1], b=$("lt-mz"), A=IX.mapas[E.m], c=A.caja, v=E.v; if(!o) return false;
+    if(v[2]<Math.min(A.w,A.h*b.clientWidth/b.clientHeight)-1) return false;
+    var y=v[1]+v[2]*b.clientHeight/b.clientWidth/2, lo=c[0]+(v[0]+v[2]/2)/A.w*(c[1]-c[0]), me=merc(c[3])-y/A.h*(merc(c[3])-merc(c[2])), la=(Math.atan(Math.exp(me))-Math.PI/4)*360/Math.PI;
+    var gr=v[2]/A.w*(c[1]-c[0])*1.6; E.m=o; var B=IX.mapas[o], p=xy([la,lo]), w=gr/(B.caja[1]-B.caja[0])*B.w;
+    E.v=[p[0]-w/2,p[1]-w*b.clientHeight/b.clientWidth/2,w]; tope(); return true;
+  }
+  function zoom(f){ if(f<1 && ampliar()) return; var b=$("lt-mz"), k=b.clientHeight/b.clientWidth, v=E.v, n=v[2]/f; E.v=[v[0]+(v[2]-n)/2,v[1]+(v[2]-n)*k/2,n]; tope(); }
   function mapa(){
     var b=$("lt-mz"); if(!b) return;
-    var W=b.clientWidth, H=b.clientHeight, M=IX.mapas[D.mapa], v=E.v, k=W/v[2], ls=lugaresDe(D.momentos[E.n-1]), s=$("lt-sv"), pts=sv("g",{}), txt=sv("g",{}), oc=[];
+    var W=b.clientWidth, H=b.clientHeight, M=IX.mapas[E.m], v=E.v, k=W/v[2], ls=lugaresDe(D.momentos[E.n-1]), s=$("lt-sv"), pts=sv("g",{}), txt=sv("g",{}), oc=[];
     function P(ll){ var a=xy(ll); return [(a[0]-v[0])*k,(a[1]-v[1])*k]; }
     s.textContent=""; s.append(sv("image",{href:"lineas/"+M.src,x:-v[0]*k,y:-v[1]*k,width:M.w*k,height:M.h*k,preserveAspectRatio:"none"}));
     D.caminos.forEach(function(t){ var d=t.map(function(p){ return P(p).map(function(n){ return n.toFixed(1); }).join(); }).join(" ");
@@ -206,11 +254,11 @@
   }
   function lugar(){
     var b=$("lt-lu"), p=E.lu && D.lugares[E.lu], m=D.momentos[E.n-1]; b.textContent=""; b.scrollTop=0;
-    if(!p){ b.append(el("h3",null,"Lugares de "+D.n), el("p",null,"Toca un punto para ver qué ocurrió allí. El trazo azul es el camino, aproximado.")); return; }
-    b.append(el("h3",null,p.n), el("p",null,"Hoy: "+p.hoy));
+    if(!p){ b.append(el("h3",null,"Lugares de "+D.n), el("p",null,"Toca un punto para ver qué ocurrió allí."+(D.caminos.length?" El trazo azul es el camino, aproximado.":""))); return; }
+    b.append(el("h3",null,p.n), p.hoy ? el("p",null,"Hoy: "+p.hoy) : "");
     if(m.a && (m.l||[]).indexOf(E.lu)>=0) b.append(el("p","ltc-du","El texto bíblico no da el sitio exacto de «"+m.t+"». El punto es aproximado."));
     else if(p.du) b.append(el("p","ltc-du","Ubicación discutida, aproximada o tradicional."));
-    if(p.x) b.append(el("p",null,p.x));
+    if(p.x||p.arq[0]) b.append(el("p",null,p.x||p.arq[0]));
     var u=el("ul");
     D.momentos.forEach(function(x,i){ if((x.l||[]).indexOf(E.lu)<0) return; var li=el("li"), q=bt(i+1===E.n?"on":"",null,function(){ ir(i+1); }); q.append(document.createTextNode(x.t), el("small",null,x.r[0]?refLarga(x.r[0]):x.f)); li.append(q); u.append(li); });
     if(u.children.length) b.append(el("h4",null,"Lo que pasó aquí"), u);
@@ -219,6 +267,12 @@
   function deLado(){ var d=$("dlg-lt"), on=d.classList.toggle("lado"); $("lt-lado").setAttribute("aria-pressed",on); E.v=null; pintar(); }
   function iniciar(o){
     app=o;
+    $("dlg-lt").addEventListener("close",function(){ if(au) au.pause(); panelMusica(false); });
+    document.addEventListener("visibilitychange",function(){ if(D&&au) musica(); });
+    $("lt-mu").onclick=function(){ panelMusica($("lt-mp").hidden); };
+    $("lt-mt").onclick=function(){ on=!on; guarda("lector-lineas-musica",on?"si":"no"); musica(); };
+    var vo=$("lt-vo"); vo.value=vol*100; vo.oninput=function(){ vol=vo.value/100; guarda("lector-lineas-volumen",vol); if(au) au.volume=vol; };
+    $("dlg-lt").addEventListener("pointerdown",function(e){ if(!e.target.closest("#lt-mp,#lt-mu")) panelMusica(false); });
     $("lt-x").onclick=cerrar; $("lt-lado").onclick=deLado;
     document.querySelectorAll("#lt-sg button").forEach(function(b){ b.onclick=function(){ E.tab=b.dataset.t; E.v=null; pintar(); }; });
     var rz; addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){ var d=$("dlg-lt"); if(!d.open) return; if(innerWidth>innerHeight && d.classList.contains("lado")) deLado(); else if(E.tab==="mapa"){ E.v=null; pintar(); } },150); });
