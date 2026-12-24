@@ -97,7 +97,9 @@
   "berrin2004": "Berrin, S. L. (2004). The Pesher Nahum Scroll from Qumran: An Exegetical Study of 4Q169. Brill.",
   "charlesworth1990": "Charlesworth, J. H. (Ed.). (1990). John and the Dead Sea Scrolls. Crossroad.",
   "fitzmyer1961": "Fitzmyer, J. A. (1961). Qumrân and the interpolated paragraph in 2 Cor 6,14–7,1. Catholic Biblical Quarterly, 23(3), 271–280.",
-  "kobelski1981": "Kobelski, P. J. (1981). Melchizedek and Melchirešaʿ (CBQ Monograph Series 10). Catholic Biblical Association."
+  "kobelski1981": "Kobelski, P. J. (1981). Melchizedek and Melchirešaʿ (CBQ Monograph Series 10). Catholic Biblical Association.",
+  "yadin2002": "Yadin, Y., Greenfield, J. C., Yardeni, A., & Levine, B. A. (2002). The Documents from the Bar Kokhba Period in the Cave of Letters: Hebrew, Aramaic and Nabatean-Aramaic Papyri. Israel Exploration Society.",
+  "albright1937": "Albright, W. F. (1937). A Biblical Fragment from the Maccabaean Age: The Nash Papyrus. Journal of Biblical Literature, 56(3), 145–176."
  },
  "temas": [
   {
@@ -154,7 +156,13 @@
     "ulrich2010",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q2 (4QGenᵇ), frag. 1, col. I, 1–5",
+     "t": "En el principio creó Dios los cielos y la tierra. La tierra estaba desordenada y vacía, y el Espíritu de Dios se movía sobre las aguas. Dios dijo que hubiera luz, vio que era buena y la separó de las tinieblas. Es el mismo relato y en el mismo orden de nuestras Biblias."
+    }
+   ]
   },
   {
    "ref": "Génesis 6:1",
@@ -182,6 +190,16 @@
     "enoc",
     "gigantes",
     "1qapgen"
+   ],
+   "dice": [
+    {
+     "r": "1QapGen (1Q20), col. II, 1–5",
+     "t": "Lamec cuenta que pensó en su corazón que la concepción venía de los Vigilantes, la simiente de los santos y de los nefilim. Turbado por el niño, fue a su mujer Bitenós y le pidió que le jurara por el Altísimo y le dijera toda la verdad."
+    },
+    {
+     "r": "4Q201 (4QEnᵃ), col. III, 1–8",
+     "t": "Los Vigilantes, con Semihazá al frente, bajan en los días de Jared a la cumbre del monte Hermón, y el rollo da la lista de sus jefes."
+    }
    ]
   },
   {
@@ -212,6 +230,16 @@
     "11q13",
     "1qapgen",
     "1qm"
+   ],
+   "dice": [
+    {
+     "r": "1QapGen (1Q20), col. XXII, 14–17",
+     "t": "Melquisedec, rey de Salem, sacó comida y bebida para Abram y para todos sus hombres. Era sacerdote del Dios Altísimo. Bendijo a Abram en nombre del Dios Altísimo, Señor de los cielos y de la tierra, y bendijo al Dios Altísimo, que le entregó a sus enemigos. Abram le dio el diezmo de todos los bienes del rey de Elam y sus aliados."
+    },
+    {
+     "r": "11Q13, col. II, 9–14",
+     "t": "De él, dice el rollo, está escrito en los cánticos de David que Dios se levanta en la asamblea divina y juzga en medio de los seres celestiales. El juicio cae sobre Belial y los espíritus de su lote, que se rebelaron contra los mandatos de Dios. Melquisedec ejecuta la venganza de los juicios de Dios y arranca a los cautivos de la mano de Belial, con todos los seres celestiales de su parte."
+    }
    ]
   },
   {
@@ -240,6 +268,16 @@
    "doc": [
     "4q225",
     "jubileos"
+   ],
+   "dice": [
+    {
+     "r": "4Q225, frag. 2, col. I, 9–13",
+     "t": "El príncipe Mastema se presentó ante Dios y acusó a Abraham a causa de Isaac. Dios dijo a Abraham que tomara a su hijo, el único, al que amaba, y lo ofreciera sobre uno de los montes altos que le señalaría."
+    },
+    {
+     "r": "4Q225, frag. 2, col. II, 1–10",
+     "t": "Isaac pregunta por el cordero, y Abraham responde que Dios lo verá. Isaac pide a su padre: «Átame…». Los ángeles santos están de pie llorando sobre el altar, mientras los ángeles de Mastema se alegran y dicen: «Ahora perecerá». Se prueba si Abraham será hallado fiel. Dios lo llama dos veces, él responde «aquí estoy», y YHWH bendice a Isaac."
+    }
    ]
   },
   {
@@ -266,6 +304,12 @@
    ],
    "doc": [
     "4q252"
+   ],
+   "dice": [
+    {
+     "r": "4Q252, col. V, 1–5",
+     "t": "No faltará gobernante de la tribu de Judá mientras Israel tenga dominio, ni dejará de haber quien se siente en el trono de David. La vara de mando es el pacto del reino, y los millares de Israel son los estandartes, hasta que venga el Mesías de justicia, el renuevo de David. A él y a su descendencia se dio el pacto del reino de su pueblo por todas las generaciones."
+    }
    ]
   },
   {
@@ -292,6 +336,12 @@
    ],
    "doc": [
     "4q158"
+   ],
+   "dice": [
+    {
+     "r": "4Q365, frag. 6a, col. II + 6c, 1–7",
+     "t": "Quedan los finales de un cántico que la Biblia hebrea no trae: Dios es grande y salvador; la esperanza del enemigo pereció y quedó en el olvido; perecieron en aguas impetuosas. Se invita a exaltar al que dio rescate e hizo cosas gloriosas. Después el relato sigue con la partida desde el mar y las aguas de Mara."
+    }
    ]
   },
   {
@@ -317,7 +367,17 @@
     "sanderson1986",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q22 (4QpaleoExodᵐ), col. II, 5–11",
+     "t": "Después de la orden de Dios sobre el Nilo, el rollo añade que Moisés y Aarón fueron al faraón y le repitieron el mensaje completo: YHWH, Dios de los hebreos, manda dejar ir a su pueblo; el agua se volverá sangre, los peces morirán y los egipcios no podrán beber. El texto masorético solo da la orden, sin contar que se cumplió."
+    },
+    {
+     "r": "4Q22, col. XXI, 21–28",
+     "t": "Tras los mandamientos, el pueblo dice que Dios les mostró su gloria y su grandeza, y pide que Moisés se acerque a oír en lugar de ellos. Son palabras de Deuteronomio 5, puestas aquí en Éxodo 20."
+    }
+   ]
   },
   {
    "ref": "Éxodo 30:13",
@@ -343,6 +403,12 @@
    ],
    "doc": [
     "4q159"
+   ],
+   "dice": [
+    {
+     "r": "4Q159, frag. 1, col. II, 6–7",
+     "t": "El dinero de la valoración que cada uno entrega como rescate de su vida es de medio siclo. Lo dará una sola vez en todos sus días. El siclo son veinte geras, según el siclo del santuario."
+    }
    ]
   },
   {
@@ -372,6 +438,20 @@
     "targumim",
     "4q180",
     "11q13"
+   ],
+   "dice": [
+    {
+     "r": "4Q156, frag. 1, 2–7",
+     "t": "En arameo: el sacerdote entra con el incienso más allá del velo y lo pone sobre el fuego delante de YHWH; la nube cubre el arca, y él no morirá. Toma de la sangre y con el dedo rocía sobre la cubierta, hacia el oriente, siete veces. Después degüella el otro animal."
+    },
+    {
+     "r": "4Q180, frag. 1, 1–9",
+     "t": "Interpretación sobre las edades que hizo Dios: antes de crear a los seres preparó sus obras, edad tras edad, y todo quedó grabado. Sobre Azazel y los ángeles dice que engendraron gigantes, y que él hizo heredar la maldad."
+    },
+    {
+     "r": "11Q13, col. II, 2–9",
+     "t": "El rollo junta la ley del jubileo con la remisión de las deudas y la aplica a los últimos días: los cautivos pertenecen a la heredad de Melquisedec, él los hará volver, les proclamará libertad y les quitará la carga de sus maldades. Será en el décimo jubileo, en el Día de la Expiación; ese es «el año de la buena voluntad» para Melquisedec y su ejército, los santos de Dios."
+    }
    ]
   },
   {
@@ -400,6 +480,20 @@
    "doc": [
     "11q19",
     "4qmmt"
+   ],
+   "dice": [
+    {
+     "r": "11Q19, col. XIX, 11–16",
+     "t": "Desde el día en que traigan la ofrenda nueva, el pan de las primicias, contarán siete semanas completas, cincuenta días hasta el día siguiente al séptimo sábado, y entonces ofrecerán vino nuevo para la libación."
+    },
+    {
+     "r": "11Q19, col. XXI, 12–16",
+     "t": "Desde ese día contarán otra vez siete semanas, cincuenta días, y ofrecerán aceite nuevo de las tribus de Israel, como primicia ante YHWH."
+    },
+    {
+     "r": "4QMMT: 4Q394, frags. 3–7, col. I, 1–3",
+     "t": "El año queda completo: trescientos sesenta y cuatro días."
+    }
    ]
   },
   {
@@ -423,11 +517,22 @@
    "nota": "En una carta desde el frente (134 d.C.), Simón bar Kosiba manda traer «palmas y cidros… mirtos y sauces» para celebrar Sucot con sus tropas: las cuatro especies de Levítico 23:40 en uso durante la revuelta. El Rollo del Templo, dos siglos antes, detalla la fiesta de las Cabañas con las cabañas sobre las azoteas del atrio.",
    "fuente": [
     "yadin1971",
-    "yadin1983"
+    "yadin1983",
+    "yadin2002"
    ],
    "doc": [
     "hever",
     "11q19"
+   ],
+   "dice": [
+    {
+     "r": "5/6Ḥev 15 (P. Yadin 57), carta en arameo",
+     "t": "Simón escribe a Judá bar Manasés, en Kiryat Arabaya: le envía dos asnos para que mande hombres que carguen palmas y cidros y los lleven al campamento. Le pide que otros traigan mirtos y sauces, que separe el diezmo de todo y lo envíe, porque el ejército es grande."
+    },
+    {
+     "r": "11Q19, col. XLII, 10–17",
+     "t": "Sobre la azotea del tercer piso habrá columnas unidas con vigas, de ocho codos de alto. Allí se harán cada año las cabañas de la fiesta para los ancianos, los príncipes, los jefes de familia y los jefes de miles y de cientos, que se sentarán en ellas hasta que se ofrezca el holocausto de la fiesta."
+    }
    ]
   },
   {
@@ -456,6 +561,20 @@
     "1qm",
     "4q174",
     "cd"
+   ],
+   "dice": [
+    {
+     "r": "4Q175, líneas 9–13",
+     "t": "Copia el oráculo de Balaam, el hombre de ojos abiertos: lo ve, pero no ahora; lo contempla, pero no de cerca. Saldrá una estrella de Jacob y se levantará un cetro de Israel, que quebrantará a Moab."
+    },
+    {
+     "r": "CD, col. VII, 18–21",
+     "t": "La estrella es el Intérprete de la Ley que vino a Damasco. El cetro es el Príncipe de toda la congregación, y cuando se levante quebrantará a los hijos de Set."
+    },
+    {
+     "r": "1QM, col. XI, 5–7",
+     "t": "La victoria no fue por nuestra fuerza ni por el poder de nuestras manos, sino por la fuerza de Dios, como él lo anunció desde antiguo al hablar de la estrella de Jacob y el cetro de Israel."
+    }
    ]
   },
   {
@@ -475,12 +594,23 @@
     "ley"
    ],
    "t": "El Shemá en las filacterias más antiguas",
-   "nota": "Las filacterias halladas en Qumrán contienen el Shemá, y varias traen también los Diez Mandamientos, costumbre que la tradición rabínica después abandonó. El Papiro Nash (Egipto, s. II a.C.), el texto hebreo bíblico más antiguo conocido antes de Qumrán, también junta el Decálogo y el Shemá. Confirma que «Oye, Israel: YHWH nuestro Dios, YHWH uno es» se recitaba a diario ya en tiempos de Jesús.",
+   "nota": "Entre las filacterias halladas en Qumrán hay algunas con el Shemá y varias con los Diez Mandamientos, costumbre que la tradición rabínica después abandonó. El Papiro Nash (Egipto, s. II a.C.), el texto hebreo bíblico más antiguo conocido antes de Qumrán, también junta el Decálogo y el Shemá. Confirma que «Oye, Israel: YHWH nuestro Dios, YHWH uno es» se recitaba a diario ya en tiempos de Jesús.",
    "fuente": [
     "yadin1969",
-    "tov2012"
+    "tov2012",
+    "albright1937"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q128 (4QPhyl A), líneas 1 y 14–15",
+     "t": "La filacteria copia Deuteronomio 5: Moisés llama a todo Israel a oír los estatutos y los juicios, y el pueblo le pide que se acerque a escuchar lo que diga YHWH nuestro Dios y que se lo transmita."
+    },
+    {
+     "r": "Papiro Nash, líneas 24–25",
+     "t": "Después de los Diez Mandamientos escribe: «Oye, Israel: YHWH nuestro Dios, YHWH es uno», y manda amar a YHWH tu Dios con todo tu corazón."
+    }
+   ]
   },
   {
    "ref": "Deuteronomio 18:18",
@@ -507,6 +637,16 @@
    "doc": [
     "1qs",
     "4q174"
+   ],
+   "dice": [
+    {
+     "r": "4Q175, líneas 5–8",
+     "t": "Dios promete levantar para Israel, de entre sus hermanos, un profeta como Moisés. Pondrá sus palabras en su boca, y pedirá cuentas a quien no escuche lo que el profeta hable en su nombre."
+    },
+    {
+     "r": "1QS, col. IX, 9–11",
+     "t": "Los hombres de la comunidad se regirán por las primeras normas hasta que vengan el profeta y los ungidos de Aarón y de Israel."
+    }
    ]
   },
   {
@@ -535,6 +675,16 @@
    "doc": [
     "murabbaat",
     "11q19"
+   ],
+   "dice": [
+    {
+     "r": "Mur 19 (P. Mur. 19), líneas 1–9",
+     "t": "En Masada, el año seis, José hijo de Naqsán declara que por su propia voluntad despide y repudia a Miriam, hija de Jonatán, que antes fue su mujer. Ella queda libre para irse y ser esposa de cualquier hombre judío que quiera, y ese escrito es su acta de divorcio."
+    },
+    {
+     "r": "11Q19, col. LVII, 15–19",
+     "t": "El rey no tomará mujer de las naciones, sino de la casa de su padre. No tomará otra además de ella, porque solo ella estará con él todos los días de su vida. Si ella muere, podrá casarse con otra de su familia."
+    }
    ]
   },
   {
@@ -559,7 +709,13 @@
     "ulrich2010",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q37 (4QDeutʲ), col. XII, 13–14",
+     "t": "Cuando el Altísimo repartió la heredad a las naciones y separó a los hijos de Adán, fijó los límites de los pueblos según el número de los hijos de Dios."
+    }
+   ]
   },
   {
    "ref": "Deuteronomio 32:43",
@@ -584,7 +740,13 @@
     "ulrich2010",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q44 (4QDeutᵠ), frag. 5, col. II, 6–11",
+     "t": "Llama a los cielos a cantar de gozo con él y a todos los seres divinos a postrarse ante él. Da el motivo: vengará la sangre de sus hijos, devolverá la venganza a sus enemigos, pagará a los que lo aborrecen y hará expiación por la tierra de su pueblo."
+    }
+   ]
   },
   {
    "ref": "Josué 6:26",
@@ -603,7 +765,7 @@
     "historia"
    ],
    "t": "La maldición sobre el que reedifique Jericó, aplicada a un contemporáneo",
-   "nota": "El Apócrifo de Josué cita la maldición de Josué 6:26 y la aplica a «un hombre maldito, un Belial», que con sus dos hijos reconstruye la ciudad y derrama sangre en Jerusalén. Los Testimonia copian ese mismo pasaje tras tres textos mesiánicos. Se ha pensado en Juan Hircano y sus hijos, o en Simón Macabeo, asesinado con dos hijos en Jericó (1 Macabeos 16).",
+   "nota": "El Apócrifo de Josué cita la maldición de Josué 6:26 y la aplica a «un hombre maldito, un Belial», y habla de dos «instrumentos de violencia» que reconstruyen la ciudad y derraman sangre en Jerusalén. Los Testimonia copian ese mismo pasaje tras tres textos mesiánicos. Se ha pensado en Juan Hircano y sus hijos, o en Simón Macabeo, asesinado con dos hijos en Jericó (1 Macabeos 16).",
    "fuente": [
     "djd22",
     "djd5"
@@ -611,6 +773,16 @@
    "doc": [
     "4q378",
     "4q174"
+   ],
+   "dice": [
+    {
+     "r": "4Q379, frag. 22, col. II, 7–14",
+     "t": "Cuando Josué terminó de alabar a Dios, dijo: maldito el hombre que reedifique esta ciudad; con su primogénito la fundará y con su hijo menor le pondrá las puertas. Y aparece un maldito, uno de Belial, para ser trampa de su pueblo y espanto de sus vecinos. Los dos serán instrumentos de violencia: volverán a levantar la ciudad, con muralla y torres, para hacer de ella una fortaleza de maldad, y derramarán sangre como agua en Sion."
+    },
+    {
+     "r": "4Q175, líneas 21–30",
+     "t": "Copia el mismo pasaje como última de sus cuatro citas, y termina con la sangre derramada en Jerusalén."
+    }
    ]
   },
   {
@@ -636,7 +808,13 @@
     "djd17",
     "ulrich2010"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q51 (4QSamᵃ), col. X, 6–9",
+     "t": "Nahas, rey de los hijos de Amón, oprimía con dureza a los hijos de Gad y de Rubén: a todos les sacaba el ojo derecho, y no daba a Israel quien lo salvara. No quedó al otro lado del Jordán nadie a quien no se lo hubiera sacado, salvo siete mil hombres que escaparon de los amonitas y entraron en Jabes de Galaad. Cerca de un mes después, Nahas subió y acampó contra Jabes."
+    }
+   ]
   },
   {
    "ref": "2 Samuel 7:14",
@@ -662,6 +840,12 @@
    ],
    "doc": [
     "4q174"
+   ],
+   "dice": [
+    {
+     "r": "4Q174, frags. 1–2, col. I, 10–13",
+     "t": "Tras citar la promesa a David, el rollo explica: este hijo es el renuevo de David, que se levantará con el Intérprete de la Ley en Sion en los últimos días. Y añade a Amós: la cabaña caída de David es aquel que se levantará para salvar a Israel."
+    }
    ]
   },
   {
@@ -680,14 +864,20 @@
    "tema": [
     "texto"
    ],
-   "t": "El Job arameo termina antes",
-   "nota": "El Targum de Job de la cueva 11, la traducción bíblica más extensa de Qumrán, termina en 42:11, sin la lista de bienes y las hijas de Job (42:12-17). Puede ser que el traductor tuviera un texto más corto o que el rollo acabara ahí. El Talmud recuerda que un targum de Job fue retirado de circulación en el siglo I (Shabat 115a).",
+   "t": "El Job arameo, hasta donde llega el rollo",
+   "nota": "El Targum de Job de la cueva 11 es la traducción bíblica más extensa de Qumrán. Su última columna conservada llega a 42:11 y al comienzo del 42:12 («y Dios bendijo a Job»); lo que seguía se perdió, así que no sabemos si traía la lista de bienes y las hijas de Job. El Talmud recuerda que un targum de Job fue retirado de circulación en el siglo I (Shabat 115a).",
    "fuente": [
     "sokoloff1974",
     "djd23"
    ],
    "doc": [
     "targumim"
+   ],
+   "dice": [
+    {
+     "r": "11Q10, col. XXXVIII, 2–9",
+     "t": "En arameo: Dios oyó la voz de Job y por causa de él perdonó los pecados de sus amigos. Se volvió a Job con misericordia y le dio el doble de todo lo que tenía. Vinieron sus amigos, sus hermanos y sus conocidos, comieron con él en su casa y lo consolaron por todo el mal. Cada uno le dio una cordera y un anillo de oro. Y Dios bendijo a Job… aquí se corta el rollo."
+    }
    ]
   },
   {
@@ -714,7 +904,13 @@
     "flint1997",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "5/6ḤevPs (5/6Ḥev 1b), frags. 8–9, 12",
+     "t": "Me rodearon perros, una banda de malvados me cercó; horadaron mis manos y mis pies. El escriba puso «sus manos» por «mis manos», un descuido de una letra; el verbo se lee כארו."
+    }
+   ]
   },
   {
    "ref": "Salmos 37:11",
@@ -741,6 +937,12 @@
    ],
    "doc": [
     "4q171"
+   ],
+   "dice": [
+    {
+     "r": "4Q171, frags. 1–2, col. II, 8–11",
+     "t": "Los mansos heredarán la tierra y se gozarán en abundante paz. Se refiere a la congregación de los pobres, que aceptan el tiempo de la aflicción y serán librados de todas las trampas de Belial. Después disfrutarán de la tierra y se saciarán."
+    }
    ]
   },
   {
@@ -768,6 +970,16 @@
    "doc": [
     "11q11",
     "exorcismos"
+   ],
+   "dice": [
+    {
+     "r": "11Q11, col. V, 4–11",
+     "t": "De David, palabras para decir en el nombre de YHWH cuando el demonio venga de noche. Se le pregunta: «¿Quién eres tú, nacido de hombre y de la simiente de los santos?». Tu rostro es engaño y tus cuernos son ilusión. Eres tiniebla y no luz, iniquidad y no justicia. YHWH te hará bajar a lo profundo del Seol y cerrará sobre ti las puertas de bronce."
+    },
+    {
+     "r": "11Q11, col. VI, 3–14",
+     "t": "Copia el Salmo 91 con pequeñas diferencias: el que habita al abrigo del Altísimo dice a YHWH «mi refugio»; no temerá el terror de la noche ni la flecha que vuela de día; Dios manda a sus ángeles que lo guarden en sus caminos y lo lleven en las manos. Al final, los presentes responden «Amén, amén. Selah»."
+    }
    ]
   },
   {
@@ -793,6 +1005,12 @@
    ],
    "doc": [
     "barki"
+   ],
+   "dice": [
+    {
+     "r": "4Q434, frag. 1, col. I, 1–4",
+     "t": "Bendice, alma mía, al Señor por todas sus maravillas, y bendito sea su nombre, porque libró la vida del pobre. No despreció al humilde ni olvidó la angustia de los necesitados. Oyó el clamor de los huérfanos, abrió los ojos de los humildes para que vieran sus caminos, circuncidó sus corazones y los salvó por su misericordia."
+    }
    ]
   },
   {
@@ -820,6 +1038,12 @@
    "doc": [
     "11q13",
     "1qm"
+   ],
+   "dice": [
+    {
+     "r": "11Q13, col. II, 9–14",
+     "t": "De él, dice el rollo, está escrito en los cánticos de David que Dios se levanta en la asamblea divina y juzga en medio de los seres celestiales. El juicio cae sobre Belial y los espíritus de su lote, que se rebelaron contra los mandatos de Dios. Melquisedec ejecuta la venganza de los juicios de Dios y arranca a los cautivos de la mano de Belial, con todos los seres celestiales de su parte."
+    }
    ]
   },
   {
@@ -846,6 +1070,12 @@
    ],
    "doc": [
     "11qpsa"
+   ],
+   "dice": [
+    {
+     "r": "11Q5 (11QPsᵃ), col. XVII, 2–3",
+     "t": "Fiel es Dios en sus palabras y bondadoso en todas sus obras. Y el estribillo: bendito sea YHWH y bendito su nombre para siempre jamás."
+    }
    ]
   },
   {
@@ -872,6 +1102,12 @@
    ],
    "doc": [
     "11qpsa"
+   ],
+   "dice": [
+    {
+     "r": "11Q5 (11QPsᵃ), col. XXVIII, 3–12",
+     "t": "Aleluya de David, hijo de Isaí. Yo era el menor de mis hermanos, y mi padre me puso a cuidar su rebaño. Mis manos hicieron una flauta y mis dedos una lira, y di gloria a YHWH. Dios envió a su profeta Samuel para ungirme. Mis hermanos eran altos y hermosos, pero YHWH no los escogió. Me tomó de detrás del rebaño, me ungió con aceite santo y me hizo príncipe de su pueblo."
+    }
    ]
   },
   {
@@ -899,6 +1135,16 @@
    "doc": [
     "11qpsa",
     "jonatan"
+   ],
+   "dice": [
+    {
+     "r": "11Q5 (11QPsᵃ), col. XVIII, 1–8",
+     "t": "Júntense para dar a conocer la salvación de Dios y no se cansen de contar su poder a los sencillos. Para eso fue dada la sabiduría: para dar a conocer la gloria de YHWH y sus muchas obras. El que glorifica al Altísimo es aceptado como quien presenta una ofrenda."
+    },
+    {
+     "r": "4Q448, col. II, 1–9",
+     "t": "Pide al Santo por el rey Jonatán y por toda la congregación de Israel, que está en los cuatro vientos de los cielos: que haya paz para todos y que sea bendito el nombre de Dios."
+    }
    ]
   },
   {
@@ -919,13 +1165,19 @@
     "texto"
    ],
    "t": "«La joven concebirá»: el rollo y el masorético coinciden",
-   "nota": "El Gran Rollo de Isaías lee «la ʿalmá (la joven) concebirá y dará a luz un hijo» igual que el texto masorético; la Septuaginta tradujo parthénos, «virgen», que es la forma que cita Mateo 1:23. La única diferencia está en el verbo: el rollo trae «y llamará» (él), el masorético «y llamarás» o «llamará ella», la Septuaginta «llamarás».",
+   "nota": "El Gran Rollo de Isaías lee «la ʿalmá (la joven) concebirá y dará a luz un hijo» igual que el texto masorético; la Septuaginta tradujo parthénos, «virgen», que es la forma que cita Mateo 1:23. La diferencia está en el verbo: el rollo trae «y llamará» (él), el masorético «y llamarás» o «llamará ella», la Septuaginta «llamarás».",
    "fuente": [
     "djd32",
     "tov2012"
    ],
    "doc": [
     "1qisaa"
+   ],
+   "dice": [
+    {
+     "r": "1QIsaᵃ, col. VI, 28–29",
+     "t": "El Señor mismo les dará una señal: la joven está encinta, dará a luz un hijo, y le pondrá por nombre Emanuel."
+    }
    ]
   },
   {
@@ -953,6 +1205,16 @@
    ],
    "doc": [
     "1qm"
+   ],
+   "dice": [
+    {
+     "r": "4Q161, frags. 8–10, 11–24",
+     "t": "Tras citar «saldrá una vara del tronco de Isaí», explica que se trata del renuevo de David que se levantará en los últimos días. Dios lo sostendrá y le dará trono de gloria, corona santa y vestiduras bordadas. Dominará a todas las naciones, y su espada juzgará a todos los pueblos. No juzgará por lo que oigan sus oídos: juzgará según le enseñen los sacerdotes."
+    },
+    {
+     "r": "4Q285, frag. 7, 1–5",
+     "t": "Cita al profeta Isaías sobre el bosque talado y la vara de Isaí. El Príncipe de la congregación, el renuevo de David, le dará muerte, y un sacerdote dará las órdenes sobre los caídos de los kittim."
+    }
    ]
   },
   {
@@ -972,13 +1234,23 @@
     "texto"
    ],
    "t": "Lilit y las criaturas del desierto, leídas como demonios",
-   "nota": "Los Cantos del Sabio toman las criaturas que Isaías 34 pone en la Edom devastada (Lilit, búhos, chacales, sátiros) y las nombran entre los espíritus que el Maskil ahuyenta con la alabanza de Dios. Así la poesía profética alimentó la demonología judía del Segundo Templo.",
+   "nota": "Los Cantos del Sabio toman las criaturas que Isaías 34 pone en la Edom devastada (Lilit, los aulladores, las fieras del desierto) y las nombran entre los espíritus que el Maskil ahuyenta con la alabanza de Dios. Así la poesía profética alimentó la demonología judía del Segundo Templo.",
    "fuente": [
     "djd7",
     "nitzan1994"
    ],
    "doc": [
     "sabio"
+   ],
+   "dice": [
+    {
+     "r": "1QIsaᵃ, col. XXVIII, 13–14",
+     "t": "Los palacios de Edom se llenarán de espinos y serán morada de chacales. Las fieras del desierto se juntarán con los aulladores, y allí reposarán las «lilit» (el rollo lo escribe en plural)."
+    },
+    {
+     "r": "4Q510, frag. 1, 4–8",
+     "t": "Yo, el maestro, proclamo el esplendor de su gloria para asustar y aterrar a todos los espíritus de los ángeles de destrucción, a los espíritus bastardos, a los demonios, a Lilit, a los aulladores y a las fieras del desierto, que golpean de repente para extraviar el entendimiento. Su dominio tiene un plazo: no es para destrucción eterna."
+    }
    ]
   },
   {
@@ -1006,6 +1278,16 @@
    ],
    "doc": [
     "1qs"
+   ],
+   "dice": [
+    {
+     "r": "1QS, col. VIII, 12–16",
+     "t": "Cuando estos formen comunidad en Israel, se apartarán de los hombres de iniquidad para ir al desierto a preparar allí el camino, como está escrito en Isaías. Ese camino es el estudio de la Ley que Dios mandó por medio de Moisés, para obrar según lo revelado en cada tiempo y según lo que revelaron los profetas por su santo Espíritu."
+    },
+    {
+     "r": "1QS, col. IX, 19–20",
+     "t": "Este es el tiempo de preparar el camino en el desierto, y de enseñar a los de la comunidad todo lo que se ha hallado que deben hacer."
+    }
    ]
   },
   {
@@ -1033,6 +1315,16 @@
    ],
    "doc": [
     "1qisaa"
+   ],
+   "dice": [
+    {
+     "r": "1QIsaᵃ, col. XLIV, 1–4",
+     "t": "Mi siervo prosperará, será levantado y muy enaltecido. Como muchos se asombraron de ti, así «mshjty» su aspecto más que el de cualquier hombre (la palabra discutida); así rociará a muchas naciones, y los reyes cerrarán ante él la boca."
+    },
+    {
+     "r": "1Q8 (1QIsaᵇ), col. XXIII, 7–8",
+     "t": "El segundo rollo de Isaías de la misma cueva escribe la palabra como el texto masorético, sin la letra final."
+    }
    ]
   },
   {
@@ -1061,6 +1353,20 @@
    ],
    "doc": [
     "1qisaa"
+   ],
+   "dice": [
+    {
+     "r": "1QIsaᵃ, col. XLIV, 19–20",
+     "t": "Tras la fatiga de su alma verá luz y quedará saciado; con su conocimiento, su siervo justo justificará a muchos y él mismo cargará con las maldades de ellos."
+    },
+    {
+     "r": "1Q8 (1QIsaᵇ), col. XXIII, 22–23",
+     "t": "También lee «verá luz»."
+    },
+    {
+     "r": "4Q58 (4QIsaᵈ), col. VIII, 20",
+     "t": "También lee «verá luz y se saciará»."
+    }
    ]
   },
   {
@@ -1088,6 +1394,12 @@
    "doc": [
     "4q161",
     "nuevajerusalen"
+   ],
+   "dice": [
+    {
+     "r": "4Q164, frag. 1, 1–7",
+     "t": "Los cimientos de zafiro son los que fundaron el consejo de la comunidad, los sacerdotes y el pueblo: la congregación de sus elegidos es como el zafiro entre las piedras. Las almenas de rubí son los doce que alumbran con el juicio del Urim y el Tumim, como el sol en toda su luz. Las puertas son los jefes de las tribus de Israel en los últimos días."
+    }
    ]
   },
   {
@@ -1117,6 +1429,20 @@
     "11q13",
     "1qm",
     "4q521"
+   ],
+   "dice": [
+    {
+     "r": "11Q13, col. II, 2–9",
+     "t": "El rollo junta la ley del jubileo con la remisión de las deudas y la aplica a los últimos días: los cautivos pertenecen a la heredad de Melquisedec, él los hará volver, les proclamará libertad y les quitará la carga de sus maldades. Será en el décimo jubileo, en el Día de la Expiación; ese es «el año de la buena voluntad» para Melquisedec y su ejército, los santos de Dios."
+    },
+    {
+     "r": "11Q13, col. II, 15–20",
+     "t": "Es el día de la paz que anunció Isaías: los montes son los profetas, y el mensajero que trae buenas nuevas es el ungido del Espíritu del que habló Daniel. Él consuela a los que lloran y los instruye sobre todas las edades del mundo."
+    },
+    {
+     "r": "4Q521, frag. 2, col. II, 5–13",
+     "t": "El Señor cuidará de los piadosos y llamará por nombre a los justos. Su Espíritu se posará sobre los humildes y renovará con su fuerza a los fieles. Libera a los presos, abre los ojos de los ciegos y endereza a los encorvados. Hará maravillas nunca vistas: sanará a los heridos, dará vida a los muertos, dará buenas nuevas a los humildes, guiará a los desterrados y enriquecerá a los hambrientos."
+    }
    ]
   },
   {
@@ -1141,7 +1467,13 @@
     "djd15",
     "tov2012"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q71 (4QJerᵇ), líneas 4–8",
+     "t": "Manda no aprender el camino de las naciones ni temer a las señales del cielo. El ídolo es madero cortado, adornado con plata y oro y sujeto con clavos. De ahí pasa a la frase en arameo: los dioses que no hicieron los cielos ni la tierra perecerán; y a la alabanza del que hizo la tierra con su poder. No están los versículos 6-8 y 10: por el espacio, no caben en la columna."
+    }
+   ]
   },
   {
    "ref": "Ezequiel 37:1",
@@ -1165,7 +1497,13 @@
     "djd30",
     "gm1992"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "4Q385, frag. 2, 2–9",
+     "t": "El profeta dice a YHWH que ha visto a muchos de Israel que amaron su Nombre y anduvieron en sus caminos, y pregunta cuándo ocurrirá esto y cómo se les pagará su fidelidad. Dios le manda profetizar sobre los huesos: se juntan hueso con hueso, los cubren tendones y piel, y sopla en ellos el espíritu. Una gran multitud vive y bendice a YHWH de los ejércitos, que le dio vida."
+    }
+   ]
   },
   {
    "ref": "Ezequiel 40:3",
@@ -1193,6 +1531,20 @@
    "doc": [
     "nuevajerusalen",
     "11q19"
+   ],
+   "dice": [
+    {
+     "r": "4Q554, frag. 1, cols. I–II",
+     "t": "El ángel muestra al vidente la muralla de la ciudad y mide de puerta en puerta. Cada puerta lleva el nombre de un hijo de Jacob: Simeón, José, Rubén, Dan, Neftalí, Aser y los demás. Después lo hace entrar y mide las manzanas de casas y las calles."
+    },
+    {
+     "r": "5Q15, frag. 1, col. I, 6–7",
+     "t": "Todas las calles de la ciudad están pavimentadas con piedra blanca."
+    },
+    {
+     "r": "11Q19, col. XL, 5–14",
+     "t": "Manda hacer un tercer atrio, de unos mil seiscientos codos por lado, con tres puertas al oriente, tres al sur, tres al occidente y tres al norte. Las puertas llevan los nombres de los hijos de Israel."
+    }
    ]
   },
   {
@@ -1216,9 +1568,20 @@
    "nota": "Los ocho manuscritos de Daniel hallados en Qumrán confirman el cambio del hebreo al arameo exactamente aquí, en 2:4b, y el regreso al hebreo en 8:1. 4QDanᶜ se fecha hacia el 125 a.C., apenas medio siglo después de la fecha que muchos dan a la redacción final del libro; el Florilegio (4Q174) ya lo cita como «el profeta Daniel».",
    "fuente": [
     "djd16",
-    "collins1993"
+    "collins1993",
+    "djd1"
    ],
-   "doc": []
+   "doc": [],
+   "dice": [
+    {
+     "r": "1Q71 (1QDanᵃ), frag. 1, col. II, 1–5",
+     "t": "Los caldeos entran ante el rey, y él les dice que tuvo un sueño y quiere entenderlo. En la línea 3 el relato va en hebreo; en la 4, cuando los caldeos responden «oh rey, vive para siempre», el rollo pasa al arameo, en el mismo lugar que nuestras Biblias."
+    },
+    {
+     "r": "4Q174, frags. 1–3, col. II, 3–4",
+     "t": "Cita «el libro del profeta Daniel»: los impíos obrarán impíamente, y los justos serán emblanquecidos y refinados."
+    }
+   ]
   },
   {
    "ref": "Daniel 4:28",
@@ -1245,6 +1608,12 @@
    "doc": [
     "nabonido",
     "pseudodaniel"
+   ],
+   "dice": [
+    {
+     "r": "4Q242, frags. 1–3, 1–8",
+     "t": "Oración de Nabonido, rey de Babilonia, cuando fue herido con una úlcera maligna por decreto de Dios, en Temán. Siete años estuvo herido y apartado de los hombres. Su pecado fue perdonado, y un judío de los desterrados le mandó contarlo por escrito, para dar honra al nombre del Dios Altísimo. Durante esos siete años había orado a dioses de plata, oro, bronce, hierro, madera, piedra y barro, creyendo que eran dioses."
+    }
    ]
   },
   {
@@ -1273,6 +1642,16 @@
    "doc": [
     "4q174",
     "cd"
+   ],
+   "dice": [
+    {
+     "r": "4Q174, frags. 1–2, col. I, 10–13",
+     "t": "Tras citar la promesa a David, el rollo explica: este hijo es el renuevo de David, que se levantará con el Intérprete de la Ley en Sion en los últimos días. Y añade a Amós: la cabaña caída de David es aquel que se levantará para salvar a Israel."
+    },
+    {
+     "r": "CD, col. VII, 14–18",
+     "t": "Los libros de la Ley son la cabaña del rey, como dice Amós: «levantaré la cabaña caída de David». El rey es la congregación, y los libros de los profetas son aquellos cuyas palabras Israel despreció."
+    }
    ]
   },
   {
@@ -1299,6 +1678,12 @@
    ],
    "doc": [
     "4q169"
+   ],
+   "dice": [
+    {
+     "r": "4Q169, frags. 3–4, col. I, 1–8",
+     "t": "La guarida del león se refiere a Demetrio, rey de Grecia, que quiso entrar en Jerusalén por consejo de los que buscan lo fácil. Dios no entregó la ciudad a los reyes de Grecia desde Antíoco hasta que se levantaron los jefes de los kittim. El León Furioso golpea a los grandes y se venga de los que buscan lo fácil: cuelga vivos a los hombres."
+    }
    ]
   },
   {
@@ -1325,6 +1710,16 @@
    ],
    "doc": [
     "1qphab"
+   ],
+   "dice": [
+    {
+     "r": "1QpHab, col. VII, 17 – col. VIII, 3",
+     "t": "«El justo por su fe vivirá» se refiere a todos los que cumplen la Ley en la casa de Judá: Dios los librará de la casa del juicio por su esfuerzo y por su fidelidad al Maestro de Justicia."
+    },
+    {
+     "r": "1QpHab, col. XII, 2–10",
+     "t": "Al Sacerdote Impío se le pagará lo que hizo a los pobres. La ciudad es Jerusalén, donde cometió abominaciones y contaminó el santuario de Dios, y robó los bienes de los pobres en las ciudades de Judá."
+    }
    ]
   },
   {
@@ -1351,6 +1746,12 @@
    ],
    "doc": [
     "elias"
+   ],
+   "dice": [
+    {
+     "r": "4Q558, frag. 51, col. II, 4",
+     "t": "«Por eso enviaré a Elías antes…». La línea se corta ahí."
+    }
    ]
   },
   {
@@ -1376,6 +1777,12 @@
    ],
    "doc": [
     "11q11"
+   ],
+   "dice": [
+    {
+     "r": "11Q11, col. VI, 3–14",
+     "t": "Copia el Salmo 91 con pequeñas diferencias: el que habita al abrigo del Altísimo dice a YHWH «mi refugio»; no temerá el terror de la noche ni la flecha que vuela de día; Dios manda a sus ángeles que lo guarden en sus caminos y lo lleven en las manos. Al final, los presentes responden «Amén, amén. Selah»."
+    }
    ]
   },
   {
@@ -1396,7 +1803,7 @@
     "ley"
    ],
    "t": "Una serie de bienaventuranzas antes del Sermón del Monte",
-   "nota": "4Q525 encadena «dichosos» como Mateo 5: dichoso el que habla verdad con corazón puro, dichosos los que se adhieren a sus estatutos, dichoso el que alcanza la sabiduría y camina en la Ley del Altísimo. La forma literaria de las bienaventuranzas en serie ya existía; Jesús la llena con el reino, los pobres y los perseguidos. Para «los mansos heredarán la tierra», ver el pésher del Salmo 37.",
+   "nota": "4Q525 encadena «dichosos» como Mateo 5: dichoso el de corazón puro que no calumnia con su lengua, dichosos los que se adhieren a sus estatutos, dichoso el que alcanza la sabiduría y camina en la Ley del Altísimo. La forma literaria de las bienaventuranzas en serie ya existía; Jesús la llena con el reino, los pobres y los perseguidos. Para «los mansos heredarán la tierra», ver el pésher del Salmo 37.",
    "fuente": [
     "djd25",
     "kister2006"
@@ -1404,6 +1811,12 @@
    "doc": [
     "bienaventuranzas",
     "4q171"
+   ],
+   "dice": [
+    {
+     "r": "4Q525, frag. 2, col. II, 1–6",
+     "t": "Dichoso el que tiene corazón puro y no calumnia con su lengua. Dichosos los que se aferran a los estatutos de la sabiduría y no a los caminos de maldad. Dichosos los que se gozan en ella. Dichosos los que la buscan con manos limpias. Dichoso el que alcanza la sabiduría, anda en la Ley del Altísimo y no la abandona en la aflicción."
+    }
    ]
   },
   {
@@ -1437,6 +1850,16 @@
    ],
    "doc": [
     "4q521"
+   ],
+   "dice": [
+    {
+     "r": "4Q521, frag. 2, col. II, 1–2",
+     "t": "Los cielos y la tierra escucharán a su Ungido, y nada de lo que hay en ellos se apartará de los mandatos de los santos."
+    },
+    {
+     "r": "4Q521, frag. 2, col. II, 5–13",
+     "t": "El Señor cuidará de los piadosos y llamará por nombre a los justos. Su Espíritu se posará sobre los humildes y renovará con su fuerza a los fieles. Libera a los presos, abre los ojos de los ciegos y endereza a los encorvados. Hará maravillas nunca vistas: sanará a los heridos, dará vida a los muertos, dará buenas nuevas a los humildes, guiará a los desterrados y enriquecerá a los hambrientos."
+    }
    ]
   },
   {
@@ -1464,6 +1887,12 @@
    ],
    "doc": [
     "4q159"
+   ],
+   "dice": [
+    {
+     "r": "4Q159, frag. 1, col. II, 6–7",
+     "t": "El dinero de la valoración que cada uno entrega como rescate de su vida es de medio siclo. Lo dará una sola vez en todos sus días. El siclo son veinte geras, según el siclo del santuario."
+    }
    ]
   },
   {
@@ -1492,6 +1921,24 @@
     "exorcismos",
     "sabio",
     "11q11"
+   ],
+   "dice": [
+    {
+     "r": "4Q560, frag. 1, col. I, 2–5",
+     "t": "Contra el mal que entra en la carne, el espíritu masculino que penetra y el femenino: nombra la culpa y la rebeldía, la fiebre, el escalofrío y el ardor del corazón, y al que ataca durante el sueño."
+    },
+    {
+     "r": "4Q560, frag. 1, col. II, 5–6",
+     "t": "«Yo te conjuro, espíritu; te hago jurar, espíritu maligno…»."
+    },
+    {
+     "r": "4Q444, frags. 1–4, col. I, 1–4",
+     "t": "El que habla teme a Dios, que le abrió la boca con el conocimiento de su verdad. Dios puso en su corazón espíritu de conocimiento, entendimiento y justicia, para fortalecerse en sus estatutos y luchar contra los espíritus de maldad."
+    },
+    {
+     "r": "4Q510, frag. 1, 4–8",
+     "t": "Yo, el maestro, proclamo el esplendor de su gloria para asustar y aterrar a todos los espíritus de los ángeles de destrucción, a los espíritus bastardos, a los demonios, a Lilit, a los aulladores y a las fieras del desierto, que golpean de repente para extraviar el entendimiento. Su dominio tiene un plazo: no es para destrucción eterna."
+    }
    ]
   },
   {
@@ -1518,6 +1965,12 @@
    ],
    "doc": [
     "4q246"
+   ],
+   "dice": [
+    {
+     "r": "4Q246, col. I, 9 – col. II, 1",
+     "t": "Será llamado grande y por ese nombre lo nombrarán. Se dirá de él que es Hijo de Dios, y lo llamarán Hijo del Altísimo."
+    }
    ]
   },
   {
@@ -1544,6 +1997,16 @@
    ],
    "doc": [
     "4q246"
+   ],
+   "dice": [
+    {
+     "r": "4Q246, col. I, 9 – col. II, 1",
+     "t": "Será llamado grande y por ese nombre lo nombrarán. Se dirá de él que es Hijo de Dios, y lo llamarán Hijo del Altísimo."
+    },
+    {
+     "r": "4Q246, col. II, 1–9",
+     "t": "Como centellas fugaces será el reino de los otros: por unos años dominarán la tierra y todo lo pisotearán, pueblo contra pueblo, hasta que se levante el pueblo de Dios y todo descanse de la espada. Su reino será eterno y todos sus caminos, verdad; juzgará la tierra con rectitud y todos harán la paz. El gran Dios será su fuerza."
+    }
    ]
   },
   {
@@ -1570,6 +2033,16 @@
    ],
    "doc": [
     "4q521"
+   ],
+   "dice": [
+    {
+     "r": "4Q521, frag. 2, col. II, 1–2",
+     "t": "Los cielos y la tierra escucharán a su Ungido, y nada de lo que hay en ellos se apartará de los mandatos de los santos."
+    },
+    {
+     "r": "4Q521, frag. 2, col. II, 5–13",
+     "t": "El Señor cuidará de los piadosos y llamará por nombre a los justos. Su Espíritu se posará sobre los humildes y renovará con su fuerza a los fieles. Libera a los presos, abre los ojos de los ciegos y endereza a los encorvados. Hará maravillas nunca vistas: sanará a los heridos, dará vida a los muertos, dará buenas nuevas a los humildes, guiará a los desterrados y enriquecerá a los hambrientos."
+    }
    ]
   },
   {
@@ -1597,6 +2070,16 @@
    "doc": [
     "1qs",
     "1qm"
+   ],
+   "dice": [
+    {
+     "r": "1QS, col. III, 17–25",
+     "t": "Dios creó al ser humano para gobernar el mundo y puso ante él dos espíritus para que ande en ellos hasta el tiempo del juicio: el de la verdad y el de la iniquidad. De la fuente de luz nace la verdad, y de la fuente de tinieblas, la iniquidad. El Príncipe de las luces gobierna a los hijos de justicia, y el ángel de las tinieblas a los hijos de iniquidad. Pero el Dios de Israel y el ángel de su verdad ayudan a todos los hijos de la luz."
+    },
+    {
+     "r": "1QM, col. I, 1",
+     "t": "El primer ataque de los hijos de la luz será contra el lote de los hijos de las tinieblas, el ejército de Belial."
+    }
    ]
   },
   {
@@ -1625,6 +2108,20 @@
     "1qs",
     "1qsa",
     "cd"
+   ],
+   "dice": [
+    {
+     "r": "1QS, col. VI, 16–23",
+     "t": "El que entra no toca los bienes de los demás ni mezcla los suyos hasta cumplir un año. Si es aceptado, entrega sus bienes y su trabajo al Inspector, que los anota en su cuenta, pero aún no se gastan. Tras un segundo año es inscrito entre sus hermanos, y sus bienes se unen a los de la comunidad."
+    },
+    {
+     "r": "1QS, col. VI, 24–25",
+     "t": "Quien mienta a sabiendas sobre sus bienes será apartado un año y se le quitará la cuarta parte de su pan."
+    },
+    {
+     "r": "CD, col. XIV, 12–16",
+     "t": "En las ciudades, cada uno dará el salario de al menos dos días al mes. Con eso ayudarán al pobre, al necesitado, al anciano, al enfermo, al cautivo y a la joven que no tiene quien la rescate."
+    }
    ]
   },
   {
@@ -1652,6 +2149,16 @@
    "doc": [
     "4qmmt",
     "1qs"
+   ],
+   "dice": [
+    {
+     "r": "4QMMT: 4Q398, frags. 14–17, col. II, 2–8",
+     "t": "Te hemos escrito algunas de las obras de la Ley que pensamos que son para tu bien y el de tu pueblo, porque vemos en ti prudencia y conocimiento de la Ley. Entiende todo esto y pide a Dios que enderece tu consejo y aleje de ti el mal pensamiento y el consejo de Belial. Así te alegrarás al final del tiempo, y te será contado por justicia, porque harás lo recto y lo bueno delante de él, para bien tuyo y de Israel."
+    },
+    {
+     "r": "1QS, col. XI, 2–3 y 10–15",
+     "t": "El que ora dice que su juicio está en manos de Dios, y también la rectitud de su camino: por su justicia Dios borra sus rebeliones. El ser humano no afirma sus propios pasos. Si tropiezo, las misericordias de Dios son mi salvación para siempre; si caigo por el pecado de la carne, me sostiene la justicia de Dios, que dura por siempre. Por su gran bondad perdona todas mis maldades."
+    }
    ]
   },
   {
@@ -1681,6 +2188,20 @@
     "1qm",
     "4q174",
     "berajot"
+   ],
+   "dice": [
+    {
+     "r": "4Q286, frag. 7, col. II, 1–5",
+     "t": "La comunidad responde «Amén, amén» y maldice a Belial por su plan de hostilidad, y a todos los espíritus de su lote por su maldad: son el lote de las tinieblas, y su destino es la fosa eterna."
+    },
+    {
+     "r": "4Q174, frags. 1–2, col. I, 6–7",
+     "t": "Mandó que se le construyera un santuario de hombres, para que en él le ofrezcan, como incienso, las obras."
+    },
+    {
+     "r": "1QS, col. III, 17–25",
+     "t": "Dios creó al ser humano para gobernar el mundo y puso ante él dos espíritus para que ande en ellos hasta el tiempo del juicio: el de la verdad y el de la iniquidad. De la fuente de luz nace la verdad, y de la fuente de tinieblas, la iniquidad. El Príncipe de las luces gobierna a los hijos de justicia, y el ángel de las tinieblas a los hijos de iniquidad. Pero el Dios de Israel y el ángel de su verdad ayudan a todos los hijos de la luz."
+    }
    ]
   },
   {
@@ -1721,6 +2242,16 @@
    ],
    "doc": [
     "4qmmt"
+   ],
+   "dice": [
+    {
+     "r": "4QMMT: 4Q398, frags. 14–17, col. II, 2–8",
+     "t": "Te hemos escrito algunas de las obras de la Ley que pensamos que son para tu bien y el de tu pueblo, porque vemos en ti prudencia y conocimiento de la Ley. Entiende todo esto y pide a Dios que enderece tu consejo y aleje de ti el mal pensamiento y el consejo de Belial. Así te alegrarás al final del tiempo, y te será contado por justicia, porque harás lo recto y lo bueno delante de él, para bien tuyo y de Israel."
+    },
+    {
+     "r": "4QMMT: 4Q397, frags. 14–21, 7–8",
+     "t": "Nos hemos separado de la mayoría del pueblo y de sus impurezas, para no mezclarnos en estas cosas."
+    }
    ]
   },
   {
@@ -1748,6 +2279,16 @@
    ],
    "doc": [
     "4q174"
+   ],
+   "dice": [
+    {
+     "r": "4Q44 (4QDeutᵠ), frag. 5, col. II, 6–11",
+     "t": "Llama a los cielos a cantar de gozo con él y a todos los seres divinos a postrarse ante él. Da el motivo: vengará la sangre de sus hijos, devolverá la venganza a sus enemigos, pagará a los que lo aborrecen y hará expiación por la tierra de su pueblo."
+    },
+    {
+     "r": "4Q174, frags. 1–2, col. I, 10–13",
+     "t": "Tras citar la promesa a David, el rollo explica: este hijo es el renuevo de David, que se levantará con el Intérprete de la Ley en Sion en los últimos días. Y añade a Amós: la cabaña caída de David es aquel que se levantará para salvar a Israel."
+    }
    ]
   },
   {
@@ -1776,6 +2317,16 @@
     "11q13",
     "1qapgen",
     "1qm"
+   ],
+   "dice": [
+    {
+     "r": "1QapGen (1Q20), col. XXII, 14–17",
+     "t": "Melquisedec, rey de Salem, sacó comida y bebida para Abram y para todos sus hombres. Era sacerdote del Dios Altísimo. Bendijo a Abram en nombre del Dios Altísimo, Señor de los cielos y de la tierra, y bendijo al Dios Altísimo, que le entregó a sus enemigos. Abram le dio el diezmo de todos los bienes del rey de Elam y sus aliados."
+    },
+    {
+     "r": "11Q13, col. II, 9–14",
+     "t": "De él, dice el rollo, está escrito en los cánticos de David que Dios se levanta en la asamblea divina y juzga en medio de los seres celestiales. El juicio cae sobre Belial y los espíritus de su lote, que se rebelaron contra los mandatos de Dios. Melquisedec ejecuta la venganza de los juicios de Dios y arranca a los cautivos de la mano de Belial, con todos los seres celestiales de su parte."
+    }
    ]
   },
   {
@@ -1804,6 +2355,12 @@
    "doc": [
     "11q13",
     "4q180"
+   ],
+   "dice": [
+    {
+     "r": "11Q13, col. II, 2–9",
+     "t": "El rollo junta la ley del jubileo con la remisión de las deudas y la aplica a los últimos días: los cautivos pertenecen a la heredad de Melquisedec, él los hará volver, les proclamará libertad y les quitará la carga de sus maldades. Será en el décimo jubileo, en el Día de la Expiación; ese es «el año de la buena voluntad» para Melquisedec y su ejército, los santos de Dios."
+    }
    ]
   },
   {
@@ -1832,6 +2389,12 @@
    "doc": [
     "enoc",
     "gigantes"
+   ],
+   "dice": [
+    {
+     "r": "4Q204 (4QEnᶜ), col. I, 15–17",
+     "t": "El Señor viene con sus santos, por millares, para juzgar a todos, destruir a los impíos y reprender a toda carne por las obras de su maldad y por las palabras soberbias y duras que hablaron contra él. El fragmento conserva trozos de cada línea; el resto se completa con la versión etíope y la griega."
+    }
    ]
   },
   {
@@ -1859,6 +2422,24 @@
    "doc": [
     "nuevajerusalen",
     "4q161"
+   ],
+   "dice": [
+    {
+     "r": "4Q554, frag. 1, cols. I–II",
+     "t": "El ángel muestra al vidente la muralla de la ciudad y mide de puerta en puerta. Cada puerta lleva el nombre de un hijo de Jacob: Simeón, José, Rubén, Dan, Neftalí, Aser y los demás. Después lo hace entrar y mide las manzanas de casas y las calles."
+    },
+    {
+     "r": "5Q15, frag. 1, col. I, 6–7",
+     "t": "Todas las calles de la ciudad están pavimentadas con piedra blanca."
+    },
+    {
+     "r": "4Q554, frag. 2, col. II, 14–15",
+     "t": "La construcción es de electro, zafiro y calcedonia, y sus vigas son de oro."
+    },
+    {
+     "r": "4Q164, frag. 1, 1–7",
+     "t": "Los cimientos de zafiro son los que fundaron el consejo de la comunidad, los sacerdotes y el pueblo: la congregación de sus elegidos es como el zafiro entre las piedras. Las almenas de rubí son los doce que alumbran con el juicio del Urim y el Tumim, como el sol en toda su luz. Las puertas son los jefes de las tribus de Israel en los últimos días."
+    }
    ]
   }
  ],
@@ -1888,6 +2469,20 @@
     "gm1992",
     "collins2010",
     "vermes2011"
+   ],
+   "dice": [
+    [
+     8,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     36,
+     1
+    ]
    ]
   },
   {
@@ -1908,11 +2503,40 @@
     "Deuteronomio 18:18",
     "Números 24:17"
    ],
-   "url": "https://dss.collections.imj.org.il/community",
    "fuente": [
     "gm1992",
     "vdk2002",
     "vermes2011"
+   ],
+   "dice": [
+    [
+     54,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     55,
+     1
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     56,
+     1
+    ]
    ]
   },
   {
@@ -1931,10 +2555,19 @@
     "Habacuc 2:4",
     "Habacuc 1:5"
    ],
-   "url": "https://dss.collections.imj.org.il/habakkuk",
    "fuente": [
     "gm1992",
     "vdk2002"
+   ],
+   "dice": [
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ]
    ]
   },
   {
@@ -1957,6 +2590,20 @@
    "fuente": [
     "gm1992",
     "vermes2011"
+   ],
+   "dice": [
+    [
+     42,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     55,
+     2
+    ]
    ]
   },
   {
@@ -1976,10 +2623,19 @@
     "Isaías 11:1",
     "1 Samuel 17:45"
    ],
-   "url": "https://dss.collections.imj.org.il/war",
    "fuente": [
     "gm1992",
     "vermes2011"
+   ],
+   "dice": [
+    [
+     54,
+     1
+    ],
+    [
+     11,
+     2
+    ]
    ]
   },
   {
@@ -2004,6 +2660,32 @@
    "fuente": [
     "gm1992",
     "collins2010"
+   ],
+   "dice": [
+    [
+     19,
+     0
+    ],
+    [
+     57,
+     1
+    ],
+    [
+     40,
+     1
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     17,
+     1
+    ]
    ]
   },
   {
@@ -2026,6 +2708,16 @@
    "fuente": [
     "collins2010",
     "gm1992"
+   ],
+   "dice": [
+    [
+     48,
+     0
+    ],
+    [
+     36,
+     2
+    ]
    ]
   },
   {
@@ -2047,6 +2739,16 @@
    "fuente": [
     "djd22",
     "collins2010"
+   ],
+   "dice": [
+    [
+     51,
+     0
+    ],
+    [
+     52,
+     1
+    ]
    ]
   },
   {
@@ -2070,6 +2772,20 @@
    "fuente": [
     "djd10",
     "dunn1997"
+   ],
+   "dice": [
+    [
+     9,
+     2
+    ],
+    [
+     58,
+     1
+    ],
+    [
+     56,
+     0
+    ]
    ]
   },
   {
@@ -2089,10 +2805,31 @@
     "Deuteronomio 17:14",
     "Números 28:26"
    ],
-   "url": "https://dss.collections.imj.org.il/temple",
    "fuente": [
     "yadin1983",
     "gm1992"
+   ],
+   "dice": [
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     39,
+     2
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     14,
+     1
+    ]
    ]
   },
   {
@@ -2115,6 +2852,16 @@
    "fuente": [
     "fitzmyer2004",
     "gm1992"
+   ],
+   "dice": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
    ]
   },
   {
@@ -2135,10 +2882,27 @@
     "Isaías 52:14",
     "Isaías 40:3"
    ],
-   "url": "https://dss.collections.imj.org.il/isaiah",
    "fuente": [
     "djd32",
     "ulrich2010"
+   ],
+   "dice": [
+    [
+     29,
+     0
+    ],
+    [
+     31,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     34,
+     0
+    ]
    ]
   },
   {
@@ -2160,6 +2924,20 @@
    "fuente": [
     "djd4",
     "flint1997"
+   ],
+   "dice": [
+    [
+     26,
+     0
+    ],
+    [
+     28,
+     0
+    ],
+    [
+     27,
+     0
+    ]
    ]
   },
   {
@@ -2336,6 +3114,12 @@
     "djd5",
     "djd7",
     "gm1992"
+   ],
+   "dice": [
+    [
+     7,
+     0
+    ]
    ]
   },
   {
@@ -2403,6 +3187,12 @@
     "djd21",
     "vdk1998",
     "eshel2008"
+   ],
+   "dice": [
+    [
+     9,
+     2
+    ]
    ]
   },
   {
@@ -2447,6 +3237,12 @@
     "djd22",
     "brooke1985",
     "bernstein2013"
+   ],
+   "dice": [
+    [
+     4,
+     0
+    ]
    ]
   },
   {
@@ -2471,6 +3267,16 @@
     "djd5",
     "horgan1979",
     "gm1992"
+   ],
+   "dice": [
+    [
+     30,
+     0
+    ],
+    [
+     35,
+     0
+    ]
    ]
   },
   {
@@ -2516,6 +3322,12 @@
     "djd5",
     "horgan1979",
     "eshel2008"
+   ],
+   "dice": [
+    [
+     43,
+     0
+    ]
    ]
   },
   {
@@ -2539,6 +3351,12 @@
     "djd5",
     "horgan1979",
     "gm1992"
+   ],
+   "dice": [
+    [
+     22,
+     0
+    ]
    ]
   },
   {
@@ -2626,6 +3444,12 @@
    "fuente": [
     "djd5",
     "dimant2014"
+   ],
+   "dice": [
+    [
+     8,
+     1
+    ]
    ]
   },
   {
@@ -2650,6 +3474,12 @@
     "djd13",
     "djd5",
     "tov2012"
+   ],
+   "dice": [
+    [
+     5,
+     0
+    ]
    ]
   },
   {
@@ -2671,6 +3501,16 @@
    "fuente": [
     "djd13",
     "vanderkam1989"
+   ],
+   "dice": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
    ]
   },
   {
@@ -2730,7 +3570,7 @@
    "contenido": [
     "Lamento por la muerte de Moisés y discurso de Josué al pueblo antes de cruzar el Jordán; oraciones con lenguaje de los Salmos.",
     "Cruce del Jordán fechado en el primer mes del año 41 del éxodo, con cronología jubilar.",
-    "La maldición de Josué sobre quien reconstruya Jericó (Josué 6:26) se interpreta de «un hombre de Belial» y sus dos hijos, «instrumentos de violencia», que derramaron sangre en Jerusalén; 4QTestimonia copia este pasaje como su cuarta cita. Se suele pensar en Juan Hircano (o Simón) y sus hijos."
+    "La maldición de Josué sobre quien reconstruya Jericó (Josué 6:26) se interpreta de «un hombre de Belial» y de dos «instrumentos de violencia» que derramaron sangre en Jerusalén; 4QTestimonia copia este pasaje como su cuarta cita. Se suele pensar en Juan Hircano (o Simón) y sus hijos."
    ],
    "cita": [
     "Josué 6:26",
@@ -2741,6 +3581,12 @@
     "djd22",
     "gm1992",
     "eshel2008"
+   ],
+   "dice": [
+    [
+     17,
+     0
+    ]
    ]
   },
   {
@@ -2785,6 +3631,12 @@
    "fuente": [
     "djd30",
     "dimant2014"
+   ],
+   "dice": [
+    [
+     38,
+     0
+    ]
    ]
   },
   {
@@ -2849,6 +3701,16 @@
    "fuente": [
     "djd23",
     "gm1992"
+   ],
+   "dice": [
+    [
+     23,
+     0
+    ],
+    [
+     23,
+     1
+    ]
    ]
   },
   {
@@ -2873,6 +3735,16 @@
     "milik1976",
     "nickelsburg2001",
     "gm1992"
+   ],
+   "dice": [
+    [
+     1,
+     1
+    ],
+    [
+     62,
+     0
+    ]
    ]
   },
   {
@@ -3051,6 +3923,12 @@
    "fuente": [
     "djd22",
     "collins1993"
+   ],
+   "dice": [
+    [
+     41,
+     0
+    ]
    ]
   },
   {
@@ -3137,6 +4015,20 @@
     "dibenedetto",
     "gm1992",
     "djd23"
+   ],
+   "dice": [
+    [
+     39,
+     1
+    ],
+    [
+     39,
+     0
+    ],
+    [
+     63,
+     2
+    ]
    ]
   },
   {
@@ -3227,6 +4119,12 @@
    "fuente": [
     "djd11",
     "nitzan1994"
+   ],
+   "dice": [
+    [
+     57,
+     0
+    ]
    ]
   },
   {
@@ -3249,6 +4147,12 @@
    "fuente": [
     "djd7",
     "nitzan1994"
+   ],
+   "dice": [
+    [
+     31,
+     1
+    ]
    ]
   },
   {
@@ -3271,6 +4175,12 @@
    "fuente": [
     "djd29",
     "chazon2003"
+   ],
+   "dice": [
+    [
+     24,
+     0
+    ]
    ]
   },
   {
@@ -3294,6 +4204,12 @@
     "djd11",
     "eshel2003",
     "eshel2008"
+   ],
+   "dice": [
+    [
+     28,
+     1
+    ]
    ]
   },
   {
@@ -3360,6 +4276,28 @@
     "djd29",
     "djd37",
     "gm1992"
+   ],
+   "dice": [
+    [
+     23,
+     0
+    ],
+    [
+     23,
+     1
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     50,
+     1
+    ]
    ]
   },
   {
@@ -3490,6 +4428,12 @@
    "fuente": [
     "djd25",
     "kister2006"
+   ],
+   "dice": [
+    [
+     47,
+     0
+    ]
    ]
   },
   {
@@ -3577,6 +4521,12 @@
    "fuente": [
     "djd37",
     "collins2010"
+   ],
+   "dice": [
+    [
+     45,
+     0
+    ]
    ]
   },
   {
@@ -3692,7 +4642,7 @@
    "lugar": "Cuevas 4 y 11",
    "d": "Las traducciones arameas de la Biblia más antiguas que existen.",
    "contenido": [
-    "11QtgJob: Job 17–42 en arameo, traducción bastante literal, con un final más breve que el hebreo (termina en 42:11). Los rabinos recuerdan que Rabán Gamaliel mandó esconder un targum de Job (Talmud, Shabat 115a): aquí está uno.",
+    "11QtgJob: Job 17–42 en arameo, traducción bastante literal, conservada hasta el comienzo de 42:12. Los rabinos recuerdan que Rabán Gamaliel mandó esconder un targum de Job (Talmud, Shabat 115a): aquí está uno.",
     "4Q156: Levítico 16:12-21 (el Día de la Expiación) en arameo; 4Q157: Job 3–5.",
     "Muestran que la práctica de traducir la Escritura al arameo para el pueblo es anterior al cristianismo, aunque estos targumim son distintos de los rabínicos (Onqelos, Jonatán)."
    ],
@@ -3705,6 +4655,16 @@
     "sokoloff1974",
     "djd23",
     "djd5"
+   ],
+   "dice": [
+    [
+     20,
+     0
+    ],
+    [
+     8,
+     0
+    ]
    ]
   },
   {
@@ -3852,6 +4812,12 @@
    "fuente": [
     "djd2",
     "yadin1971"
+   ],
+   "dice": [
+    [
+     14,
+     0
+    ]
    ]
   },
   {
@@ -3876,6 +4842,16 @@
     "djd8",
     "lewis1989",
     "yadin1971"
+   ],
+   "dice": [
+    [
+     10,
+     0
+    ],
+    [
+     21,
+     0
+    ]
    ]
   },
   {
@@ -4858,5 +5834,6 @@
    "nota": "Los Doce Profetas se copiaban en un solo rollo (4QXII, Mur 88, 8ḤevXIIgr)."
   }
  },
- "biblicos_nota": "Número aproximado de manuscritos de cada libro hallados en Qumrán (y otros sitios del desierto de Judea), según Tov (2012) y Ulrich (2010). Los libros del Nuevo Testamento no aparecen en Qumrán: la identificación de 7Q5 con Marcos 6:52-53 no se sostiene."
+ "biblicos_nota": "Número aproximado de manuscritos de cada libro hallados en Qumrán (y otros sitios del desierto de Judea), según Tov (2012) y Ulrich (2010). Los libros del Nuevo Testamento no aparecen en Qumrán: la identificación de 7Q5 con Marcos 6:52-53 no se sostiene.",
+ "dice_nota": "Reescrito con nuestras palabras a partir del texto hebreo o arameo del rollo."
 }

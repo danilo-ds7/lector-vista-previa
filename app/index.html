@@ -484,7 +484,7 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .rc.wait span.s{opacity:.5}
 .p-acts{display:flex;flex-wrap:wrap;gap:8px}
 .p-acts .icb{text-decoration:none}
-/* Manuscritos antiguos (imágenes en los visores oficiales) */
+/* Manuscritos antiguos */
 .ms-int{margin:0;font-size:.9rem;color:var(--muted)}
 .ms-list{display:grid;gap:10px;min-width:0}
 .ms{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
@@ -515,11 +515,11 @@ body.cmp-view main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .qt .q-doc p{margin:6px 0;font-size:.95rem;line-height:1.6}
 .qt .q-doc .q-m{font-size:.82rem;color:var(--muted)}
 .qt .q-doc h5{margin:14px 0 6px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.q-dice{margin:10px 0;padding:10px 12px;border-left:3px solid var(--oro,var(--accent));background:color-mix(in srgb,var(--oro,var(--accent)) 9%,transparent);border-radius:0 10px 10px 0}
+.q-dice h5{margin:0 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.q-dice .q-dr{margin:8px 0 2px!important;font-weight:700;font-size:.88rem;overflow-wrap:anywhere}
+.q-dice .q-dt{color:var(--ink)!important;margin:0 0 6px!important;line-height:1.6}
 .qt .q-back{background:none;border:0;padding:0 0 8px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
-.dlg-web{width:min(760px,100vw)}
-.dlg-web .dlg-h{flex:none}.dlg-web .web-abrir{width:auto;padding:0 12px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:auto}
-.dlg-web iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
-.dlg-web .web-nota{margin:0;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));font-size:.78rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
 .ms .ms-go.ms-tx{background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
 .ctx .ibtn{margin-top:10px;text-decoration:none}
 details.fuentes{font-size:.85rem;color:var(--muted)}
@@ -940,15 +940,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </div>
     <div class="dlg-b" id="dlg-b"></div>
   </dialog>
-  <dialog class="dlg dlg-web" id="dlg-web" aria-labelledby="web-t">
-    <div class="dlg-h"><div class="dlg-top">
-      <button type="button" class="icb" id="web-x" aria-label="Volver a la app"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></button>
-      <div class="tt"><b id="web-t"></b><span id="web-u"></span></div>
-      <a class="icb web-abrir" id="web-abrir" href="#" target="_blank" rel="noopener">Abrir en el sitio</a>
-    </div></div>
-    <iframe id="web-f" title="Sitio externo" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
-    <p class="web-nota">Si la página no aparece aquí, usa «Abrir en el sitio».</p>
-  </dialog>
   <dialog class="dlg" id="dlg-ms" aria-labelledby="ms-t">
     <div class="dlg-h">
       <div class="dlg-top">
@@ -1066,7 +1057,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     </article>
     <section class="cmp-par cmp-ms" id="cmp-ms" hidden aria-labelledby="cmp-ms-t">
       <h3 id="cmp-ms-t">Manuscritos y fuentes antiguas</h3>
-      <p class="sub">Fotografías de los manuscritos y fuentes de la tradición antigua. Se abren en un visor dentro de la app.</p>
+      <p class="sub">El texto de cada testigo antiguo y lo que dicen los rollos de Qumrán, con su referencia. Todo se lee dentro de la app.</p>
       <div class="ms-list" id="cmp-ms-list"></div>
     </section>
     <section class="cmp-par" id="cmp-par" hidden aria-labelledby="cmp-par-t">
@@ -1110,7 +1101,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function isHeb(s){ return /[֐-׿]/.test(s||""); }
   function norm(s){ return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
 
-  // Libros: nombre en español, ruta en Biblia Paralela y nombre en Sefaria
+  // Libros: nombre en español, ruta interna y nombre en Sefaria
   var LIBROS = [
     ["Génesis","genesis","Genesis"],["Éxodo","exodus","Exodus"],["Levítico","leviticus","Leviticus"],["Números","numbers","Numbers"],["Deuteronomio","deuteronomy","Deuteronomy"],
     ["Josué","joshua","Joshua"],["Jueces","judges","Judges"],["Rut","ruth","Ruth"],["1 Samuel","1_samuel","I_Samuel"],["2 Samuel","2_samuel","II_Samuel"],
@@ -1189,13 +1180,12 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   var ELEGIDAS = ["valera","sse","kjv"];
   var TESTIGOS_AT = [
     {k:"codex", n:"Códice de Leningrado (texto masorético)", c:"he", d:"Hacia 1008 d.C. Es el manuscrito completo más antiguo de la Biblia hebrea y la base de la Biblia Hebraica Stuttgartensia. Edición digital: Westminster Leningrad Codex."},
-    {k:"aleppo", n:"Códice de Alepo", c:"he", d:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió. Esta edición digital da solo las consonantes.", dm:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió (falta casi todo el Pentateuco): revisa si incluye este pasaje. Copia completa en Internet Archive (593 páginas).", url:"https://archive.org/details/Aleppo_Codex", lt:"Ver el códice", tx:"aleppo", txt:"Texto transcrito en la app (solo consonantes)"},
+    {k:"aleppo", n:"Códice de Alepo", c:"he", d:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió. Esta edición digital da solo las consonantes.", dm:"Hacia el año 930 d.C., escuela masorética de Ben Asher en Tiberias. Una parte del códice se perdió (falta casi todo el Pentateuco): revisa si incluye este pasaje.", cita:"Goshen-Gottstein, M. H. (Ed.). (1976). The Aleppo Codex. Magnes Press.", tx:"aleppo", txt:"Texto transcrito en la app (solo consonantes)"},
     {k:"lxx", n:"Septuaginta (griego)", c:"grc", d:"Traducción griega de la Biblia hebrea, hecha entre los siglos III y I a.C. Es el Antiguo Testamento que citan muchas veces los apóstoles."},
-    {n:"Rollos del Mar Muerto (Qumrán)", d:"Siglos III a.C. – I d.C. Fragmentos de casi todos los libros del Antiguo Testamento hallados en Qumrán; son los testigos hebreos más antiguos. Biblioteca Digital Leon Levy, Autoridad de Antigüedades de Israel.", url:"https://www.deadseascrolls.org.il/explore-the-archive/search", lt:"Buscar fragmentos", qumran:true, txt:"Sin transcripción libre completa: se consultan las fotografías."},
-    {n:"Tradición judía (Sefaria)", d:"Misná, Talmud, Midrash y Targumim. Muestra dónde la tradición rabínica cita este versículo, en hebreo y arameo con traducción al inglés.", url:"https://www.sefaria.org/", lt:"Ver conexiones", sefaria:true},
-    {n:"Gran Rollo de Isaías (1QIsaᵃ)", libro:"Isaías", d:"Qumrán, siglo II a.C. Es la copia completa de Isaías más antigua que se conoce; el museo la muestra en alta resolución.", url:"https://dss.collections.imj.org.il/isaiah", lt:"Ver el rollo", txt:"El visor del museo trae traducción al inglés por versículo."},
-    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Manuscrito griego de la Biblia: contiene la Septuaginta y el Nuevo Testamento. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito", tx:"lxx", txt:"Texto transcrito: la Septuaginta de la app se basa sobre todo en este códice"},
-    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. Manuscrito griego con parte de la Septuaginta y el Nuevo Testamento completo. Revisa en el visor si incluye este libro.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito", txUrl:"https://codexsinaiticus.org/en/manuscript.aspx", txt:"Transcripción junto a la fotografía, en el sitio oficial"}
+    {n:"Rollos del Mar Muerto (Qumrán)", d:"Siglos III a.C. – I d.C. Fragmentos de casi todos los libros del Antiguo Testamento hallados en Qumrán; son los testigos hebreos más antiguos.", qumran:true},
+    {n:"Gran Rollo de Isaías (1QIsaᵃ)", libro:"Isaías", d:"Qumrán, siglo II a.C. Es la copia completa de Isaías más antigua que se conoce y se conserva en el Santuario del Libro, Museo de Israel.", cita:"Ulrich, E., & Flint, P. W. (2010). Qumran Cave 1.II: The Isaiah Scrolls (DJD XXXII). Clarendon."},
+    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Manuscrito griego de la Biblia: contiene la Septuaginta y el Nuevo Testamento. ", vat:true, cita:"Codex Vaticanus, Vat. gr. 1209. Biblioteca Apostólica Vaticana.", tx:"lxx", txt:"Texto transcrito: la Septuaginta de la app se basa sobre todo en este códice"},
+    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. Manuscrito griego con parte de la Septuaginta y el Nuevo Testamento completo. Del Antiguo Testamento se perdió más de la mitad.", cita:"Codex Sinaiticus, Add MS 43725. British Library (otras hojas en Leipzig, San Petersburgo y el Monasterio de Santa Catalina)."}
   ];
   var TESTIGOS_NT = [
     {k:"sbl", n:"SBL Greek New Testament (2010)", c:"grc", d:"Texto crítico griego con acentos y puntuación, editado por Michael W. Holmes para la Society of Biblical Literature (licencia CC BY 4.0)."},
@@ -1205,8 +1195,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     {k:"textusreceptus", n:"Textus Receptus (1550 / 1894)", c:"grc", d:"Texto griego impreso desde Erasmo (1516); ediciones de Stephanus (1550) y Scrivener (1894). Es la base de la King James y de la Reina-Valera."},
     {k:"peshitta", n:"Peshitta (siríaco)", c:"syr", d:"Traducción al siríaco, lengua aramea de las iglesias de Oriente, de los primeros siglos."},
     {n:"Rollos del Mar Muerto (Qumrán)", qumran:true, d:"Siglos III a.C. – I d.C. En Qumrán no hay libros del Nuevo Testamento, pero varios de sus escritos iluminan pasajes del Evangelio y de las cartas: títulos mesiánicos, «obras de la Ley», Melquisedec, las señales del Mesías."},
-    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Uno de los manuscritos más antiguos del Nuevo Testamento en griego. Biblioteca Vaticana, Vat. gr. 1209.", url:"https://digi.vatlib.it/view/MSS_Vat.gr.1209", lt:"Ver el manuscrito", tx:"westcotthort", txt:"Texto transcrito: Westcott-Hort sigue principalmente este códice"},
-    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. El manuscrito más antiguo con el Nuevo Testamento completo.", url:"https://www.codexsinaiticus.org/", lt:"Ver el manuscrito", txUrl:"https://codexsinaiticus.org/en/manuscript.aspx", txt:"Transcripción junto a la fotografía, en el sitio oficial"}
+    {n:"Códice Vaticano (B)", d:"Siglo IV d.C. Uno de los manuscritos más antiguos del Nuevo Testamento en griego. ", vat:true, cita:"Codex Vaticanus, Vat. gr. 1209. Biblioteca Apostólica Vaticana.", tx:"westcotthort", txt:"Texto transcrito: Westcott-Hort sigue principalmente este códice"},
+    {n:"Códice Sinaítico (א)", d:"Siglo IV d.C. El manuscrito más antiguo con el Nuevo Testamento completo.", cita:"Codex Sinaiticus, Add MS 43725. British Library (otras hojas en Leipzig, San Petersburgo y el Monasterio de Santa Catalina)."}
   ];
   var CLS={he:"vt he",grc:"vt grc",syr:"vt syr"};
   function pintarTexto(box, clave, r, c){
@@ -1216,7 +1206,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
         box.className="vt wait";
         box.textContent = window.claude
           ? "En la vista previa de Claude la app no puede conectarse a otros sitios. En el sitio publicado este texto se carga solo."
-          : "No se pudo cargar este texto. Revisa tu conexión o ábrelo en Biblia Paralela.";
+          : "No se pudo cargar este texto. Revisa tu conexión.";
       });
   }
 
@@ -1249,7 +1239,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function renderOriginales(r){
     var lista=(esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return !t.libro || t.libro===r.libro; });
     var s=$("sel-orig"); s.textContent="";
-    lista.forEach(function(t,i){ var o=el("option",null,t.n+(t.k?"":" · imágenes")); o.value=i; s.append(o); });
+    lista.forEach(function(t,i){ var o=el("option",null,t.n); o.value=i; s.append(o); });
     function ver(i){
       var t=lista[i], w=$("wit"); w.textContent="";
       w.append(el("b",null,t.n));
@@ -1263,42 +1253,46 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     ver(0);
   }
 
-  // Manuscritos con imágenes en visores oficiales (Qumrán, Vaticano, Sinaítico, Alepo)
+  // Manuscritos y rollos: siempre con referencia escrita, sin enlaces que saquen de la app
   function manuscritos(r){
-    return (esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return (t.k || t.url || t.qumran) && (!t.libro || t.libro===r.libro); });
+    return (esAT(r)?TESTIGOS_AT:TESTIGOS_NT).filter(function(t){ return !t.libro || t.libro===r.libro; });
   }
-  // Páginas del Códice Vaticano (digi.vatlib.it) donde empieza cada libro (índice de la Biblioteca Vaticana)
-  var VAT_PAG={1:"0005",2:"0051",3:"0103",4:"0142",5:"0195",6:"0242",7:"0275",8:"0308",9:"0313",10:"0358",11:"0399",12:"0446",13:"0488",14:"0526",15:"0598",16:"0598",17:"0897",18:"0773",19:"0629",20:"0718",21:"0754",22:"0767",23:"1006",24:"1068",25:"1137",26:"1147",27:"1210",28:"0949",29:"0972",30:"0958",31:"0976",32:"0977",33:"0966",34:"0980",35:"0982",36:"0985",37:"0988",38:"0991",39:"1003",40:"1239",41:"1281",42:"1308",43:"1353",44:"1386",45:"1449",46:"1465",47:"1481",48:"1492",49:"1497",50:"1503",51:"1506",52:"1510",53:"1514",58:"1516",59:"1430",60:"1434",61:"1438",62:"1441",63:"1446",64:"1446",65:"1447",66:"1527"};
-  function urlMs(t, r){
-    var nl=r ? libroNr(r) : 0;
-    if(t.sefaria && r){ return {url:"https://www.sefaria.org/"+(r.sef||"")+"."+r.cap+"."+r.ver+"?lang=bi&with=all&lang2=en", nota:"Abre "+r.libro+" "+r.cap+":"+r.ver+" con la lista de pasajes del Talmud, el Midrash y los Targumim que lo citan."}; }
-    if(t.qumran){ var q=(r && ((r.sef||r.libro).replace(/_/g," "))||"")+" "+(r?r.cap:""); return {url:t.url+"#q="+encodeURIComponent(q.trim()), nota:"Busca «"+q.trim()+"» en la biblioteca: lista los fragmentos que conservan este capítulo, con fotografías y su referencia bíblica."}; }
-    if(/digi\.vatlib\.it/.test(t.url)){
-      if(nl>=54 && nl<=57) return {url:null, nota:"El Códice Vaticano no conserva este libro (faltan las cartas pastorales y Filemón)."};
-      if(nl===66) return {url:t.url+"/1527", nota:"El Apocalipsis del Vaticano es un suplemento posterior (siglo XV)."};
-      if(VAT_PAG[nl]) return {url:t.url+"/"+VAT_PAG[nl], nota:"Abre en la primera página de "+(r.libro||"este libro")+"; avanza con las flechas del visor."};
-    }
-    return {url:t.url, nota:null};
+  // Lo que el Códice Vaticano no conserva de su mano original
+  function faltaVat(r){
+    var nl=libroNr(r);
+    if(nl===1 && (r.cap<46 || (r.cap===46 && r.ver<28))) return "El Códice Vaticano perdió sus primeras hojas: su texto original de Génesis empieza en 46:28.";
+    if(nl===19 && (r.cap>106 || (r.cap===106 && r.ver>=27)) && (r.cap<138 || (r.cap===138 && r.ver<=6))) return "El Códice Vaticano perdió las hojas de este salmo (faltan los salmos 106:27 a 138:6).";
+    if(nl>=54 && nl<=57) return "El Códice Vaticano no conserva este libro (faltan las cartas pastorales y Filemón).";
+    if(nl===66) return "El Apocalipsis del Vaticano es un suplemento posterior (siglo XV).";
+    if(nl===58 && (r.cap>9 || (r.cap===9 && r.ver>14))) return "El texto original del Vaticano se interrumpe en Hebreos 9:14; lo que sigue es un suplemento posterior (siglo XV).";
+    return "";
   }
   function fuentesCortas(Q, ids){ return (ids||[]).map(function(k){ var f=Q.fuentes[k]||k, m=/^(.*?)(?:,| \()/.exec(f), y=/\((\d{4})\)/.exec(f); return (m?m[1]:f)+(y?", "+y[1]:""); }).join("; "); }
   function notasQumran(Q, r){
     var nl=libroNr(r), c=r.cap, v=r.ver||1;
     return (Q.pasajes||[]).filter(function(p){ return (p.donde||[]).some(function(d){ return d[0]===nl && (c>d[1] || (c===d[1] && v>=d[2])) && (c<d[3] || (c===d[3] && v<=d[4])); }); });
   }
+  // «Lo que dice el rollo»: cita del manuscrito (columna y líneas) y su contenido reescrito
+  function pintarDice(cont, dice, Q){
+    if(!dice || !dice.length) return;
+    var box=el("div","q-dice"); box.append(el("h5",null,dice.length>1?"Lo que dicen los rollos":"Lo que dice el rollo"));
+    dice.forEach(function(x){ box.append(el("p","q-dr",x.r), el("p","q-dt",x.t)); });
+    box.append(el("p","q-m",Q.dice_nota||"")); cont.append(box);
+  }
   function tarjetaQumran(t, r, c){
-    var u=urlMs(t, r);
     c.append(el("b",null,t.n));
     var cuerpo=el("div"); cuerpo.append(el("p","q-m","Buscando las fichas de Qumrán…")); c.append(cuerpo);
     var fila=el("div","ms-acts"); c.append(fila);
     function boton(txt, tab){ var b=el("button","ms-go sec",txt); b.type="button"; b.addEventListener("click", function(){ verQumran(tab, r); }); return b; }
     fila.append(boton("Por temas","temas"), boton("Documentos","docs"), boton("Catálogo","cat"));
-    if(u.url) fila.append(enlaceMs(el("a","ms-go sec",t.lt||"Fotografías"), u.url, t.n));
     estJSON("qumran").then(function(Q){
       cuerpo.textContent="";
       var notas=notasQumran(Q, r);
-      if(!notas.length){ cuerpo.append(el("p",null,t.d)); if(u.nota) cuerpo.append(el("p","ms-nota","Todavía no hay ficha propia para este pasaje. "+u.nota)); return; }
+      if(!notas.length){ cuerpo.append(el("p",null,t.d), el("p","ms-nota","Todavía no hay ficha propia para este pasaje. Mira los temas y los documentos.")); return; }
       notas.forEach(function(p){
-        cuerpo.append(el("p","q-t",p.t), el("p","q-n",p.nota));
+        cuerpo.append(el("p","q-t",p.t));
+        pintarDice(cuerpo, p.dice, Q);
+        cuerpo.append(el("p","q-n",p.nota));
         cuerpo.append(el("p","q-m","Rollos: "+p.rollos+" · "+p.fecha+(p.ref!==r.libro+" "+r.cap+":"+r.ver ? " · Ficha de "+p.ref : "")));
         if(p.doc && p.doc.length){ var ch=el("div","chips"); p.doc.forEach(function(id){ var d=(Q.documentos||[]).filter(function(x){ return x.id===id; })[0]; if(!d) return; var b=el("button","chip",d.n); b.type="button"; b.addEventListener("click", function(){ verQumran("docs", r, id); }); ch.append(b); }); cuerpo.append(ch); }
         cuerpo.append(el("p","q-m","Fuentes: "+fuentesCortas(Q, p.fuente)+"."));
@@ -1310,18 +1304,16 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     locales.concat(qum, resto).forEach(function(t){
       var c=el("div","ms");
       if(t.qumran){ tarjetaQumran(t, r, c); cont.append(c); return; }
-      var u=urlMs(t, r);
       c.append(el("b",null,t.n));
-      var k=t.k||t.tx;
+      var falta=t.vat ? faltaVat(r) : "", k=falta ? "" : (t.k||t.tx);
       if(k){ var box=el("div","vt wait"); c.append(box); pintarTexto(box, k, r, t.c||(esAT(r)?(k==="lxx"?"grc":"he"):"grc")); }
       c.append(el("p",null,t.dm||t.d));
-      if(u.nota) c.append(el("p","ms-nota",u.nota));
+      if(falta) c.append(el("p","ms-nota",falta));
       var fila=el("div","ms-acts");
       if(k){ var bt=el("button","ms-go ms-tx","Comparar con otras versiones"); bt.type="button"; bt.addEventListener("click", function(){ irComparacionCon(k, r); }); fila.append(bt); }
-      else if(t.txUrl){ fila.append(enlaceMs(el("a","ms-go ms-tx","Leer la transcripción"), t.txUrl, t.n+" · transcripción")); }
-      if(u.url){ fila.append(enlaceMs(el("a","ms-go"+(k?" sec":""), k ? "Ver la fotografía" : (t.lt||"Ver el manuscrito")), u.url, t.n)); }
       if(fila.childNodes.length) c.append(fila);
-      if(t.txt) c.append(el("p","ms-nota",t.txt));
+      if(t.txt && k) c.append(el("p","ms-nota",t.txt));
+      if(t.cita) c.append(el("p","ms-nota","Referencia: "+t.cita));
       cont.append(c);
     });
   }
@@ -1370,8 +1362,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     box.append(el("h5",null,"Contenido")); (d.contenido||[]).forEach(function(t){ box.append(el("p",null,t)); });
     if(d.cita && d.cita.length){ box.append(el("h5",null,"Pasajes bíblicos que cita o comenta")); var ch=el("div","chips"); d.cita.forEach(function(ref){ var c=el("button","chip",ref); c.type="button"; c.addEventListener("click", function(){ abrirPasajeQumran(ref); }); ch.append(c); }); box.append(ch); }
     var rel=(Q.pasajes||[]).filter(function(p){ return (p.doc||[]).indexOf(d.id)>=0; });
+    var dd=(d.dice||[]).map(function(x){ return Q.pasajes[x[0]].dice[x[1]]; });
+    pintarDice(box, dd, Q);
     if(rel.length){ box.append(el("h5",null,"Fichas por pasaje")); rel.forEach(function(p){ var it=el("div","q-item"); it.append(refBoton(p)); box.append(it); }); }
-    if(d.url){ box.append(el("h5",null,"Fotografías y transcripción")); var fila=el("div","ms-acts"); fila.append(enlaceMs(el("a","ms-go sec","Ver en el Museo de Israel"), d.url, d.n)); box.append(fila); }
     box.append(el("h5",null,"Fuentes")); (d.fuente||[]).forEach(function(k){ box.append(el("p","q-m",Q.fuentes[k]||k)); });
     b.append(box);
   }
@@ -1402,14 +1395,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     var tabs=$("qt-tabs"); if(tabs) tabs.addEventListener("click", function(ev){ var bt=ev.target.closest("button[data-t]"); if(bt) verQumran(bt.dataset.t, qtEstado.r); });
   })();
   function esNativo(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
-  function abrirWeb(url, titulo){
-    var f=$("web-f"), d=$("dlg-web"); if(!f||!d) return false;
-    var src=url.replace(/^https:\/\/archive\.org\/details\//,"https://archive.org/embed/");
-    $("web-t").textContent=titulo||"Sitio externo"; $("web-u").textContent=url.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
-    $("web-abrir").href=url; f.src=src; d.showModal(); return true;
-  }
-  (function(){ var x=$("web-x"); if(x) x.addEventListener("click", function(){ var d=$("dlg-web"); d.close(); $("web-f").src="about:blank"; }); })();
-  function enlaceMs(a, url, titulo){ a.href=url; a.target="_blank"; a.rel="noopener"; a.addEventListener("click", function(ev){ if(!esNativo()){ ev.preventDefault(); abrirWeb(url, titulo); } }); return a; }
   function irComparacionCon(k, r){
     var dm=$("dlg-ms"); if(dm && dm.open) dm.close();
     verComparar(); history.replaceState(null,"",location.pathname+location.search+"#comparar");
@@ -1421,16 +1406,15 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function verManuscritos(r, ref){
     var b=$("ms-b"); b.textContent=""; b.scrollTop=0;
     $("ms-ref").textContent=ref||"";
-    b.append(el("p","ms-int","Primero el texto de cada testigo tal como lo conservamos; la fotografía del manuscrito es el segundo paso. Las fichas de Qumrán son nuestras, con su fuente."));
+    b.append(el("p","ms-int","Primero el texto de cada testigo tal como lo conservamos. En Qumrán citamos el rollo, con su columna y sus líneas, y reescribimos lo que dice."));
     var l=el("div","ms-list"); tarjetasMs(r, l); b.append(l);
     $("dlg-ms").showModal();
   }
   function botonMs(r, ref, txt){
-    var b=el("button","ibtn",txt||"Ver manuscritos (imágenes)"); b.type="button";
+    var b=el("button","ibtn",txt||"Ver manuscritos"); b.type="button";
     b.onclick=function(){ verManuscritos(r, ref); }; return b;
   }
 
-  function linkSef(r){ return r.sef ? "https://www.sefaria.org/"+r.sef+"."+r.cap+"."+r.ver+"?lang=he" : ""; }
 
   function renderVerse(d){
     var v=$("verse"); v.textContent="";
@@ -3062,7 +3046,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     }).catch(function(){ sec.hidden=true; });
   }
 
-  // Comentarios judíos (Sefaria): se piden en vivo a la API pública de Sefaria; sin conexión se ofrece el enlace.
+  // Comentarios judíos (Sefaria): se piden en vivo a la API pública de Sefaria.
   var SEF="https://www.sefaria.org/api/", sefCache={};
   var CLASICOS=["Rashi","Rashbam","Ibn Ezra","Ramban","Radak","Sforno","Ralbag","Abarbanel","Metzudat David","Metzudat Zion","Malbim","Or HaChaim","Kli Yakar","Targum Onkelos","Targum Jonathan"];
   var LIBRES=/^(public domain|cc0|cc-by|cc-by-sa|creative commons attribution(?! non))/i;
@@ -3070,17 +3054,10 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   function plano(t){ return Array.isArray(t) ? t.map(plano).filter(Boolean).join(" ") : (t||""); }
   function sinHTML(t){ var d=document.createElement("div"); d.innerHTML=t; return (d.textContent||"").replace(/\s+/g," ").trim(); }
   function sefRef(r){ return r.sef+"."+r.cap+"."+r.ver; }
-  function enlaceSef(r, quien){ return "https://www.sefaria.org/"+sefRef(r)+"?lang=bi"+(quien?"&with="+encodeURIComponent(quien):""); }
-  function accesosSef(r, nombres){
-    var acc=$("cmp-com-acc"); acc.textContent="";
-;
-
-  }
   function pintarComentarios(){
     var cc=state.cmp, sec=$("cmp-com"); if(!cc) return;
     var r=cc.r; if(!r.sef){ sec.hidden=true; return; }
     sec.hidden=false; $("cmp-com-chips").textContent=""; var list=$("cmp-com-list"); list.textContent="Buscando comentarios…";
-    accesosSef(r);
     sefJSON(SEF+"links/"+encodeURIComponent(sefRef(r))+"?with_text=0").then(function(links){
       if(state.cmp!==cc) return;
       var grupos={};
@@ -3092,7 +3069,6 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       var orden=Object.keys(grupos).sort(function(a,b){ var ia=CLASICOS.indexOf(a), ib=CLASICOS.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || a.localeCompare(b); });
       if(!orden.length){ list.textContent="Sefaria no registra comentarios para este versículo."; return; }
       var chips=$("cmp-com-chips"), lista=orden.slice(0,10);
-      accesosSef(r, lista);
       lista.forEach(function(n,i){
         var g=grupos[n], b=el("button",null,n); b.type="button"; if(g.he){ var h=el("span","he",g.he); h.lang="he"; b.append(h); }
         b.onclick=function(){ chips.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); }); b.setAttribute("aria-pressed","true"); mostrarComentario(g, r, cc); };
@@ -3100,7 +3076,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       });
     }).catch(function(){
       if(state.cmp!==cc) return;
-      list.textContent="Los comentarios se leen desde Sefaria y necesitan conexión a internet. Puedes abrirlos directamente:";
+      list.textContent="Los comentarios se leen desde Sefaria y necesitan conexión a internet.";
     });
   }
   function mostrarComentario(g, r, cc){
@@ -3167,7 +3143,7 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       if(state.cmp!==cc) return;
       box.className="ctx wait"; box.textContent = "Este texto no está disponible sin conexión para este pasaje.";
       if((o.c==="he"||o.c==="grc") && manuscritos(cc.r).length){
-        var bm=el("a","ibtn","Ver manuscritos (imágenes)"); bm.href="#cmp-ms";
+        var bm=el("a","ibtn","Ver manuscritos"); bm.href="#cmp-ms";
         bm.onclick=function(ev){ ev.preventDefault(); $("cmp-ms").scrollIntoView({behavior:"smooth", block:"start"}); };
         box.append(document.createElement("br"), bm);
       }
