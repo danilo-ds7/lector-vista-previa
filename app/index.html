@@ -969,6 +969,12 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
       <div id="lt-mp" hidden><button type="button" id="lt-mt">Apagar música</button><label>Volumen <input type="range" id="lt-vo" min="0" max="100" step="5"></label><small id="lt-mc"></small></div>
     </div>
     <div class="ltc" id="lt-c"></div>
+    <div class="ltc-pop" id="lt-pop" hidden><section role="dialog" aria-modal="true" aria-labelledby="lt-pr">
+      <header><h3 id="lt-pr"></h3><button type="button" id="lt-px">Cerrar</button></header>
+      <nav id="lt-pf" aria-label="Pasajes de este momento"></nav>
+      <div class="ltc-pt" id="lt-pt" tabindex="0"></div>
+      <footer><button type="button" class="p" id="lt-pe">Estudiar este pasaje</button></footer>
+    </section></div>
   </dialog>
 
   <dialog class="dlg" id="dlg-qt" aria-labelledby="qt-t">
@@ -2276,7 +2282,8 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
   }
   // Momento de las líneas de tiempo que corresponde al pasaje (lineas.js)
   function pasajeLinea(E){ return E.cap1 ? [E.nl,E.r.cap,1,999] : [E.nl,E.r.cap,E.r.ver,E.r.ver]; }
-  LINEAS.iniciar({libros:ORDEN, estudiar:estudiar, nativo:esNativo(), strong:abrirStrong});
+  LINEAS.iniciar({libros:ORDEN, estudiar:estudiar, nativo:esNativo(), strong:abrirStrong,
+    versos:function(nl,c){ return libroDe("biblias/valera",nl).then(function(b){ var o=b[String(c)]||{}, x={}; Object.keys(o).forEach(function(v){ x[v]=limpio(o[v]); }); return x; }); }});
   function pintarPasaje(E){
     var key=refPasaje(E), cu=$("cuatro");
     // En el capítulo, los botones de lectura van antes del texto largo; en el versículo, después

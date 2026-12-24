@@ -123,7 +123,7 @@
     if(m.d||m.v||m.b||m.i||otros.length>(act?2:3)){
       var de=el("details","ltc-de"); de.append(el("summary",null,"Más detalle"));
       if(m.d) m.d.split(/\n+/).forEach(function(q){ de.append(el("p",null,q)); });
-      if(m.r.length){ var li=el("div","ltc-ac"); m.r.forEach(function(r){ li.append(bt("",refLarga(r),function(){ cerrar(); app.estudiar(ref(r)); })); }); de.append(el("h4",null,"Pasajes de este momento"), li); }
+      if(m.r.length){ var li=el("div","ltc-ac"); m.r.forEach(function(r,i){ li.append(bt("",refLarga(r),function(){ leer(m.r,i,this); })); }); de.append(el("h4",null,"Pasajes de este momento"), li); }
       if(m.v){ de.append(el("h4",null,"Voces")); m.v.forEach(function(v){ var q=el("p"); q.append(el("b",null,v[0]+". "), document.createTextNode(v[1])); de.append(q); }); }
       if(m.b){ de.append(el("h4",null,"Fuentes")); m.b.forEach(function(q){ de.append(el("p","ltc-fu",q)); }); }
       if(m.i) de.append(el("h4",null,"Foto"), el("p","ltc-fu",m.i.pie+" "+m.i.c+". "+m.i.u));
@@ -149,6 +149,25 @@
     var d=el("div","ltc-ep"); d.append(el("span",null,E.s==="reyes" ? (z.length>1?"Profetas de la época:":"Profeta de la época:") : "En tiempos de:"));
     z.forEach(function(x){ var t=x[0]+(x[1]?" ("+x[1]+")":""); d.append(x[2] ? bt("",t,function(){ abrir(x[2],x[3]); }) : el("b",null,t)); }); return d;
   }
+
+  // ---------- Lectura de un pasaje: ventana encima de la línea, sin salir de ella ----------
+  var volverA=null;
+  function leer(rs, i, desde){
+    var p=$("lt-pop"), r=rs[i], t=$("lt-pt"), f=$("lt-pf");
+    if(desde) volverA=desde;
+    $("lt-pr").textContent=refLarga(r); t.textContent="Abriendo el pasaje…";
+    f.textContent=""; f.hidden=rs.length<2;
+    rs.forEach(function(x,k){ var b=bt("",refLarga(x),function(){ leer(rs,k); }); if(k===i) b.setAttribute("aria-current","true"); f.append(b); });
+    $("lt-pe").onclick=function(){ cerrarLectura(); cerrar(); app.estudiar(ref(r)); };
+    p.hidden=false; fondo(true); panelMusica(false); if(desde) $("lt-px").focus({preventScroll:true}); else f.children[i].focus();
+    app.versos(r[0],r[1]).then(function(c){
+      if($("lt-pr").textContent!==refLarga(r)) return; t.textContent=""; t.scrollTop=0;
+      for(var v=r[2]; v<=r[3]; v++) if(c[v]) t.append(el("sup",null,v), c[v]+" ");
+      t.append(el("small",null,"Reina-Valera 1909"));
+    }).catch(function(){ t.textContent="No se pudo abrir el pasaje sin conexión."; });
+  }
+  function fondo(si){ document.querySelector("#dlg-lt .ltc-bar").inert=si; $("lt-c").inert=si; }
+  function cerrarLectura(){ if($("lt-pop").hidden) return false; $("lt-pop").hidden=true; fondo(false); if(volverA&&volverA.isConnected) volverA.focus({preventScroll:true}); volverA=null; return true; }
 
   // ---------- Música: encendida al abrir la línea, con botón y volumen; la app recuerda la elección ----------
   var au=null, vol=.45, on=true;
@@ -267,7 +286,9 @@
   function deLado(){ var d=$("dlg-lt"), on=d.classList.toggle("lado"); $("lt-lado").setAttribute("aria-pressed",on); E.v=null; pintar(); }
   function iniciar(o){
     app=o;
-    $("dlg-lt").addEventListener("close",function(){ if(au) au.pause(); panelMusica(false); });
+    $("dlg-lt").addEventListener("cancel",function(e){ if(cerrarLectura()) e.preventDefault(); });
+    $("lt-px").onclick=cerrarLectura; $("lt-pop").onclick=function(e){ if(e.target===this) cerrarLectura(); };
+    $("dlg-lt").addEventListener("close",function(){ cerrarLectura(); if(au) au.pause(); panelMusica(false); });
     document.addEventListener("visibilitychange",function(){ if(D&&au) musica(); });
     $("lt-mu").onclick=function(){ panelMusica($("lt-mp").hidden); };
     $("lt-mt").onclick=function(){ on=!on; guarda("lector-lineas-musica",on?"si":"no"); musica(); };
