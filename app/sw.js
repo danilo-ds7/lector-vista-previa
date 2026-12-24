@@ -1,6 +1,6 @@
 // Service worker del Lector: guarda la app y los estudios para usarlos sin conexión.
 // Al agregar o cambiar estudios, sube el número de VERSION para que los celulares descarguen lo nuevo.
-const VERSION = "lector-v98";
+const VERSION = "lector-v99";
 // Fotos, mapas y música de las líneas de tiempo: los guarda lineas.js con su botón y no se borran al cambiar de versión.
 const MEDIOS = "lineas-medios";
 const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mineria.css", "asistente.js", "asistente.css", "palabras.js", "tema-estudio.css", "sinc.js", "sinc.css", "apertura.js", "apertura.css", "registro.js", "registro.css", "config.js", "lineas.js", "lineas.css",
@@ -14,6 +14,8 @@ self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
     await cache.addAll(BASE.map((u) => new Request(u, { cache: "no-cache" })));
+    // El servidor redirige index.html a la carpeta: se guarda sin la marca de redirección (el navegador la rechaza al abrir la página).
+    await cache.put("index.html", (await cache.match("./")).clone());
     self.skipWaiting();
   })());
 });
@@ -40,8 +42,9 @@ self.addEventListener("fetch", (e) => {
       const res = propio
         ? await fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" })
         : await fetch(req);
-      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
-      return res;
+      const sale = res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res;
+      if (sale.ok || sale.type === "opaque") cache.put(req, sale.clone());
+      return sale;
     } catch (err) {
       const hit = await cache.match(req, { ignoreSearch: url.origin === location.origin });
       if (hit) return hit;
