@@ -1,6 +1,6 @@
 // Service worker del Lector: guarda la app y los estudios para usarlos sin conexión.
 // Al agregar o cambiar estudios, sube el número de VERSION para que los celulares descarguen lo nuevo.
-const VERSION = "lector-v87";
+const VERSION = "lector-v88";
 // Fotos, mapas y música de las líneas de tiempo: los guarda lineas.js con su botón y no se borran al cambiar de versión.
 const MEDIOS = "lineas-medios";
 const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mineria.css", "asistente.js", "asistente.css", "palabras.js", "tema-estudio.css", "sinc.js", "sinc.css", "apertura.js", "apertura.css", "registro.js", "registro.css", "config.js", "lineas.js", "lineas.css",
