@@ -963,12 +963,16 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
     <div class="ltc-bar">
       <button type="button" id="lt-x">Volver</button>
       <div id="lt-pers" role="group" aria-label="Personaje"></div>
-      <div id="lt-sg" role="group" aria-label="Vista"><button type="button" data-t="linea">Línea</button><button type="button" data-t="mapa">Mapa</button></div>
-      <button type="button" id="lt-lado" aria-pressed="false">De lado</button>
+      <div id="lt-sg" role="group" aria-label="Vista"><button type="button" data-t="linea">Línea</button><button type="button" data-t="mapa">Mapa</button><button type="button" data-t="pan">Panorama</button></div>
+      <button type="button" id="lt-lado" aria-pressed="false" aria-label="Ver de lado" title="Ver de lado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 7a6 6 0 0 1 9-2.5M16.5 1.5v3.5H13"/></svg></button>
       <button type="button" id="lt-mu" aria-pressed="true" aria-expanded="false" aria-controls="lt-mp" aria-label="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
       <div id="lt-mp" hidden><button type="button" id="lt-mt">Apagar música</button><label>Volumen <input type="range" id="lt-vo" min="0" max="100" step="5"></label><small id="lt-mc"></small></div>
     </div>
     <div class="ltc" id="lt-c"></div>
+    <div class="ltc-pop" id="lt-hoja" hidden><section role="dialog" aria-modal="true" aria-labelledby="lt-ht">
+      <header><h3 id="lt-ht"></h3><button type="button" id="lt-hx">Cerrar</button></header>
+      <div class="ltc-hb" id="lt-hb"></div>
+    </section></div>
     <div class="ltc-pop" id="lt-pop" hidden><section role="dialog" aria-modal="true" aria-labelledby="lt-pr">
       <header><h3 id="lt-pr"></h3><button type="button" id="lt-px">Cerrar</button></header>
       <nav id="lt-pf" aria-label="Pasajes de este momento"></nav>
