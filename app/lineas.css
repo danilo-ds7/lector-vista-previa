@@ -126,19 +126,19 @@ dialog.dlg.dlg-lt.lado[open]{position:fixed;inset:auto;top:0;left:100vw;margin:0
 /* Panorama: Emociones o Perfil */
 .ltc-ca{flex:none;display:flex;align-items:center;min-width:0}.ltc-ca .ltc-le{flex:1;min-width:0}
 .ltc-vi{flex:none;display:flex;margin:4px 0 4px 14px;border:1px solid var(--line);border-radius:6px;overflow:hidden}.ltc-vi button{min-height:44px;border:0;background:var(--bg);color:var(--ink);padding:0 14px;font-weight:600}.ltc-vi button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.ltc-cu{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}.per .ltc-lz{height:clamp(150px,30vh,300px)}.per .ltc-lz svg{touch-action:pan-y}.dlg-lt.lado .per .ltc-lz{height:150px}.dlg-lt.lado .per .ltc-lz svg{touch-action:pan-x}
+.ltc-cu{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ltc-pt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px;align-items:start;padding:12px 18px 18px}.ltc-pt2 .nota,.ltc-pt2 section:only-of-type{grid-column:1/-1}
 .ltc-pt2 .sint{font-family:var(--serif);font-size:1.3rem;line-height:1.38}.ltc-pt2 h4{margin:0 0 2px;font-size:1rem;color:var(--ink)}
 .ltc-pt2 .rt{border-top:1px solid var(--line);padding:10px 0}.ltc-pt2 .rt p,.ltc-pt2 li p{margin:0 0 6px}
-.ltc-pt2 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ltc-pt2 li{border:1px solid var(--line);border-left:4px solid var(--ec);border-radius:6px;padding:6px 12px 10px;background:var(--bg)}.ltc-pt2 li.on{border-color:var(--ec)}
+.ltc-pt2 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ltc-pt2 li{border:1px solid var(--line);border-left:4px solid var(--ec);border-radius:6px;padding:6px 12px 10px;background:var(--bg)}
 .ltc-pt2 .mo{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--ink);padding:4px 0;text-align:left;font-weight:700}.ltc-pt2 .mo small{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}
 .ltc-ci{display:flex;flex-wrap:wrap;gap:6px}.ltc-ci button{min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:0 11px;font-size:.92rem;font-weight:600}
-@media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) .ltc-ca{flex-direction:column;align-items:stretch}.dlg-lt:not(.lado) .ltc-vi{margin:8px 14px 0}.dlg-lt:not(.lado) .ltc-vi button{flex:1}.dlg-lt:not(.lado) .ltc-pt2{grid-template-columns:minmax(0,1fr)}.dlg-lt:not(.lado) .per .ltc-pp div{min-height:2.7em}.dlg-lt:not(.lado) .per .ltc-lz{height:clamp(140px,21vh,220px)}}
+@media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) .ltc-ca{flex-direction:column;align-items:stretch}.dlg-lt:not(.lado) .ltc-vi{margin:8px 14px 0}.dlg-lt:not(.lado) .ltc-vi button{flex:1 1 auto;white-space:nowrap}.dlg-lt:not(.lado) .ltc-pt2{grid-template-columns:minmax(0,1fr)}}
 /* Cuadros y láminas de «Más detalle» */
 .ltc-ta{margin:0 0 6px;padding:0;list-style:none;counter-reset:t}.ltc-ta li{display:grid;gap:1px;border-top:1px solid var(--line);padding:8px 0;line-height:1.4}ol.ltc-ta li{padding-left:32px;position:relative;counter-increment:t}ol.ltc-ta li::before{content:counter(t);position:absolute;left:0;top:8px;font-weight:700;color:var(--gold)}.ltc-ta small{color:var(--gold);font-size:.88rem}
 .ltc-la{overflow-x:auto;background:#fffdf6;border:1px solid var(--line);border-radius:6px;-webkit-overflow-scrolling:touch}.ltc-la img{display:block;width:100%;min-width:560px;height:auto}
 /* Jesús: solo su perfección */
 .ltc-pl{flex:1;min-height:0;overflow-y:auto;display:grid;align-content:safe center;justify-items:center;gap:18px;padding:24px;text-align:center}.dlg-lt .ltc-pl h3{font-size:1.5rem;color:var(--gold);margin:0}.ltc-pl blockquote{margin:0;max-width:22ch;font-family:var(--serif);font-size:clamp(1.9rem,6vmin + .6rem,3.2rem);line-height:1.15}
-/* La lectura mide lo que pide el pasaje; solo se desliza si es largo */
-.ltc-pop#lt-pop section{height:auto;width:min(600px,100%);max-height:min(100%,560px)}
-@media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) #lt-pop section{width:100%;height:auto;max-height:78%}}
+/* Lectura: con varias citas el alto es fijo, para que «Siguiente» no se mueva; con una sola, lo que mida */
+.ltc-pop#lt-pop section{width:min(560px,100%);height:min(100%,480px);max-height:min(100%,480px)}.ltc-pop#lt-pop.uno section{height:auto}
+@media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) #lt-pop section{width:100%;height:68%;max-height:68%}}

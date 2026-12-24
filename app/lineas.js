@@ -203,7 +203,7 @@
     c.textContent=""; var ids=[]; D.momentos.forEach(function(m,i){ if(m.p) ids.push(i+1); });
     if(P.s!==E.s){ P.s=E.s; P.filtro=""; P.n=0; P.estado=-1; }
     if(ids.indexOf(P.n)<0) P.n=ids.indexOf(E.n)>=0 ? E.n : ids[0];
-    var pf=P.perfil && D.perfil, w=el("div","ltc-pan"+(pf?" per":"")), ca=el("div","ltc-ca"), le=el("div","ltc-le"), z=el("div","ltc-lz"), p=el("div","ltc-pp"); ca.append(le); if(D.perfil) ca.prepend(vistas(c)); if(pf){ perfil(w,ca,le,z,p,ids); c.append(w); w.listo(); return; }
+    var pf=P.perfil && D.perfil, w=el("div","ltc-pan"+(pf?" per":"")), ca=el("div","ltc-ca"), le=el("div","ltc-le"), z=el("div","ltc-lz"), p=el("div","ltc-pp"); if(D.perfil) ca.append(vistas(c)); if(pf){ perfil(w,ca,le); c.append(w); return; } ca.append(le);
     w.append(ca,z,p); c.append(w);
     le.setAttribute("role","group"); le.setAttribute("aria-label","Ver una sola emoción");
     function vis(){ return P.filtro ? ids.filter(function(n){ return D.momentos[n-1].o===P.filtro; }) : ids; }
@@ -224,36 +224,27 @@
   }
   function vistas(c){
     var s=el("div","ltc-vi"); s.setAttribute("role","group"); s.setAttribute("aria-label","Vista del Panorama");
-    [["Emociones",false],["Perfil",true]].forEach(function(x){ var b=bt(null,x[0],function(){ P.perfil=x[1]; vistaPan(c); c.querySelector('.ltc-vi [aria-pressed="true"]').focus({preventScroll:true}); }); b.setAttribute("aria-pressed",P.perfil===x[1]); s.append(b); }); return s;
+    [["Emociones y tiempo",false],["Perfil",true]].forEach(function(x){ var b=bt(null,x[0],function(){ P.perfil=x[1]; vistaPan(c); c.querySelector('.ltc-vi [aria-pressed="true"]').focus({preventScroll:true}); }); b.setAttribute("aria-pressed",P.perfil===x[1]); s.append(b); }); return s;
   }
-  // ---------- Perfil: los estados que cuenta el texto, sobre la misma curva, y el retrato. ----------
+  // ---------- Perfil: los estados que cuenta el texto y el retrato (la curva está solo en Emociones). ----------
   function citasDe(rs){ var d=el("div","ltc-ci"); rs.forEach(function(r,i){ var b=bt("",refLarga(r),function(){ leer(rs,i,b); }); b.setAttribute("aria-label","Leer "+refLarga(r)); d.append(b); }); return d; }
-  function perfil(w, ca, le, z, p, ids){
-    if(D.perfil.p){ var u=D.perfil.p, pl=el("div","ltc-pl"); le.remove(); pl.append(el("h3",null,u[0]), el("blockquote",null,"«"+u[1]+"»"), citasDe(u[2])); w.append(ca,pl); w.listo=function(){}; return; }
+  function perfil(w, ca, le){
+    if(D.perfil.p){ var u=D.perfil.p, pl=el("div","ltc-pl"); pl.append(el("h3",null,u[0]), el("blockquote",null,"«"+u[1]+"»"), citasDe(u[2])); w.append(ca,pl); return; }
     var F=D.perfil, tx=el("div","ltc-pt2"), cu=el("div","ltc-cu");
-    function vis(){ var v={}; F.e.forEach(function(x,k){ if(P.estado<0||P.estado===k) x[3].forEach(function(m){ v[m[0]]=1; }); }); return ids.filter(function(n){ return v[n]; }); }
-    le.setAttribute("role","group"); le.setAttribute("aria-label",F.t||"Estados de ánimo");
-    F.e.forEach(function(x,k){ var b=bt(null,null,function(){ P.estado=P.estado===k?-1:k; le.querySelectorAll("button").forEach(function(q,j){ q.setAttribute("aria-pressed",j===P.estado); }); if(P.estado>=0) P.n=vis()[0]||P.n; z.marca=null; texto(); elegir(P.n,true); cu.scrollTop=0; }), i=el("i");
+    le.setAttribute("role","group"); le.setAttribute("aria-label",F.t||"Estados de ánimo"); ca.append(le);
+    F.e.forEach(function(x,k){ var b=bt(null,null,function(){ P.estado=P.estado===k?-1:k; le.querySelectorAll("button").forEach(function(q,j){ q.setAttribute("aria-pressed",j===P.estado); }); texto(); cu.scrollTop=0; }), i=el("i");
       i.style.background=x[1]; b.setAttribute("aria-pressed",P.estado===k); b.append(i, x[0]+" ", el("small",null,x[3].length)); le.append(b); });
     function texto(){
       var a=el("section"), r=el("section"), x=F.e[P.estado]; tx.textContent="";
-      if(!x) a.append(el("h3",null,"Perfil de "+D.n), el("p","sint",F.s), el("p","ltc-fu",F.g||"Toca un estado de ánimo para ver en la curva cuándo lo vivió y leer el pasaje."));
+      if(!x) a.append(el("h3",null,"Perfil de "+D.n), el("p","sint",F.s), el("p","ltc-fu",F.g||"Toca un estado de ánimo para ver cuándo lo vivió y leer el pasaje."));
       else { var o=el("ol"); a.append(el("h3",null,x[0]), el("p",null,x[2]), o);
-        x[3].forEach(function(m){ var M=D.momentos[m[0]-1], li=el("li"), b=bt("mo",M.t,function(){ elegir(m[0]); }); li.dataset.n=m[0]; li.style.setProperty("--ec",x[1]); b.append(el("small",null,M.f)); li.append(b, el("p",null,m[1]), citasDe(m[2])); o.append(li); }); }
+        x[3].forEach(function(m){ var M=D.momentos[m[0]-1], li=el("li"), b=bt("mo",M.t+" ›",function(){ ir(m[0]); }); li.style.setProperty("--ec",x[1]); b.append(el("small",null,M.f)); li.append(b, el("p",null,m[1]), citasDe(m[2])); o.append(li); }); }
       r.append(el("h3",null,F.t||"Retrato")); F.r.forEach(function(q){ var d=el("div","rt"); d.append(el("h4",null,q[0]), el("p",null,q[1]), citasDe(q[2])); r.append(d); });
       if(x) tx.append(a); else tx.append(a, r); tx.append(el("p","ltc-fu nota",F.n));
     }
-    function elegir(n, quieto){
-      P.n=n; var m=D.momentos[n-1], q=vis(), k=q.indexOf(n), t=el("div"), nv=el("nav");
-      t.append(el("b",null,m.t), el("small",null,m.f));
-      function x(s,d,r){ var j=k<0?(d>0?0:-1):k+d, b=bt("",s,function(){ elegir(q[j]); }); b.setAttribute("aria-label",r); b.disabled=q[j]===undefined; return b; }
-      nv.append(x("‹",-1,"Momento anterior"), bt("p","Abrir este momento",function(){ ir(n); }), x("›",1,"Momento siguiente")); p.textContent=""; p.append(t,nv);
-      if(!z.marca) curva(z, ids, vis, elegir, P.estado>=0 ? F.e[P.estado][1] : ""); z.marca(n);
-      tx.querySelectorAll("li").forEach(function(l){ var on=+l.dataset.n===n; l.classList.toggle("on",on); if(on&&!quieto) l.scrollIntoView({block:"nearest"}); });
-    }
-    cu.append(z,tx); w.append(ca,cu,p); w.listo=function(){ if(vis().indexOf(P.n)<0) P.n=vis()[0]; z.marca=null; texto(); elegir(P.n,true); };
+    cu.append(tx); w.append(ca,cu); texto();
   }
-  function curva(z, ids, vis, elegir, tinte){
+  function curva(z, ids, vis, elegir){
     z.textContent=""; var W=z.clientWidth, H=z.clientHeight, ch=W<=640, x0=ch?14:20, x1=W-x0, an=(x1-x0)/ids.length, cab=ch?8:40;
     function M(n){ return D.momentos[n-1]; } function X(n){ return x0+(ids.indexOf(n)+.5)*an; }
     var hE=Math.round((H-cab-34)*.68), yM=cab+8+hE/2, yB=cab+hE+16, yT=H-34, amp=hE/2-6, ys=ids.map(function(n){ return M(n).y; }), a=Math.min.apply(0,ys), b=Math.max.apply(0,ys);
@@ -267,7 +258,7 @@
     ids.forEach(function(n,k){ var p=sv("stop",{offset:ids.length>1?k/(ids.length-1):0}); p.style.stopColor=color(M(n)); gr.append(p); if(k){ var q=ids[k-1], m=(X(q)+X(n))/2; c+="C"+m+" "+Y(q)+" "+m+" "+Y(n)+" "+X(n)+" "+Y(n); } });
     var df=sv("defs",{}); df.append(gr); g.append(df, sv("line",{x1:x0,x2:x1,y1:yM,y2:yM,"class":"cero"}), sv("path",{d:c+"L"+X(ids[ids.length-1])+" "+yM+"L"+X(ids[0])+" "+yM+"Z",fill:"url(#lt-emo)",opacity:.22}), sv("path",{d:c,fill:"none",stroke:"url(#lt-emo)","stroke-width":3}));
     var hi={}, pt={}, fe={}, v=vis();
-    ids.forEach(function(n){ var x=X(n), t=F(M(n).y), o=v.indexOf(n)<0?" ap":"", col=tinte&&!o ? tinte : color(M(n));
+    ids.forEach(function(n){ var x=X(n), t=F(M(n).y), o=v.indexOf(n)<0?" ap":"", col=color(M(n));
       hi[n]=sv("path",{d:"M"+x+" "+yB+"C"+x+" "+(yB+yT)/2+" "+t+" "+(yB+yT)/2+" "+t+" "+yT,"class":"hilo"+o}); hi[n].style.stroke=col; g.append(hi[n]);
       pt[n]=sv("circle",{cx:x,cy:Y(n),r:Math.max(2.6,Math.min(an*.6,3+M(n).g)),"class":"pt"+o}); pt[n].style.fill=col;
       fe[n]=sv("circle",{cx:t,cy:yT,r:ch?4:5,"class":"pt"+o}); fe[n].style.fill=col; });
@@ -308,7 +299,7 @@
     var a=$("lt-pa"), n=$("lt-pn"); $("lt-pie").hidden=rs.length<2; $("lt-pc").textContent=(i+1)+" de "+rs.length;
     a.disabled=i===0; n.disabled=i===rs.length-1; a.onclick=function(){ leer(rs,i-1); }; n.onclick=function(){ leer(rs,i+1); };
     $("lt-pe").onclick=function(){ cerrarLectura(); cerrar(); app.estudiar(ref(r)); };
-    p.hidden=false; fondo(true); panelMusica(false); if(desde) $("lt-px").focus({preventScroll:true}); else if(!$("lt-pop").contains(document.activeElement)||document.activeElement.disabled) f.children[i].focus({preventScroll:true});
+    p.classList.toggle("uno",rs.length<2); p.hidden=false; fondo(true); panelMusica(false); if(desde) $("lt-px").focus({preventScroll:true}); else if(!$("lt-pop").contains(document.activeElement)||document.activeElement.disabled) f.children[i].focus({preventScroll:true});
     if(rs.length>1) f.scrollLeft=f.children[i].offsetLeft-f.offsetLeft-20;
     app.versos(r[0],r[1]).then(function(c){
       if($("lt-pr").textContent!==refLarga(r)) return; t.textContent=""; t.scrollTop=0;
