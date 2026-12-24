@@ -142,3 +142,4 @@ dialog.dlg.dlg-lt.lado[open]{position:fixed;inset:auto;top:0;left:100vw;margin:0
 /* Lectura: con varias citas el alto es fijo, para que «Siguiente» no se mueva; con una sola, lo que mida */
 .ltc-pop#lt-pop section{width:min(560px,100%);height:min(100%,480px);max-height:min(100%,480px)}.ltc-pop#lt-pop.uno section{height:auto}
 @media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) #lt-pop section{width:100%;height:68%;max-height:68%}}
+.ltc-ro{margin:8px 0;padding:8px 12px;border-left:3px solid var(--gold);overflow-wrap:anywhere}.ltc-ro p{margin:4px 0}

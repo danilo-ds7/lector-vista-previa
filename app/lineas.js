@@ -128,7 +128,7 @@
     if(lk) ac.append(bt("","Mapa: "+D.lugares[lk].n,function(){ verLugar(lk); }));
     tx.append(ac);
     if(/\*/.test(m.f)) tx.append(el("p","ltc-fu","* Fecha calculada. El texto bíblico no da el año."));
-    if(m.d||m.v||m.b||m.i||m.u||m.j||m.h||m.w||otros.length>(act?2:3)){
+    if(m.d||m.v||m.b||m.i||m.u||m.j||m.h||m.w||m.c||otros.length>(act?2:3)){
       var de=el("details","ltc-de"); de.append(el("summary",null,"Más detalle"));
       if(m.d) m.d.split(/\n+/).forEach(function(q){ de.append(el("p",null,q)); });
       if(m.r.length){ var li=el("div","ltc-ac"); m.r.forEach(function(r,i){ li.append(bt("",refLarga(r),function(){ leer(m.r,i,this); })); }); de.append(el("h4",null,"Pasajes de este momento"), li); }
@@ -137,6 +137,7 @@
       if(m.j){ var la=el("div","ltc-la"), li2=el("img"); li2.src="lineas/"+m.j[0]; li2.alt=m.j[1]; li2.loading="lazy"; la.append(li2); la.tabIndex=0; de.append(el("h4",null,"Lámina"), la, el("p","ltc-fu",m.j[1])); }
       if(m.w){ de.append(el("h4",null,"Palabras")); m.w.forEach(function(v){ var q=el("p"); q.append(el("b",null,v[0]+". "), v[1]); de.append(q); }); }
       if(m.v){ de.append(el("h4",null,"Voces")); m.v.forEach(function(v){ var q=el("p"); q.append(el("b",null,v[0]+". "), document.createTextNode(v[1])); de.append(q); }); }
+      if(m.c){ de.append(el("h4",null,m.c.length>1?"Lo que dicen los rollos":"Lo que dice el rollo")); m.c.forEach(function(v){ var q=el("div","ltc-ro"); q.append(el("b",null,v[0]+(v[1]?" · "+v[1]:""))); v[3].split(/\n+/).forEach(function(t){ q.append(el("p",null,t)); }); if(v[2]) q.append(el("p","ltc-fu",v[2])); de.append(q); }); }
       if(m.b){ de.append(el("h4",null,"Fuentes")); m.b.forEach(function(q){ de.append(el("p","ltc-fu",q)); }); }
       if(m.i) de.append(el("h4",null,"Foto"), el("p","ltc-fu",m.i.pie+" "+m.i.c+". "+m.i.u));
       tx.append(de);
