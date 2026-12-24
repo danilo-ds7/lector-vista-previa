@@ -158,8 +158,11 @@
     $("lt-pr").textContent=refLarga(r); t.textContent="Abriendo el pasaje…";
     f.textContent=""; f.hidden=rs.length<2;
     rs.forEach(function(x,k){ var b=bt("",refLarga(x),function(){ leer(rs,k); }); if(k===i) b.setAttribute("aria-current","true"); f.append(b); });
+    var a=$("lt-pa"), n=$("lt-pn"); $("lt-pie").hidden=rs.length<2; $("lt-pc").textContent=(i+1)+" de "+rs.length;
+    a.disabled=i===0; n.disabled=i===rs.length-1; a.onclick=function(){ leer(rs,i-1); }; n.onclick=function(){ leer(rs,i+1); };
     $("lt-pe").onclick=function(){ cerrarLectura(); cerrar(); app.estudiar(ref(r)); };
-    p.hidden=false; fondo(true); panelMusica(false); if(desde) $("lt-px").focus({preventScroll:true}); else f.children[i].focus();
+    p.hidden=false; fondo(true); panelMusica(false); if(desde) $("lt-px").focus({preventScroll:true}); else if(!$("lt-pop").contains(document.activeElement)||document.activeElement.disabled) f.children[i].focus({preventScroll:true});
+    if(rs.length>1) f.scrollLeft=f.children[i].offsetLeft-f.offsetLeft-20;
     app.versos(r[0],r[1]).then(function(c){
       if($("lt-pr").textContent!==refLarga(r)) return; t.textContent=""; t.scrollTop=0;
       for(var v=r[2]; v<=r[3]; v++) if(c[v]) t.append(el("sup",null,v), c[v]+" ");
