@@ -1,4 +1,4 @@
-// Líneas de tiempo dentro de la app: Abraham, Moisés, jueces, David, reyes, profetas, Jesús y Pablo.
+// Líneas de tiempo dentro de la app: Abraham, Moisés, el arca, jueces, David, reyes, profetas, Jesús y Pablo.
 // Datos: lineas/*.json (los arma scripts/lineas_app.py desde las líneas del sitio). Todo ocurre dentro de la app, también el mapa.
 (function(){
   "use strict";
@@ -150,7 +150,7 @@
       if(m.v){ de.append(el("h4",null,"Voces")); m.v.forEach(function(v){ var q=el("p"); q.append(el("b",null,v[0]+". "), document.createTextNode(v[1])); de.append(q); }); }
       if(m.c){ de.append(el("h4",null,m.c.length>1?"Lo que dicen los rollos":"Lo que dice el rollo")); m.c.forEach(function(v){ var q=el("div","ltc-ro"); q.append(el("b",null,v[0]+(v[1]?" · "+v[1]:""))); v[3].split(/\n+/).forEach(function(t){ q.append(el("p",null,t)); }); if(v[2]) q.append(el("p","ltc-fu",v[2])); de.append(q); }); }
       if(m.b){ de.append(el("h4",null,"Fuentes")); m.b.forEach(function(q){ de.append(el("p","ltc-fu",q)); }); }
-      if(m.i) de.append(el("h4",null,"Foto"), el("p","ltc-fu",m.i.pie+" "+m.i.c+". "+m.i.u));
+      if(m.i) de.append(el("h4",null,"Foto"), el("p","ltc-fu","Foto reducida. "+m.i.pie+" "+m.i.c+". "+m.i.u));
       tx.append(de);
     }
     enCapitulo(tx,m); botonDescarga(tx);
@@ -338,7 +338,7 @@
   function panelMusica(ver){ $("lt-mp").hidden=!ver; $("lt-mu").setAttribute("aria-expanded",ver); }
 
   // ---------- Fotos, mapas y música sin conexión (el texto ya queda guardado con la app) ----------
-  // Al abrir una línea, lo suyo se guarda solo y en silencio (1 a 4 MB); el botón guarda las ocho de una vez.
+  // Al abrir una línea, lo suyo se guarda solo y en silencio (1 a 4 MB); el botón guarda las nueve de una vez.
   var guardando={};
   function guardarLinea(s){
     var c=navigator.connection; if(app.nativo || !window.caches || guardando[s] || (c&&c.saveData)) return;
@@ -349,7 +349,7 @@
   }
   function botonDescarga(donde){
     if(app.nativo || !window.caches) return;
-    var firma=IX.firma, b=bt("ltc-des","Guardar en la app las ocho líneas completas, con fotos, mapas y música ("+String(IX.mb).replace(".",",")+" MB)");
+    var firma=IX.firma, b=bt("ltc-des","Guardar en la app las nueve líneas completas, con fotos, mapas y música ("+String(IX.mb).replace(".",",")+" MB)");
     try{ if(localStorage.getItem("lector-lineas-medios")===firma){ return; } }catch(e){}
     b.onclick=function(){
       b.disabled=true; var hechos=0, pend=IX.medios.slice();

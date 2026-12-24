@@ -1,6 +1,6 @@
 // Service worker del Lector: guarda la app y los estudios para usarlos sin conexión.
 // Al agregar o cambiar estudios, sube el número de VERSION para que los celulares descarguen lo nuevo.
-const VERSION = "lector-v101";
+const VERSION = "lector-v102";
 // Fotos, mapas y música de las líneas de tiempo: los guarda lineas.js con su botón y no se borran al cambiar de versión.
 const MEDIOS = "lineas-medios";
 const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mineria.css", "asistente.js", "asistente.css", "palabras.js", "tema-estudio.css", "enlace.js", "sinc.js", "sinc.css", "apertura.js", "apertura.css", "registro.js", "registro.css", "config.js", "lineas.js", "lineas.css",
@@ -8,7 +8,7 @@ const BASE = ["./", "index.html", "diccionarios.js", "manifest.webmanifest", "mi
   "fuentes/GFSDidot-400-greek-ext.woff2", "fuentes/GFSDidot-400-greek.woff2", "fuentes/GFSDidot-400-latin.woff2", "fuentes/InstrumentSerif-400-latin-ext.woff2", "fuentes/InstrumentSerif-400-latin.woff2", "fuentes/InstrumentSerif-400i-latin-ext.woff2", "fuentes/InstrumentSerif-400i-latin.woff2", "fuentes/NotoSerifHebrew-500-hebrew.woff2", "fuentes/NotoSerifHebrew-500-latin-ext.woff2", "fuentes/NotoSerifHebrew-500-latin.woff2", "fuentes/NotoSerifHebrew-600-hebrew.woff2", "fuentes/NotoSerifHebrew-600-latin-ext.woff2", "fuentes/NotoSerifHebrew-600-latin.woff2", "fuentes/PlusJakartaSans-400-latin-ext.woff2", "fuentes/PlusJakartaSans-400-latin.woff2", "fuentes/PlusJakartaSans-500-latin-ext.woff2", "fuentes/PlusJakartaSans-500-latin.woff2", "fuentes/PlusJakartaSans-600-latin-ext.woff2", "fuentes/PlusJakartaSans-600-latin.woff2", "fuentes/PlusJakartaSans-700-latin-ext.woff2", "fuentes/PlusJakartaSans-700-latin.woff2", "fuentes/PlusJakartaSans-800-latin-ext.woff2", "fuentes/PlusJakartaSans-800-latin.woff2", "fuentes/fuentes.css",
   "iconos/apple-touch-icon.png", "iconos/favicon-32.png",
   "estudio/indice.json", "estudio/libros.json", "estudio/atributos.json", "estudio/pericopas.json", "estudio/versos-he.json", "estudio/conteos.json", "estudio/qumran.json", "estudio/tiempo.json", "estudio/pan.json",
-  "lineas/indice.json", "lineas/abraham.json", "lineas/moises.json", "lineas/david.json", "lineas/jesus.json", "lineas/pablo.json", "lineas/jueces.json", "lineas/reyes.json", "lineas/profetas.json"];
+  "lineas/indice.json", "lineas/abraham.json", "lineas/moises.json", "lineas/arca.json", "lineas/david.json", "lineas/jesus.json", "lineas/pablo.json", "lineas/jueces.json", "lineas/reyes.json", "lineas/profetas.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
