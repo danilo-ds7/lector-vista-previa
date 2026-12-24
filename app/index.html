@@ -810,6 +810,9 @@ details.acc > .in{padding:0 16px 16px;display:grid;gap:10px}
 .derechos{margin-top:8px;font-size:.8rem;line-height:1.45}
 .derechos>b{display:block;margin-bottom:4px}
 .derechos .der{margin:4px 0}
+/* Barra superior en teléfonos: con el botón «Instalar» a la vista queda solo el logo, para que todo quepa. */
+@media (max-width:479px){.bar:has(#instalar:not([hidden])) .home span,.bar:has(#volver:not([hidden])) .home span{display:none}}
+@media (max-width:359px){.bar .home span{display:none}.bar .modos button{min-width:29px;padding:0 5px}.bar .ibtn{padding:0 8px}}
 </style>
 <link rel="stylesheet" href="sinc.css">
 <link rel="stylesheet" href="tema-estudio.css">
