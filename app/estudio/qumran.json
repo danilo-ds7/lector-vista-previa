@@ -20,10 +20,8 @@
   "vdk1998": "VanderKam, J. C. (1998). Calendars in the Dead Sea Scrolls: Measuring Time. Routledge.",
   "sanderson1986": "Sanderson, J. E. (1986). An Exodus Scroll from Qumran: 4QpaleoExodᵐ and the Samaritan Tradition. Scholars Press.",
   "fitzmyer2004": "Fitzmyer, J. A. (2004). The Genesis Apocryphon of Qumran Cave 1 (1Q20): A Commentary (3.ª ed.). Pontificio Istituto Biblico.",
-  "dunn1997": "Dunn, J. D. G. (1997). 4QMMT and Galatians. New Testament Studies, 43(1), 147–153.",
   "yadin1969": "Yadin, Y. (1969). Tefillin from Qumran (XQ Phyl 1–4). Israel Exploration Society.",
   "collins1993": "Collins, J. J. (1993). Daniel: A Commentary on the Book of Daniel (Hermeneia). Fortress Press.",
-  "hengel2004": "Hengel, M. (2004). The effective history of Isaiah 53 in the pre-Christian period. En B. Janowski & P. Stuhlmacher (Eds.), The Suffering Servant (pp. 75–146). Eerdmans.",
   "vermes1992": "Vermes, G. (1992). The Oxford Forum for Qumran Research: Seminar on the Rule of War from Cave 4 (4Q285). Journal of Jewish Studies, 43(1), 85–90.",
   "vermes2011": "Vermes, G. (2011). The Complete Dead Sea Scrolls in English (ed. revisada). Penguin.",
   "newsom1985": "Newsom, C. (1985). Songs of the Sabbath Sacrifice: A Critical Edition. Scholars Press.",
@@ -1310,8 +1308,7 @@
    "t": "¿«Desfigurado» o «ungí»? Una lectura discutida",
    "nota": "Donde el texto masorético dice «tan desfigurado (mishjat) estaba su aspecto», el Gran Rollo de Isaías escribe mshjty, que algunos leen «ungí» (el Siervo ungido) y otros como simple variante de la misma palabra. La lectura sigue abierta; la mencionamos porque aparece en la discusión sobre el Siervo sufriente.",
    "fuente": [
-    "djd32",
-    "hengel2004"
+    "djd32"
    ],
    "doc": [
     "1qisaa"
@@ -2143,8 +2140,7 @@
    "t": "«Obras de la ley» y «serte contado por justicia»",
    "nota": "La expresión «obras de la ley» (maʿasé ha-torá) aparece en la carta 4QMMT, que las enumera (pureza, calendario, sacrificios) y promete: «te será contado por justicia cuando hagas lo recto». Pablo usa las mismas palabras y la misma cita de Génesis 15:6 para decir lo contrario: la justicia se cuenta por fe. Por otro lado, 1QS XI confiesa que la justicia del hombre viene solo de Dios: «por su misericordia me acerca».",
    "fuente": [
-    "djd10",
-    "dunn1997"
+    "djd10"
    ],
    "doc": [
     "4qmmt",
@@ -2235,10 +2231,9 @@
     "ley"
    ],
    "t": "«Obras de la Ley» fuera de Pablo",
-   "nota": "4QMMT es el único texto judío antiguo, fuera de las cartas de Pablo, donde aparece la expresión «obras de la Ley» (maʿasé ha-Torá). Es una carta sobre pureza, sacrificios y calendario que termina: «te será contado por justicia cuando hagas lo recto delante de él» (cf. Génesis 15:6; Salmo 106:31). Ayuda a entender contra qué discute Pablo: no la Ley en general, sino prácticas que distinguían a un grupo.",
+   "nota": "4QMMT es el único texto judío antiguo, fuera de las cartas de Pablo, donde aparece la expresión «obras de la Ley» (maʿasé ha-Torá). Es una carta sobre pureza, sacrificios y calendario que termina: «te será contado por justicia cuando hagas lo recto delante de él» (cf. Génesis 15:6; Salmo 106:31).",
    "fuente": [
-    "djd10",
-    "dunn1997"
+    "djd10"
    ],
    "doc": [
     "4qmmt"
@@ -2770,8 +2765,7 @@
     "Salmos 106:31"
    ],
    "fuente": [
-    "djd10",
-    "dunn1997"
+    "djd10"
    ],
    "dice": [
     [
