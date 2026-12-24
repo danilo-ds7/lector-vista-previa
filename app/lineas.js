@@ -56,6 +56,16 @@
     if(!d.open) d.showModal();
     pintar();
   }
+  // En el computador la cinta avanza con la rueda del ratón y arrastrándola (en el teléfono, con el dedo)
+  function deslizar(ci){
+    var x0=null, s0=0, corrio=false;
+    ci.addEventListener("wheel",function(e){ if(e.ctrlKey || Math.abs(e.deltaX)>=Math.abs(e.deltaY)) return; e.preventDefault(); ci.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1); },{passive:false});
+    ci.addEventListener("pointerdown",function(e){ corrio=false; if(e.pointerType==="mouse" && e.button===0){ x0=e.clientX; s0=ci.scrollLeft; } });
+    ci.addEventListener("pointermove",function(e){ if(x0===null) return; if(!(e.buttons&1)){ x0=null; return; } var d=e.clientX-x0; if(!corrio && Math.abs(d)<5) return;
+      if(!corrio){ corrio=true; ci.classList.add("mueve"); try{ ci.setPointerCapture(e.pointerId); }catch(z){} } ci.scrollLeft=s0-d; });
+    ["pointerup","pointercancel"].forEach(function(t){ ci.addEventListener(t,function(){ x0=null; ci.classList.remove("mueve"); }); });
+    ci.addEventListener("click",function(e){ if(corrio){ corrio=false; e.preventDefault(); e.stopPropagation(); } },true);
+  }
   function cerrar(){ var d=$("dlg-lt"); if(d.open) d.close(); }
   // ---------- Recorrido: esencial (las paradas principales) o completo ----------
   var ruta="esencial"; try{ if(localStorage.getItem("lector-lineas-ruta")==="completo") ruta="completo"; }catch(e){}
@@ -107,6 +117,7 @@
     });
     ci.append(fila); c.append(ci); ci.classList.toggle("reinos",!!D.reyes); ci.dataset.k=m.k||"";
     if(D.reyes){ var le=el("div","ltc-re"); le.setAttribute("aria-hidden","true"); le.append(el("span","n","Israel"), el("span","s","Judá")); ci.prepend(le); }
+    deslizar(ci);
     ci.onkeydown=function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; var v=d&&vecino(d); if(v){ e.preventDefault(); ir(v,true); } };
 
     var f=el("div","ltc-ficha"), tx=el("div","ltc-tx"), fo=null;
@@ -114,7 +125,7 @@
       fo=el("figure","ltc-fo"); var im=el("img"); im.alt=m.i.alt; im.src="lineas/"+m.i.s;
       im.onerror=function(){ fo.remove(); f.classList.add("sf"); }; fo.append(im, el("figcaption",null,m.i.c));
     } else if(lk){
-      E.m=mapaPara([lk]); fo=el("div","ltc-fo"); var A=IX.mapas[E.m], hu=m.a||D.lugares[lk].du, p=xy(D.lugares[lk].ll), z=A.w*.33/(A.caja[1]-A.caja[0]), s=sv("svg",{viewBox:[p[0]-z,p[1]-z,2*z,2*z].join(" "),preserveAspectRatio:"xMidYMid slice","aria-hidden":"true"});
+      E.m=mapaPara([lk]); fo=el("div","ltc-fo"); var A=IX.mapas[E.m], hu=m.a||D.lugares[lk].du, p=xy(D.lugares[lk].ll), z=A.w*.8/(A.caja[1]-A.caja[0]), s=sv("svg",{viewBox:[p[0]-z,p[1]-z,2*z,2*z].join(" "),preserveAspectRatio:"xMidYMid slice","aria-hidden":"true"});
       s.append(sv("image",{href:"lineas/"+A.src,width:A.w,height:A.h}), sv("circle",{cx:p[0],cy:p[1],r:z*.08,fill:hu?"#fff":"#b3261e",stroke:hu?"#b3261e":"#fff","stroke-width":z*.03}));
       var bm=bt("ltc-mini",null,function(){ verLugar(lk); }); bm.setAttribute("aria-label","Ver "+D.lugares[lk].n+" en el mapa"); bm.append(s, el("span",null,D.lugares[lk].n+(m.a?" · sitio aproximado":hu?" · ubicación discutida o tradicional":""))); fo.append(bm);
     }
@@ -230,17 +241,17 @@
   // ---------- Perfil: los estados que cuenta el texto y el retrato (la curva está solo en Emociones). ----------
   function citasDe(rs){ var d=el("div","ltc-ci"); rs.forEach(function(r,i){ var b=bt("",refLarga(r),function(){ leer(rs,i,b); }); b.setAttribute("aria-label","Leer "+refLarga(r)); d.append(b); }); return d; }
   function perfil(w, ca, le){
-    if(D.perfil.p){ var u=D.perfil.p, pl=el("div","ltc-pl"); pl.append(el("h3",null,u[0]), el("blockquote",null,"«"+u[1]+"»"), citasDe(u[2])); w.append(ca,pl); return; }
     var F=D.perfil, tx=el("div","ltc-pt2"), cu=el("div","ltc-cu");
     le.setAttribute("role","group"); le.setAttribute("aria-label",F.t||"Estados de ánimo"); ca.append(le);
-    F.e.forEach(function(x,k){ var b=bt(null,null,function(){ P.estado=P.estado===k?-1:k; le.querySelectorAll("button").forEach(function(q,j){ q.setAttribute("aria-pressed",j===P.estado); }); texto(); cu.scrollTop=0; }), i=el("i");
+    F.e.forEach(function(x,k){ var b=bt(null,null,function(){ P.estado=P.estado===k?-1:k; le.querySelectorAll("button").forEach(function(q,j){ q.setAttribute("aria-pressed",j===P.estado); }); texto(); cu.scrollTop=P.estado>=0&&F.p ? tx.children[1].offsetTop-8 : 0; }), i=el("i");
       i.style.background=x[1]; b.setAttribute("aria-pressed",P.estado===k); b.append(i, x[0]+" ", el("small",null,x[3].length)); le.append(b); });
     function texto(){
       var a=el("section"), r=el("section"), x=F.e[P.estado]; tx.textContent="";
-      if(!x) a.append(el("h3",null,"Perfil de "+D.n), el("p","sint",F.s), el("p","ltc-fu",F.g||"Toca un estado de ánimo para ver cuándo lo vivió y leer el pasaje."));
+      if(!x) a.append(el("h3",null,"Perfil de "+D.n), el("p","sint",F.s), el("p","ltc-fu",F.g||"Toca un estado de ánimo para ver cuándo lo vivió y leer el pasaje.")); if(!x && F.c) a.children[1].after(citasDe(F.c));
       else { var o=el("ol"); a.append(el("h3",null,x[0]), el("p",null,x[2]), o);
         x[3].forEach(function(m){ var M=D.momentos[m[0]-1], li=el("li"), b=bt("mo",M.t+" ›",function(){ ir(m[0]); }); li.style.setProperty("--ec",x[1]); b.append(el("small",null,M.f)); li.append(b, el("p",null,m[1]), citasDe(m[2])); o.append(li); }); }
       r.append(el("h3",null,F.t||"Retrato")); F.r.forEach(function(q){ var d=el("div","rt"); d.append(el("h4",null,q[0]), el("p",null,q[1]), citasDe(q[2])); r.append(d); });
+      if(F.p){ var pl=el("section","ltc-pl"); pl.append(el("h3",null,F.p[0]), el("blockquote",null,"«"+F.p[1]+"»"), citasDe(F.p[2])); tx.append(pl); }   // Jesús: se empieza por su perfección
       if(x) tx.append(a); else tx.append(a, r); tx.append(el("p","ltc-fu nota",F.n));
     }
     cu.append(tx); w.append(ca,cu); texto();

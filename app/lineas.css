@@ -4,7 +4,8 @@
 .ltp-b{display:grid;gap:3px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 13px;color:var(--ink);font:inherit;cursor:pointer}
 .ltp-b b{font-size:1.02rem;line-height:1.3}.ltp-b small{font-size:.84rem;color:var(--muted)}
 .ltp-c{display:flex;gap:2px;height:6px;margin:5px 0 2px}.ltp-c i{flex:1;background:var(--line);border-radius:2px}.ltp-c i.on{background:var(--oro)}
-dialog.dlg.dlg-lt{width:min(1180px,100vw)}
+dialog.dlg.dlg-lt{width:100vw}
+@media (hover:hover) and (pointer:fine){.ltc-cinta{cursor:grab}.ltc-cinta.mueve{cursor:grabbing;user-select:none;-webkit-user-select:none}}
 .dlg-lt button{font:inherit;cursor:pointer}.dlg-lt button:focus-visible{outline:3px solid var(--oro);outline-offset:-3px}
 .ltc-bar{background:var(--barbg);color:var(--barink);display:flex;align-items:center;gap:8px;padding:max(6px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));flex:none}
 .ltc-bar>button{min-height:44px;border:1px solid var(--barline);background:none;color:var(--barink);border-radius:6px;padding:0 12px;flex:none;font-weight:600}
@@ -137,8 +138,9 @@ dialog.dlg.dlg-lt.lado[open]{position:fixed;inset:auto;top:0;left:100vw;margin:0
 /* Cuadros y láminas de «Más detalle» */
 .ltc-ta{margin:0 0 6px;padding:0;list-style:none;counter-reset:t}.ltc-ta li{display:grid;gap:1px;border-top:1px solid var(--line);padding:8px 0;line-height:1.4}ol.ltc-ta li{padding-left:32px;position:relative;counter-increment:t}ol.ltc-ta li::before{content:counter(t);position:absolute;left:0;top:8px;font-weight:700;color:var(--gold)}.ltc-ta small{color:var(--gold);font-size:.88rem}
 .ltc-la{overflow-x:auto;background:#fffdf6;border:1px solid var(--line);border-radius:6px;-webkit-overflow-scrolling:touch}.ltc-la img{display:block;width:100%;min-width:560px;height:auto}
-/* Jesús: solo su perfección */
-.ltc-pl{flex:1;min-height:0;overflow-y:auto;display:grid;align-content:safe center;justify-items:center;gap:18px;padding:24px;text-align:center}.dlg-lt .ltc-pl h3{font-size:1.5rem;color:var(--gold);margin:0}.ltc-pl blockquote{margin:0;max-width:22ch;font-family:var(--serif);font-size:clamp(1.9rem,6vmin + .6rem,3.2rem);line-height:1.15}
+.ltc-pt2 .ltc-pl+section:last-of-type{grid-column:1/-1}
+/* Jesús: primero su perfección y después el modelo a seguir */
+.ltc-pt2{position:relative}.ltc-pt2 .ltc-pl{grid-column:1/-1;display:grid;justify-items:center;gap:10px;margin-bottom:8px;padding:20px 18px;text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:8px}.dlg-lt .ltc-pl h3{font-size:1.4rem;color:inherit;margin:0}.ltc-pl blockquote{margin:0;max-width:30ch;font-family:var(--serif);font-size:clamp(1.4rem,3vmin + .6rem,2rem);line-height:1.2}
 /* Lectura: con varias citas el alto es fijo, para que «Siguiente» no se mueva; con una sola, lo que mida */
 .ltc-pop#lt-pop section{width:min(560px,100%);height:min(100%,480px);max-height:min(100%,480px)}.ltc-pop#lt-pop.uno section{height:auto}
 @media (orientation:portrait) and (max-width:700px){.dlg-lt:not(.lado) #lt-pop section{width:100%;height:68%;max-height:68%}}

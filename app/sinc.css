@@ -78,3 +78,5 @@
   .sn-panel{border-bottom:0;border-inline-end:1px solid var(--line)}
   .sn-panel:last-child{border-inline-end:0}
 }
+
+.sn-c mark{background:var(--hl-on);color:inherit;border-radius:4px;padding:0 1px;box-shadow:0 2px 0 var(--accent)}

@@ -58,22 +58,52 @@
         return { d: d, copy: (j.data || {}).copyright || "" };
       });
     }
-    if (k === "valera" && S.strong) {
-      return Promise.all([json("biblias/valera/g" + grupo(nl) + ".json"), json("strong/valera/g" + grupo(nl) + ".json").catch(function () { return {}; })]).then(function (x) { return { d: ((x[0][nl] || {})[cap]) || {}, tags: ((x[1][nl] || {})[cap]) || {} }; });
+    if (k === "valera" || k === "kjv") {
+      return Promise.all([json("biblias/" + k + "/g" + grupo(nl) + ".json"), ENLACE.etiquetas(k, nl)]).then(function (x) { return { d: ((x[0][nl] || {})[cap]) || {}, tags: (x[1] || {})[cap] || {} }; });
     }
     return json("biblias/" + k + "/g" + grupo(nl) + ".json").then(function (g) { return { d: ((g[nl] || {})[cap]) || {} }; });
   }
-  // RV1909 con números Strong (etiquetas de Rubén Gómez, módulo SpaRV1909 de CrossWire, con su permiso; scripts/strong_sparv.py): cada palabra etiquetada es un botón que abre el diccionario
+  // RV1909 (etiquetas de Rubén Gómez, módulo SpaRV1909 de CrossWire, con su permiso) y KJV (módulo de CrossWire): cada palabra etiquetada es un botón
   function htmlEtiquetado(texto, pares) {
     var map = {}; (pares || []).forEach(function (p) { if (!(p[0] in map)) map[p[0]] = p[1]; });
     var i = 0, re = /\p{L}+/gu, out = "", last = 0, m;
     while ((m = re.exec(texto))) {
       out += esc(texto.slice(last, m.index));
       var c = map[i++];
-      out += c ? '<button type="button" class="sn-w sn-es" data-s="' + c + '">' + esc(m[0]) + '<sup class="sn-s">' + esc(c) + "</sup></button>" : esc(m[0]);
+      out += c ? '<button type="button" class="sn-w' + (S.strong ? " sn-es" : "") + '" data-j="' + (i - 1) + '" data-s="' + c + '">' + esc(m[0]) + (S.strong ? '<sup class="sn-s">' + esc(c) + "</sup>" : "") + "</button>" : esc(m[0]);
       last = m.index + m[0].length;
     }
     return out + esc(texto.slice(last));
+  }
+  // Al tocar una palabra se marca la misma en los demás paneles, por su número Strong y su lugar en el versículo
+  function contexto() {
+    var clave = S.nl + ":" + S.cap; if (S.ctx && S.ctx.clave === clave) return S.ctx.p;
+    var he = S.nl <= 39, p = Promise.all([capitulo("orig", S.nl, S.cap), capitulo("valera", S.nl, S.cap), capitulo("kjv", S.nl, S.cap), json("morfo/lex-" + (he ? "h" : "g") + ".json")]).then(function (x) {
+      var hechos = {};
+      return function (v) { return hechos[v] || (hechos[v] = !x[0].d[v] ? null : { he: he, base: x[0].d[v], LX: x[3], es: ENLACE.enlazar(x[0].d[v], x[1].tags[v] || [], limpio(x[1].d[v]), x[3]), en: ENLACE.enlazar(x[0].d[v], x[2].tags[v] || [], limpio(x[2].d[v]), x[3]) }); };
+    }).catch(function () { S.ctx = null; return function () { return null; }; });
+    S.ctx = { clave: clave, p: p }; return p;
+  }
+  function desmarcar() {
+    cuerpo.querySelectorAll(".sn-w.on").forEach(function (x) { x.classList.remove("on"); });
+    cuerpo.querySelectorAll(".sn-c").forEach(function (x) { if (x.querySelector("mark")) x.textContent = x.textContent; });
+  }
+  function marcar(w) {
+    var pv = w.closest("[data-v]"), v = pv.dataset.v, k = S.paneles[+w.closest("[data-i]").dataset.i].k;
+    contexto().then(function (de) {
+      var x = de(v); if (!x || !document.contains(w)) return;
+      var b = k === "orig" ? +w.dataset.t : (k === "kjv" ? x.en : x.es).w[+w.dataset.j]; if (b == null) return;
+      desmarcar(); if (k === "orig") w.classList.add("on");
+      var s = ENLACE.base(x.base[b][1]); if (s && s !== S.dic) { S.dic = s; pintarDic(); }
+      S.paneles.forEach(function (p, i) {
+        var q = cuerpo.querySelector('[data-txt="' + i + '"] [data-v="' + v + '"]'); if (!q) return;
+        if (p.k === "orig") { var o = q.querySelector('[data-t="' + b + '"]'); if (o) o.classList.add("on"); return; }
+        var c = q.querySelector(".sn-c"), t = c.textContent;
+        if (p.k === "valera" || p.k === "kjv") { (p.k === "kjv" ? x.en : x.es).t[b].ws.forEach(function (j) { var e = c.querySelector('[data-j="' + j + '"]'); if (e) e.classList.add("on"); }); return; }
+        var eq = ENLACE.equivalentes(x, b, p.k, LANG[p.k], t), cur = 0, out = "";
+        eq.on.forEach(function (j) { var z = eq.pal[j]; out += esc(t.slice(cur, z.a)) + "<mark>" + esc(t.slice(z.a, z.b)) + "</mark>"; cur = z.b; }); if (cur) c.innerHTML = out + esc(t.slice(cur));
+      });
+    });
   }
   var COPY = {};
   function derechos() {
@@ -89,9 +119,10 @@
     var cab = '<header class="sn-cab"><p class="sn-libro">' + esc(ORDEN[S.nl - 1]) + '</p><p class="sn-capn">Capítulo ' + S.cap + "</p></header>";
     return cab + vs.map(function (v) {
       var t = r.d[v], cuerpo;
-      if (r.orig) cuerpo = t.map(function (w) { var s = String(w[1] || "").replace(/[a-z]+$/, ""); return s ? '<button type="button" class="sn-w" data-s="' + s + '">' + esc(w[0]) + (S.strong ? '<sup class="sn-s">' + esc(s.split("/")[0]) + "</sup>" : "") + "</button>" : esc(w[0]); }).join(" ");
+      if (r.orig) cuerpo = t.map(function (w, ti) { var s = String(w[1] || "").replace(/[a-z]+$/, ""); return s ? '<button type="button" class="sn-w" data-t="' + ti + '" data-s="' + s.split("/")[0] + '">' + esc(w[0]) + (S.strong ? '<sup class="sn-s">' + esc(s.split("/")[0]) + "</sup>" : "") + "</button>" : esc(w[0]); }).join(" ");
       else if (r.tags && r.tags[v]) cuerpo = htmlEtiquetado(limpio(t), r.tags[v]);
       else cuerpo = esc(limpio(t));
+      if (!r.orig) cuerpo = '<span class="sn-c">' + cuerpo + "</span>";
       var nr = nRefs(par[v]), marca = nr ? ' <button type="button" class="sn-ref-x" data-refs="' + v + '" aria-label="' + nr + ' referencias cruzadas del versículo ' + v + '">⇅' + nr + "</button>" : "";
       return '<p class="sn-v" data-v="' + v + '"' + (r.orig && r.he ? ' dir="rtl" lang="he"' : r.orig ? ' lang="grc"' : extra) + '><button type="button" class="sn-n" data-todas="' + v + '" aria-label="Versículo ' + v + ' en todas las versiones">' + v + "</button> " + cuerpo + marca + "</p>";
     }).join("");
@@ -215,7 +246,7 @@
     sec.querySelectorAll("details.fuentes:not(.sn-fuentes), .cmp-acc").forEach(function (x) { x.classList.toggle("sn-fuera", m === "sinc"); });
     sec.querySelectorAll(".cmp-par").forEach(function (x) { x.classList.toggle("sn-fuera", m === "sinc"); });
     sec.querySelectorAll(".sn-modo button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false"); });
-    var p = sec.querySelector(".p-hero p"); if (p) p.textContent = m === "sinc" ? "Hasta tres versiones del capítulo, una sobre otra, que avanzan juntas. Toca una palabra del original para ver su diccionario." : "Elige un versículo y compáralo en el idioma original y en dos versiones. Toca una palabra del original para ver su análisis.";
+    var p = sec.querySelector(".p-hero p"); if (p) p.textContent = m === "sinc" ? "Hasta tres versiones del capítulo, una sobre otra, que avanzan juntas. Toca una palabra: se marca la misma en los demás paneles y se abre su diccionario." : "Elige un versículo y compáralo en el idioma original y en dos versiones. Toca una palabra en cualquier columna: se marca la misma en las otras y ves su análisis.";
     if (m === "sinc" && !cuerpo.children.length) pintar();
   }
 
@@ -237,7 +268,7 @@
     raiz.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var r = leer(raiz.querySelector(".sn-ref").value); if (r) ir(r.nl, r.cap, r.v); });
     raiz.addEventListener("change", function (e) { var s = e.target.closest("select[data-ver]"); if (s) { S.paneles[+s.dataset.ver].k = s.value; pintar(); } });
     raiz.addEventListener("click", function (e) {
-      var w = e.target.closest(".sn-w"); if (w) { cuerpo.querySelectorAll(".sn-w.on").forEach(function (x) { x.classList.remove("on"); }); w.classList.add("on"); S.dic = w.dataset.s; S.extra = null; pintarExtra(); pintarDic(); return; }
+      var w = e.target.closest(".sn-w"); if (w) { desmarcar(); w.classList.add("on"); S.dic = w.dataset.s; S.extra = null; pintarExtra(); pintarDic(); marcar(w); return; }
       var tv = e.target.closest("[data-todas],[data-refs]"); if (tv) { var vv = +(tv.dataset.todas || tv.dataset.refs); S.extra = { tipo: tv.dataset.refs ? "refs" : "todas", v: vv }; S.dic = null; pintarDic(); pintarExtra(); return; }
       var ri = e.target.closest("[data-ir]"); if (ri) { var q = String(ri.dataset.ir).split(":"); ir(+q[0], +q[1], parseInt(q[2], 10) || 1); return; }
       var b = e.target.closest("[data-sinc],[data-quitar],[data-sn]"); if (!b) return;
@@ -248,7 +279,7 @@
       if (a === "ant") { if (S.cap > 1) ir(S.nl, S.cap - 1); else if (S.nl > 1) json("biblias/valera/g" + grupo(S.nl - 1) + ".json").then(function (g) { ir(S.nl - 1, Math.max.apply(null, Object.keys(g[S.nl - 1] || { 1: 1 }).map(Number))); }); }
       if (a === "sig") json("biblias/valera/g" + grupo(S.nl) + ".json").then(function (g) { if ((g[S.nl] || {})[S.cap + 1]) ir(S.nl, S.cap + 1); else if (S.nl < 66) ir(S.nl + 1, 1); });
       if (a === "cerrar-extra") { S.extra = null; pintarExtra(); }
-      if (a === "cerrar") { S.dic = null; cuerpo.querySelectorAll(".sn-w.on").forEach(function (x) { x.classList.remove("on"); }); pintarDic(); }
+      if (a === "cerrar") { S.dic = null; desmarcar(); pintarDic(); }
     });
     // Abre en el pasaje del Estudio si hay uno
     var m = /^#e\/(.+)$/.exec(location.hash || ""); var r0 = m && leer(decodeURIComponent(m[1])); if (r0) { S.nl = r0.nl; S.cap = r0.cap; S.v = r0.v; }
